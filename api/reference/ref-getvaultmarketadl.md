@@ -1,0 +1,256 @@
+<!-- Synced from https://crossly.net/docs/ref-getvaultmarketadl.md by scripts/sync.mjs. Do not edit here: open an issue instead. -->
+# The insurance fund (booked and free to draw), the most one event may draw before auto-deleveraging (ADL) starts, the loss waterfall in order, and the latest ADL events (no user or position ids). Money in cents.
+
+> Read this page on crossly.net: **[crossly.net/docs/ref-getvaultmarketadl](https://crossly.net/docs/ref-getvaultmarketadl)**, the always-current version.
+
+## The insurance fund (booked and free to draw), the most one event may draw before auto-deleveraging (ADL) starts, the loss waterfall in order, and the latest ADL events (no user or position ids). Money in cents.
+
+**`GET https://crossly.net/api/v1/vault-markets/adl`** — The insurance fund (booked and free to draw), the most one event may draw before auto-deleveraging (ADL) starts, the loss waterfall in order, and the latest ADL events (no user or position ids). Money in cents.
+
+### Responses
+
+**200** — OK
+
+#### Fields
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `insuranceFundCents` | number | yes | The insurance fund as booked (its share of fees in, draws out). |
+| `insuranceFreeCents` | number | yes | Free to draw now: booked, less every draw already promised. |
+| `perEventCapBps` | number | yes | The most one event may draw before ADL starts. |
+| `perEventCapCents` | number | yes |  |
+| `adlEvents30d` | number | yes |  |
+| `lastAdlAt` | string | no |  |
+| `recentEvents` | GetVaultMarketAdlResponseRecentEvents[] | yes |  |
+| `recentEvents.bookKey` | string | yes |  |
+| `recentEvents.bankruptSide` | string | yes | The side that went under water. |
+| `recentEvents.priceCents` | number | yes |  |
+| `recentEvents.units` | number | yes |  |
+| `recentEvents.markCents` | number | yes |  |
+| `recentEvents.status` | string | yes |  |
+| `recentEvents.createdAt` | string | yes |  |
+| `waterfall` | string[] | yes |  |
+| `asOf` | string | yes |  |
+
+```json
+{
+  "insuranceFundCents": 0,
+  "insuranceFreeCents": 0,
+  "perEventCapBps": 0,
+  "perEventCapCents": 0,
+  "adlEvents30d": 0,
+  "lastAdlAt": "string",
+  "recentEvents": [
+    {
+      "bookKey": "string",
+      "bankruptSide": "short",
+      "priceCents": 0,
+      "units": 0,
+      "markCents": 0,
+      "status": "string",
+      "createdAt": "string"
+    }
+  ],
+  "waterfall": [
+    "string"
+  ],
+  "asOf": "string"
+}
+```
+
+**400** — Error
+
+Fields: as for `400` of `GET /v1/public/templates/{token}`.
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "details": {}
+  },
+  "correlationId": "string"
+}
+```
+
+**401** — Error
+
+Fields: as for `400` of `GET /v1/public/templates/{token}`.
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "details": {}
+  },
+  "correlationId": "string"
+}
+```
+
+**403** — Error
+
+Fields: as for `400` of `GET /v1/public/templates/{token}`.
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "details": {}
+  },
+  "correlationId": "string"
+}
+```
+
+**404** — Error
+
+Fields: as for `400` of `GET /v1/public/templates/{token}`.
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "details": {}
+  },
+  "correlationId": "string"
+}
+```
+
+**429** — Error
+
+Fields: as for `400` of `GET /v1/public/templates/{token}`.
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "details": {}
+  },
+  "correlationId": "string"
+}
+```
+
+**500** — Error
+
+Fields: as for `400` of `GET /v1/public/templates/{token}`.
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "details": {}
+  },
+  "correlationId": "string"
+}
+```
+
+### Code samples
+
+**cURL**
+
+```curl
+curl -X GET "https://crossly.net/api/v1/vault-markets/adl" \
+  -H "Authorization: Bearer $CROSSLY_API_KEY"
+```
+
+**TypeScript**
+
+```typescript
+const res = await fetch('https://crossly.net/api/v1/vault-markets/adl', {
+  method: 'GET',
+  headers: {
+    'Authorization': 'Bearer $CROSSLY_API_KEY',
+  },
+});
+const data = await res.json();
+```
+
+**Python**
+
+```python
+import requests
+
+res = requests.request(
+    "GET",
+    "https://crossly.net/api/v1/vault-markets/adl",
+    headers={
+    "Authorization": "Bearer $CROSSLY_API_KEY",
+    },
+)
+data = res.json()
+```
+
+**Go**
+
+```go
+package main
+
+import (
+	"fmt"
+	"io"
+	"net/http"
+)
+
+func main() {
+	req, _ := http.NewRequest("GET", "https://crossly.net/api/v1/vault-markets/adl", nil)
+	req.Header.Set("Authorization", "Bearer $CROSSLY_API_KEY")
+	res, _ := http.DefaultClient.Do(req)
+	defer res.Body.Close()
+	body, _ := io.ReadAll(res.Body)
+	fmt.Println(string(body))
+}
+```
+
+**PHP**
+
+```php
+<?php
+$ch = curl_init();
+curl_setopt($ch, CURLOPT_URL, 'https://crossly.net/api/v1/vault-markets/adl');
+curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'GET');
+curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+curl_setopt($ch, CURLOPT_HTTPHEADER, ['Authorization: Bearer $CROSSLY_API_KEY']);
+$response = curl_exec($ch);
+curl_close($ch);
+echo $response;
+```
+
+**Ruby**
+
+```ruby
+require 'net/http'
+require 'uri'
+
+uri = URI('https://crossly.net/api/v1/vault-markets/adl')
+req = Net::HTTP::Get.new(uri)
+req['Authorization'] = 'Bearer $CROSSLY_API_KEY'
+res = Net::HTTP.start(uri.hostname, uri.port, use_ssl: uri.scheme == 'https') do |http|
+  http.request(req)
+end
+puts res.body
+```
+
+**Java**
+
+```java
+import java.net.URI;
+import java.net.http.*;
+import java.net.http.HttpRequest.BodyPublishers;
+
+HttpClient client = HttpClient.newHttpClient();
+HttpRequest request = HttpRequest.newBuilder()
+    .uri(URI.create("https://crossly.net/api/v1/vault-markets/adl"))
+    .header("Authorization", "Bearer $CROSSLY_API_KEY")
+    .GET()
+    .build();
+HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+System.out.println(response.body());
+```
+
+---
+
+<sub>Source: [https://crossly.net/docs/ref-getvaultmarketadl](https://crossly.net/docs/ref-getvaultmarketadl). This repository mirrors the published Crossly docs; corrections are welcome as [issues](https://github.com/crossly-dev/crossly-docs/issues/new/choose).</sub>

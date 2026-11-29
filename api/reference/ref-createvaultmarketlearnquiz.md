@@ -1,0 +1,241 @@
+<!-- Synced from https://crossly.net/docs/ref-createvaultmarketlearnquiz.md by scripts/sync.mjs. Do not edit here: open an issue instead. -->
+# Answer a concept's quiz (`answers`: the chosen choice index per question). Graded on the server; 5 tries an hour.
+
+> Read this page on crossly.net: **[crossly.net/docs/ref-createvaultmarketlearnquiz](https://crossly.net/docs/ref-createvaultmarketlearnquiz)**, the always-current version.
+
+## Answer a concept's quiz (`answers`: the chosen choice index per question). Graded on the server; 5 tries an hour.
+
+**`POST https://crossly.net/api/v1/vault-markets/learn/{concept}/quiz`** — Answer a concept's quiz (`answers`: the chosen choice index per question). Graded on the server; 5 tries an hour.
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| `concept` | path | string | yes |  |
+
+### Responses
+
+**200** — OK
+
+#### Fields
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `concept` | string | yes |  |
+| `correct` | boolean[] | yes |  |
+| `score` | number | yes |  |
+| `of` | number | yes |  |
+| `passed` | boolean | yes |  |
+| `passedAt` | string | no |  |
+| `triesLeft` | number | no |  |
+
+```json
+{
+  "concept": "lending",
+  "correct": [
+    true
+  ],
+  "score": 0,
+  "of": 0,
+  "passed": true,
+  "passedAt": "string",
+  "triesLeft": 0
+}
+```
+
+**400** — Error
+
+Fields: as for `400` of `GET /v1/public/templates/{token}`.
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "details": {}
+  },
+  "correlationId": "string"
+}
+```
+
+**401** — Error
+
+Fields: as for `400` of `GET /v1/public/templates/{token}`.
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "details": {}
+  },
+  "correlationId": "string"
+}
+```
+
+**403** — Error
+
+Fields: as for `400` of `GET /v1/public/templates/{token}`.
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "details": {}
+  },
+  "correlationId": "string"
+}
+```
+
+**404** — Error
+
+Fields: as for `400` of `GET /v1/public/templates/{token}`.
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "details": {}
+  },
+  "correlationId": "string"
+}
+```
+
+**429** — Error
+
+Fields: as for `400` of `GET /v1/public/templates/{token}`.
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "details": {}
+  },
+  "correlationId": "string"
+}
+```
+
+**500** — Error
+
+Fields: as for `400` of `GET /v1/public/templates/{token}`.
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "details": {}
+  },
+  "correlationId": "string"
+}
+```
+
+### Code samples
+
+**cURL**
+
+```curl
+curl -X POST "https://crossly.net/api/v1/vault-markets/learn/{concept}/quiz" \
+  -H "Authorization: Bearer $CROSSLY_API_KEY"
+```
+
+**TypeScript**
+
+```typescript
+const res = await fetch('https://crossly.net/api/v1/vault-markets/learn/{concept}/quiz', {
+  method: 'POST',
+  headers: {
+    'Authorization': 'Bearer $CROSSLY_API_KEY',
+  },
+});
+const data = await res.json();
+```
+
+**Python**
+
+```python
+import requests
+
+res = requests.request(
+    "POST",
+    "https://crossly.net/api/v1/vault-markets/learn/{concept}/quiz",
+    headers={
+    "Authorization": "Bearer $CROSSLY_API_KEY",
+    },
+)
+data = res.json()
+```
+
+**Go**
+
+```go
+package main
+
+import (
+	"fmt"
+	"io"
+	"net/http"
+)
+
+func main() {
+	req, _ := http.NewRequest("POST", "https://crossly.net/api/v1/vault-markets/learn/{concept}/quiz", nil)
+	req.Header.Set("Authorization", "Bearer $CROSSLY_API_KEY")
+	res, _ := http.DefaultClient.Do(req)
+	defer res.Body.Close()
+	body, _ := io.ReadAll(res.Body)
+	fmt.Println(string(body))
+}
+```
+
+**PHP**
+
+```php
+<?php
+$ch = curl_init();
+curl_setopt($ch, CURLOPT_URL, 'https://crossly.net/api/v1/vault-markets/learn/{concept}/quiz');
+curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'POST');
+curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+curl_setopt($ch, CURLOPT_HTTPHEADER, ['Authorization: Bearer $CROSSLY_API_KEY']);
+$response = curl_exec($ch);
+curl_close($ch);
+echo $response;
+```
+
+**Ruby**
+
+```ruby
+require 'net/http'
+require 'uri'
+
+uri = URI('https://crossly.net/api/v1/vault-markets/learn/{concept}/quiz')
+req = Net::HTTP::Post.new(uri)
+req['Authorization'] = 'Bearer $CROSSLY_API_KEY'
+res = Net::HTTP.start(uri.hostname, uri.port, use_ssl: uri.scheme == 'https') do |http|
+  http.request(req)
+end
+puts res.body
+```
+
+**Java**
+
+```java
+import java.net.URI;
+import java.net.http.*;
+import java.net.http.HttpRequest.BodyPublishers;
+
+HttpClient client = HttpClient.newHttpClient();
+HttpRequest request = HttpRequest.newBuilder()
+    .uri(URI.create("https://crossly.net/api/v1/vault-markets/learn/{concept}/quiz"))
+    .header("Authorization", "Bearer $CROSSLY_API_KEY")
+    .method("POST", BodyPublishers.noBody())
+    .build();
+HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+System.out.println(response.body());
+```
+
+---
+
+<sub>Source: [https://crossly.net/docs/ref-createvaultmarketlearnquiz](https://crossly.net/docs/ref-createvaultmarketlearnquiz). This repository mirrors the published Crossly docs; corrections are welcome as [issues](https://github.com/crossly-dev/crossly-docs/issues/new/choose).</sub>

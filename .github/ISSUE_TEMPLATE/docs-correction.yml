@@ -1,0 +1,24 @@
+name: Docs correction
+description: Something on a docs page is wrong, out of date, unclear or missing.
+labels: [docs]
+body:
+  - type: input
+    id: page
+    attributes:
+      label: Page
+      description: The page's URL on crossly.net, or its path in this repository.
+      placeholder: https://crossly.net/docs/api-webhooks
+    validations:
+      required: true
+  - type: textarea
+    id: problem
+    attributes:
+      label: What's wrong
+      description: Quote the sentence if you can, and say what actually happens.
+    validations:
+      required: true
+  - type: textarea
+    id: fix
+    attributes:
+      label: Suggested fix
+      description: Optional. The wording you'd expect, or what you were trying to do.

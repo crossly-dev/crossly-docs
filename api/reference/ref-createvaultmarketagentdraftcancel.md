@@ -1,0 +1,293 @@
+<!-- Synced from https://crossly.net/docs/ref-createvaultmarketagentdraftcancel.md by scripts/sync.mjs. Do not edit here: open an issue instead. -->
+# Throw a drafted order away (only while it is still a draft). Returns { ok, draft }.
+
+> Read this page on crossly.net: **[crossly.net/docs/ref-createvaultmarketagentdraftcancel](https://crossly.net/docs/ref-createvaultmarketagentdraftcancel)**, the always-current version.
+
+## Throw a drafted order away (only while it is still a draft). Returns { ok, draft }.
+
+**`POST https://crossly.net/api/v1/vault-markets/agent/drafts/{id}/cancel`** — Throw a drafted order away (only while it is still a draft). Returns { ok, draft }.
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| `id` | path | string | yes |  |
+
+### Responses
+
+**200** — OK
+
+#### Fields
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `ok` | boolean | yes |  |
+| `draft` | object | no |  |
+| `draft.id` | string | yes |  |
+| `draft.bookKey` | string | yes |  |
+| `draft.title` | string | yes |  |
+| `draft.side` | string | yes |  |
+| `draft.quantity` | number | yes |  |
+| `draft.limitCents` | number | yes |  |
+| `draft.notionalCents` | number | yes |  |
+| `draft.funding` | string | yes |  |
+| `draft.cardLabel` | string | no |  |
+| `draft.markCents` | number | no |  |
+| `draft.bestBidCents` | number | no |  |
+| `draft.bestAskCents` | number | no |  |
+| `draft.marketable` | boolean | yes | Fills at once at up to the limit (a buy at or over the lowest ask, a sell at or under the best bid). |
+| `draft.status` | string | yes |  |
+| `draft.orderId` | string | no |  |
+| `draft.rejectReason` | string | no |  |
+| `draft.expiresAt` | string | yes |  |
+| `draft.notes` | string[] | yes |  |
+| `draft.marketHref` | string | yes |  |
+| `draft.orderBody` | object | yes |  |
+| `draft.orderBody.bookKey` | string | yes |  |
+| `draft.orderBody.side` | string | yes |  |
+| `draft.orderBody.type` | string | yes |  |
+| `draft.orderBody.tif` | string | yes |  |
+| `draft.orderBody.quantity` | number | yes |  |
+| `draft.orderBody.limitCents` | number | yes |  |
+| `draft.orderBody.funding` | string | no |  |
+| `draft.orderBody.stripePaymentMethodId` | string | no |  |
+| `draft.orderBody.clientOrderId` | string | yes |  |
+| `draft.completeWith` | string | yes |  |
+
+```json
+{
+  "ok": true,
+  "draft": {
+    "id": "string",
+    "bookKey": "string",
+    "title": "string",
+    "side": "buy",
+    "quantity": 0,
+    "limitCents": 0,
+    "notionalCents": 0,
+    "funding": "card",
+    "cardLabel": "string",
+    "markCents": 0,
+    "bestBidCents": 0,
+    "bestAskCents": 0,
+    "marketable": true,
+    "status": "expired",
+    "orderId": "string",
+    "rejectReason": "string",
+    "expiresAt": "string",
+    "notes": [
+      "string"
+    ],
+    "marketHref": "string",
+    "orderBody": {
+      "bookKey": "string",
+      "side": "buy",
+      "type": "string",
+      "tif": "string",
+      "quantity": 0,
+      "limitCents": 0,
+      "funding": "card",
+      "stripePaymentMethodId": "string",
+      "clientOrderId": "string"
+    },
+    "completeWith": "string"
+  }
+}
+```
+
+**400** — Error
+
+Fields: as for `400` of `GET /v1/public/templates/{token}`.
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "details": {}
+  },
+  "correlationId": "string"
+}
+```
+
+**401** — Error
+
+Fields: as for `400` of `GET /v1/public/templates/{token}`.
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "details": {}
+  },
+  "correlationId": "string"
+}
+```
+
+**403** — Error
+
+Fields: as for `400` of `GET /v1/public/templates/{token}`.
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "details": {}
+  },
+  "correlationId": "string"
+}
+```
+
+**404** — Error
+
+Fields: as for `400` of `GET /v1/public/templates/{token}`.
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "details": {}
+  },
+  "correlationId": "string"
+}
+```
+
+**429** — Error
+
+Fields: as for `400` of `GET /v1/public/templates/{token}`.
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "details": {}
+  },
+  "correlationId": "string"
+}
+```
+
+**500** — Error
+
+Fields: as for `400` of `GET /v1/public/templates/{token}`.
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "details": {}
+  },
+  "correlationId": "string"
+}
+```
+
+### Code samples
+
+**cURL**
+
+```curl
+curl -X POST "https://crossly.net/api/v1/vault-markets/agent/drafts/{id}/cancel" \
+  -H "Authorization: Bearer $CROSSLY_API_KEY"
+```
+
+**TypeScript**
+
+```typescript
+const res = await fetch('https://crossly.net/api/v1/vault-markets/agent/drafts/{id}/cancel', {
+  method: 'POST',
+  headers: {
+    'Authorization': 'Bearer $CROSSLY_API_KEY',
+  },
+});
+const data = await res.json();
+```
+
+**Python**
+
+```python
+import requests
+
+res = requests.request(
+    "POST",
+    "https://crossly.net/api/v1/vault-markets/agent/drafts/{id}/cancel",
+    headers={
+    "Authorization": "Bearer $CROSSLY_API_KEY",
+    },
+)
+data = res.json()
+```
+
+**Go**
+
+```go
+package main
+
+import (
+	"fmt"
+	"io"
+	"net/http"
+)
+
+func main() {
+	req, _ := http.NewRequest("POST", "https://crossly.net/api/v1/vault-markets/agent/drafts/{id}/cancel", nil)
+	req.Header.Set("Authorization", "Bearer $CROSSLY_API_KEY")
+	res, _ := http.DefaultClient.Do(req)
+	defer res.Body.Close()
+	body, _ := io.ReadAll(res.Body)
+	fmt.Println(string(body))
+}
+```
+
+**PHP**
+
+```php
+<?php
+$ch = curl_init();
+curl_setopt($ch, CURLOPT_URL, 'https://crossly.net/api/v1/vault-markets/agent/drafts/{id}/cancel');
+curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'POST');
+curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+curl_setopt($ch, CURLOPT_HTTPHEADER, ['Authorization: Bearer $CROSSLY_API_KEY']);
+$response = curl_exec($ch);
+curl_close($ch);
+echo $response;
+```
+
+**Ruby**
+
+```ruby
+require 'net/http'
+require 'uri'
+
+uri = URI('https://crossly.net/api/v1/vault-markets/agent/drafts/{id}/cancel')
+req = Net::HTTP::Post.new(uri)
+req['Authorization'] = 'Bearer $CROSSLY_API_KEY'
+res = Net::HTTP.start(uri.hostname, uri.port, use_ssl: uri.scheme == 'https') do |http|
+  http.request(req)
+end
+puts res.body
+```
+
+**Java**
+
+```java
+import java.net.URI;
+import java.net.http.*;
+import java.net.http.HttpRequest.BodyPublishers;
+
+HttpClient client = HttpClient.newHttpClient();
+HttpRequest request = HttpRequest.newBuilder()
+    .uri(URI.create("https://crossly.net/api/v1/vault-markets/agent/drafts/{id}/cancel"))
+    .header("Authorization", "Bearer $CROSSLY_API_KEY")
+    .method("POST", BodyPublishers.noBody())
+    .build();
+HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+System.out.println(response.body());
+```
+
+---
+
+<sub>Source: [https://crossly.net/docs/ref-createvaultmarketagentdraftcancel](https://crossly.net/docs/ref-createvaultmarketagentdraftcancel). This repository mirrors the published Crossly docs; corrections are welcome as [issues](https://github.com/crossly-dev/crossly-docs/issues/new/choose).</sub>

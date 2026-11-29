@@ -1,0 +1,54 @@
+# Mirror the published Crossly docs into this repository.
+#
+# Every six hours, on dispatch, and on a `crossly-docs-updated` repository_dispatch (sent after a docs publish):
+# scripts/sync.mjs reads each space's llms.txt and llms-full.txt from crossly.net, rewrites the space folders and the
+# READMEs, and this job commits whatever changed with the repository's own GITHUB_TOKEN. No secrets are involved:
+# the source is exactly what any visitor can read.
+name: sync
+
+on:
+  schedule:
+    - cron: '41 */6 * * *'
+  workflow_dispatch:
+  repository_dispatch:
+    types: [crossly-docs-updated]
+
+concurrency:
+  group: sync
+  cancel-in-progress: false
+
+permissions:
+  contents: read
+
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: '22'
+      - run: node scripts/sync.mjs
+      - name: commit
+        run: |
+          git add -A guides api shop-docs shop-help README.md
+          if git diff --cached --quiet; then
+            echo "No changes." >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          count() { git diff --cached --diff-filter="$1" --name-only -- '*.md' | grep -vc 'README\.md$' || true; }
+          added=$(count A); changed=$(count M); removed=$(count D)
+          title="docs: sync from crossly.net ($added added, $changed changed, $removed removed)"
+          git diff --cached --name-status -- '*.md' | grep -v 'README\.md$' | head -200 > files.txt || true
+          {
+            echo "### $title"
+            echo
+            sed 's/^/    /' files.txt
+          } >> "$GITHUB_STEP_SUMMARY"
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git commit -q -m "$title" -m "$(head -c 6000 files.txt)"
+          git push origin HEAD:main

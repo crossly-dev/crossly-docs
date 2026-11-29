@@ -1,0 +1,309 @@
+<!-- Synced from https://crossly.net/docs/ref-updatevaultmarketsetgoal.md by scripts/sync.mjs. Do not edit here: open an issue instead. -->
+# Change what a piece must be to count (condition, grade mode, grade). Refused while a basket bid works: cancel it first.
+
+> Read this page on crossly.net: **[crossly.net/docs/ref-updatevaultmarketsetgoal](https://crossly.net/docs/ref-updatevaultmarketsetgoal)**, the always-current version.
+
+## Change what a piece must be to count (condition, grade mode, grade). Refused while a basket bid works: cancel it first.
+
+**`PATCH https://crossly.net/api/v1/vault-markets/set-goals/{id}`** — Change what a piece must be to count (condition, grade mode, grade). Refused while a basket bid works: cancel it first.
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| `id` | path | string | yes |  |
+
+### Responses
+
+**200** — OK
+
+Fields: as for `200` of `POST /v1/vault-markets/set-goals`.
+
+```json
+{
+  "id": "string",
+  "createdAt": "string",
+  "status": "active",
+  "category": "string",
+  "total": 0,
+  "title": "string",
+  "completedAt": "string",
+  "options": {
+    "conditions": [
+      "string"
+    ],
+    "grades": [
+      "string"
+    ]
+  },
+  "href": "string",
+  "brandSlug": "string",
+  "target": {
+    "text": "string",
+    "condition": "string",
+    "gradeMode": "any",
+    "gradeKey": "string"
+  },
+  "held": 0,
+  "progress": "string",
+  "modelSlug": "string",
+  "basket": {
+    "id": "string",
+    "goalId": "string",
+    "clientBasketId": "string",
+    "status": "completed",
+    "endReason": "string",
+    "budgetCents": 0,
+    "maxBpsOverMark": 0,
+    "feeBoundBps": 0,
+    "funding": "card",
+    "source": "string",
+    "committedCents": 0,
+    "spentCents": 0,
+    "leftCents": 0,
+    "counts": {
+      "working": 0,
+      "filled": 0,
+      "cancelled": 0,
+      "rejected": 0
+    },
+    "createdAt": "string",
+    "endedAt": "string",
+    "legs": [
+      {
+        "id": "string",
+        "skuId": "string",
+        "title": "string",
+        "bookKey": "string",
+        "markCents": 0,
+        "limitCents": 0,
+        "orderId": "string",
+        "status": "pending",
+        "error": "string",
+        "filledCents": 0
+      }
+    ]
+  },
+  "pieces": [
+    {
+      "number": 0,
+      "held": true,
+      "units": 0,
+      "onShelf": true,
+      "vaultItemId": "string",
+      "bid": {
+        "bookKey": "string",
+        "markCents": 0,
+        "quality": "string"
+      },
+      "skuId": "string",
+      "title": "string",
+      "imageUrl": "string"
+    }
+  ],
+  "missing": 0,
+  "complete": true,
+  "setFound": true,
+  "priced": 0,
+  "missingMarkCents": 0,
+  "tooBig": true,
+  "cardSetHref": "string"
+}
+```
+
+**400** — Error
+
+Fields: as for `400` of `GET /v1/public/templates/{token}`.
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "details": {}
+  },
+  "correlationId": "string"
+}
+```
+
+**401** — Error
+
+Fields: as for `400` of `GET /v1/public/templates/{token}`.
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "details": {}
+  },
+  "correlationId": "string"
+}
+```
+
+**403** — Error
+
+Fields: as for `400` of `GET /v1/public/templates/{token}`.
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "details": {}
+  },
+  "correlationId": "string"
+}
+```
+
+**404** — Error
+
+Fields: as for `400` of `GET /v1/public/templates/{token}`.
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "details": {}
+  },
+  "correlationId": "string"
+}
+```
+
+**429** — Error
+
+Fields: as for `400` of `GET /v1/public/templates/{token}`.
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "details": {}
+  },
+  "correlationId": "string"
+}
+```
+
+**500** — Error
+
+Fields: as for `400` of `GET /v1/public/templates/{token}`.
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "details": {}
+  },
+  "correlationId": "string"
+}
+```
+
+### Code samples
+
+**cURL**
+
+```curl
+curl -X PATCH "https://crossly.net/api/v1/vault-markets/set-goals/{id}" \
+  -H "Authorization: Bearer $CROSSLY_API_KEY"
+```
+
+**TypeScript**
+
+```typescript
+const res = await fetch('https://crossly.net/api/v1/vault-markets/set-goals/{id}', {
+  method: 'PATCH',
+  headers: {
+    'Authorization': 'Bearer $CROSSLY_API_KEY',
+  },
+});
+const data = await res.json();
+```
+
+**Python**
+
+```python
+import requests
+
+res = requests.request(
+    "PATCH",
+    "https://crossly.net/api/v1/vault-markets/set-goals/{id}",
+    headers={
+    "Authorization": "Bearer $CROSSLY_API_KEY",
+    },
+)
+data = res.json()
+```
+
+**Go**
+
+```go
+package main
+
+import (
+	"fmt"
+	"io"
+	"net/http"
+)
+
+func main() {
+	req, _ := http.NewRequest("PATCH", "https://crossly.net/api/v1/vault-markets/set-goals/{id}", nil)
+	req.Header.Set("Authorization", "Bearer $CROSSLY_API_KEY")
+	res, _ := http.DefaultClient.Do(req)
+	defer res.Body.Close()
+	body, _ := io.ReadAll(res.Body)
+	fmt.Println(string(body))
+}
+```
+
+**PHP**
+
+```php
+<?php
+$ch = curl_init();
+curl_setopt($ch, CURLOPT_URL, 'https://crossly.net/api/v1/vault-markets/set-goals/{id}');
+curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'PATCH');
+curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+curl_setopt($ch, CURLOPT_HTTPHEADER, ['Authorization: Bearer $CROSSLY_API_KEY']);
+$response = curl_exec($ch);
+curl_close($ch);
+echo $response;
+```
+
+**Ruby**
+
+```ruby
+require 'net/http'
+require 'uri'
+
+uri = URI('https://crossly.net/api/v1/vault-markets/set-goals/{id}')
+req = Net::HTTP::Patch.new(uri)
+req['Authorization'] = 'Bearer $CROSSLY_API_KEY'
+res = Net::HTTP.start(uri.hostname, uri.port, use_ssl: uri.scheme == 'https') do |http|
+  http.request(req)
+end
+puts res.body
+```
+
+**Java**
+
+```java
+import java.net.URI;
+import java.net.http.*;
+import java.net.http.HttpRequest.BodyPublishers;
+
+HttpClient client = HttpClient.newHttpClient();
+HttpRequest request = HttpRequest.newBuilder()
+    .uri(URI.create("https://crossly.net/api/v1/vault-markets/set-goals/{id}"))
+    .header("Authorization", "Bearer $CROSSLY_API_KEY")
+    .method("PATCH", BodyPublishers.noBody())
+    .build();
+HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+System.out.println(response.body());
+```
+
+---
+
+<sub>Source: [https://crossly.net/docs/ref-updatevaultmarketsetgoal](https://crossly.net/docs/ref-updatevaultmarketsetgoal). This repository mirrors the published Crossly docs; corrections are welcome as [issues](https://github.com/crossly-dev/crossly-docs/issues/new/choose).</sub>

@@ -1,0 +1,268 @@
+<!-- Synced from https://crossly.net/shop/docs/ref-buyer.md by scripts/sync.mjs. Do not edit here: open an issue instead. -->
+# Buyer
+
+> Read this page on crossly.net: **[crossly.net/shop/docs/ref-buyer](https://crossly.net/shop/docs/ref-buyer)**, the always-current version.
+
+Endpoints in Buyer.
+
+- [Your Crossly shopping profile — name, email, saved address, Bucks balance.](ref-getbuyerprofile) — GET /v1/buyer/profile
+- [What you have bought on Crossly, newest first.](ref-listbuyerorders) — GET /v1/buyer/orders
+- [What is in your Crossly cart.](ref-listbuyercart) — GET /v1/buyer/cart
+- [Your Scout cashback — pending, confirmed, paid.](ref-listbuyercashback) — GET /v1/buyer/cashback
+- [Your wishlists.](ref-listbuyerwishlists) — GET /v1/buyer/wishlists
+- [Create a wishlist.](ref-createbuyerwishlist) — POST /v1/buyer/wishlists
+- [What is on one wishlist.](ref-listbuyerwishlistitems) — GET /v1/buyer/wishlists/{id}/items
+- [Add a listing to a wishlist.](ref-createbuyerwishlistitem) — POST /v1/buyer/wishlists/{id}/items
+- [Offers you have made, newest first (last 100).](ref-listbuyeroffers) — GET /v1/buyer/offers
+- [Offer a price on a listing.](ref-createbuyeroffer) — POST /v1/buyer/offers
+- [Auctions you have bid in — bidding, won or lost (last 100).](ref-listbuyerauctions) — GET /v1/buyer/auctions
+- [An auction’s bid history, highest first, bidders anonymised.](ref-listbuyerauctionbids) — GET /v1/buyer/auctions/{slug}/bids
+- [Place a bid, optionally with a proxy maximum. A WINNING BID IS CHARGED AUTOMATICALLY.](ref-createbuyerauctionbid) — POST /v1/buyer/auctions/{slug}/bids
+- [Where you stand in one auction — your max, leading, won, must you pay.](ref-getbuyerauctionme) — GET /v1/buyer/auctions/{slug}/me
+- [The counts behind the account badge — unread messages, offers waiting, orders to review.](ref-getbuyerbadge) — GET /v1/buyer/badges
+- [Your order history as CSV text (up to 5,000 orders).](ref-getbuyerorderexport) — GET /v1/buyer/orders/export
+- [What you can do with one order right now — cancel, confirm receipt, report not received, leave feedback.](ref-getbuyerordereligibility) — GET /v1/buyer/orders/{id}/eligibility
+- [Resolution center — every case you opened (returns, not received, problems).](ref-listbuyercases) — GET /v1/buyer/cases
+- [One case — its state, the message thread, and the return parcel if there is one.](ref-getbuyercase) — GET /v1/buyer/cases/{id}
+- [Orders from the last 60 days that are on their way or arrived and still need your feedback.](ref-listbuyerfeedbackpending) — GET /v1/buyer/feedback/pending
+- [Feedback you have left sellers, newest first — with the ids you revise by.](ref-listbuyerfeedback) — GET /v1/buyer/feedback
+- [Leave feedback on up to 25 orders at once, with optional detailed seller ratings.](ref-createbuyerfeedback) — POST /v1/buyer/feedback
+- [Items you saved for later out of your cart (last 200).](ref-listbuyercartsaved) — GET /v1/buyer/cart/saved
+- [Your combined-shipping total requests, newest per seller.](ref-listbuyertotalrequests) — GET /v1/buyer/total-requests
+- [Ask a seller for one combined shipping total on everything of theirs in your cart.](ref-createbuyertotalrequest) — POST /v1/buyer/total-requests
+- [Sellers you follow, with how many new listings each has since you last looked.](ref-listbuyerfollowingsellers) — GET /v1/buyer/following/sellers
+- [The gift finder’s questions: recipients, interests, budgets.](ref-getbuyergiftfinderoption) — GET /v1/buyer/gift-finder/options
+- [Live listings for a recipient, interest and budget.](ref-listbuyergiftfinder) — GET /v1/buyer/gift-finder
+- [A listing’s flat measurements, compared with your saved reference garments.](ref-getbuyerlistingfit) — GET /v1/buyer/listings/{slug}/fit
+- [What the same brand and category resold for on Crossly, and the buyback offer when enabled.](ref-getbuyerlistingresalevalue) — GET /v1/buyer/listings/{slug}/resale-value
+- [The sourced footprint of making a new equivalent; null when no published figure applies.](ref-getbuyerlistingimpact) — GET /v1/buyer/listings/{slug}/impact
+- [Frequently bought together / complete the look.](ref-getbuyerlistingboughttogether) — GET /v1/buyer/listings/{slug}/bought-together
+- [The seller’s public reviews: summary, text, photos, replies.](ref-listbuyerlistingsellerreviews) — GET /v1/buyer/listings/{slug}/seller-reviews
+- [One-tap questions this listing supports; send one as `quick` on a message.](ref-listbuyerlistingquickquestions) — GET /v1/buyer/listings/{slug}/quick-questions
+- [The card break this listing sells spots in, if any; the seed is revealed after the draw.](ref-getbuyerlistingbreak) — GET /v1/buyer/listings/{slug}/break
+- [The group buy open on this listing, if any.](ref-getbuyerlistinggroupbuy) — GET /v1/buyer/listings/{slug}/group-buy
+- [Your subscribe & save standing orders.](ref-listbuyersubscriptions) — GET /v1/buyer/subscriptions
+- [Your buyer-agent hunts and what they did.](ref-listbuyerhunts) — GET /v1/buyer/hunts
+- [Start a buyer-agent hunt — over a search (filters), or auto-buy on one listing (listingSlug: buy it once its price, sale applied, is within maxPriceCents). `offer` and `buy` modes also need buyer:checkout:write, and the budget is checked against this key’s spending controls.](ref-createbuyerhunt) — POST /v1/buyer/hunts
+- [Shop-together rooms you are in.](ref-listbuyertogether) — GET /v1/buyer/together
+- [Start a shop-together room.](ref-createbuyertogether) — POST /v1/buyer/together
+- [The subscribe & save discount and intervals on a listing; null when the seller has none.](ref-getbuyerlistingsubscribeoffer) — GET /v1/buyer/listings/{slug}/subscribe-offer
+- [The sourced footprint your secondhand purchases avoided.](ref-getbuyerimpact) — GET /v1/buyer/impact
+- [Your buyback guarantees and requests.](ref-listbuyerbuybacks) — GET /v1/buyer/buybacks
+- [Purchases you split, with each share’s status.](ref-listbuyersplits) — GET /v1/buyer/splits
+- [What a return would refund for each reason, by when, and any return already open.](ref-getbuyerpurchasereturn) — GET /v1/buyer/purchases/{id}/return
+- [Return a purchase under the seller’s policy, or send back a try-at-home item. With reason doesnt_fit, `fit` (small | large) says which way, and it feeds your size memory.](ref-createbuyerpurchasereturn) — POST /v1/buyer/purchases/{id}/return
+- [Your owner story on a purchase, passed on to the next owner if you resell it.](ref-getbuyerpurchasestory) — GET /v1/buyer/purchases/{id}/story
+- [Write your owner story (280 characters); it travels with the item if you resell it.](ref-updatebuyerpurchasestory) — PUT /v1/buyer/purchases/{id}/story
+- [Garment kinds and the measurements each takes.](ref-getbuyerfitvocabulary) — GET /v1/buyer/fit/vocabulary
+- [Your saved reference garments for fit comparison.](ref-listbuyerfitrefs) — GET /v1/buyer/fit/refs
+- [Save a reference garment (flat measurements, inches) to compare listings against.](ref-createbuyerfitref) — POST /v1/buyer/fit/refs
+- [Card-break spots you hold or bought, with what each pulled.](ref-listbuyerbreaks) — GET /v1/buyer/breaks
+- [A card break’s board: spots, holders, and the seed after the draw.](ref-getbuyerbreak) — GET /v1/buyer/breaks/{id}
+- [A shop-together room: members, the board with votes, and chat.](ref-getbuyertogether) — GET /v1/buyer/together/{code}
+- [Themed shopping parties, live and upcoming.](ref-listbuyerparties) — GET /v1/buyer/parties
+- [One shopping party.](ref-getbuyerparty) — GET /v1/buyer/parties/{slug}
+- [Listings shared to a party, featured first.](ref-listbuyerpartylistings) — GET /v1/buyer/parties/{slug}/listings
+- [What matching items actually sold for on Crossly: median, quartiles, by month, and recent sales. Needs q, brand or category.](ref-getbuyerpriceguide) — GET /v1/buyer/price-guide
+- [A creator storefront: profile, affiliate code, and shelves of live picks.](ref-getbuyercreator) — GET /v1/buyer/creators/{handle}
+- [The auction running on a live stream right now, if any. Bid on it by its `slug` at POST /v1/buyer/auctions/:slug/bids.](ref-getbuyerlivestreamauction) — GET /v1/buyer/live-streams/{id}/auction
+- [Carrier pickup points (UPS Access Point / FedEx Hold at Location) near an address; pass one as `pickupPoint` to POST /v1/buyer/checkout.](ref-listbuyerpickuppoints) — GET /v1/buyer/pickup-points
+- [Where a purchase is going when not to your door: the pickup point (with its release code) or its ship-together consolidation.](ref-getbuyerpurchasedelivery) — GET /v1/buyer/purchases/{id}/delivery
+- [Your ship-together orders: parcels at the hub, and the one box out.](ref-listbuyerconsolidations) — GET /v1/buyer/consolidations
+- [Market variants you watch, with the price you are waiting for.](ref-listbuyermarketwatches) — GET /v1/buyer/market/watches
+- [Watch a market variant: alert at or below a price, or on any drop.](ref-createbuyermarketwatch) — POST /v1/buyer/market/watches
+- [Your resting market bids.](ref-listbuyermarketbids) — GET /v1/buyer/market/bids
+- [Place a fixed-price market bid. SPENDS MONEY: it fills against the lowest ask at or under your price and charges your saved card (plus the fast-ship premium when fastShip is set and it fills from vault stock). deliverTo vault keeps it in your Crossly vault; gradeWith sends a raw card to a Grading run first. Checked against this key’s spending controls; send an Idempotency-Key.](ref-createbuyermarketbid) — POST /v1/buyer/market/bids
+- [Seller at a glance: member since, completed sales, independent rating, typical handling time, dispute rate, trust tier, badges — and the plain sentences the profile shows.](ref-getbuyersellertrust) — GET /v1/buyer/sellers/{username}/trust
+- [What your vault is worth now: value at the market prices (marks come only from trades) split into reliable and indicative marks, cost and P&L, today’s change, and an estimate of what the units free to sell would fetch from the bids resting on the book now. Read only.](ref-getbuyervaultmarketworth) — GET /v1/buyer/vault-markets/worth
+- [Each unit you hold in the vault at its market price, with the mark’s quality (A or B reliable, C indicative, none), cost, P&L and where it stands (stored, listed, lent, pledged, at the grader); `meta` carries the totals and the units you have out on loan.](ref-listbuyervaultmarketholdings) — GET /v1/buyer/vault-markets/holdings
+- [Your Vault Markets value by day at the marks (oldest first, today live) over `days` (default 90), and today’s change against yesterday’s close.](ref-getbuyervaultmarkethistory) — GET /v1/buyer/vault-markets/history
+- [The book keys you watch, with mark and its quality, 24 h and 7 d change, and the last 30 daily marks.](ref-listbuyervaultmarketwatchlist) — GET /v1/buyer/vault-markets/watchlist
+- [Instant Exit quotes for what you hold, one per book key: the best resting bid (yours left out), its share of the mark, the bid levels, units held and which are free to sell, and why a key cannot be sold instantly. A quote, not an order.](ref-listbuyervaultmarketinstantexit) — GET /v1/buyer/vault-markets/instant-exit
+- [The Instant Exit quote for one vault unit you hold, and whether it can be sold now.](ref-getbuyervaultmarketinstantexit) — GET /v1/buyer/vault-markets/instant-exit/{id}
+- [Crossly indexes over vault book keys (category, brand, curated, composite, segment, and your own), each with its level now and change since the last daily close. Index levels are valued only from the book’s marks.](ref-listbuyervaultmarketindexes) — GET /v1/buyer/vault-markets/indexes
+- [One index with its published daily closes (oldest first, `days` default 365) and its level now.](ref-getbuyervaultmarketindex) — GET /v1/buyer/vault-markets/indexes/{slug}
+- [Your Vault Shares: shares and percent of each item, cost, implied value at the last share price (display only, never a mark), subscriptions and payouts.](ref-getbuyervaultmarketshare) — GET /v1/buyer/vault-markets/shares
+- [Vault Shares series: open offerings first, then trading. Terms, progress, last share price and implied item value, and your holding.](ref-listbuyervaultmarketshareseries) — GET /v1/buyer/vault-markets/shares/series
+- [One Vault Shares series: the offering, the share book, the latest fills, holders as percentages (nobody named) and buyouts.](ref-getbuyervaultmarketsharesery) — GET /v1/buyer/vault-markets/shares/series/{id}
+- [Fractional options series on Crossly prices (indexes, and tier A item keys with 90 days of reliable marks): underlying, status and eligibility. Read only.](ref-listbuyervaultmarketoptionseries) — GET /v1/buyer/vault-markets/options/series
+- [The option chain for an underlying (index slug or book key): expiries, and for one expiry each strike’s call and put with bid / ask, last, open interest, theoretical price, implied vol (display only) and Greeks. Prices are cents per contract.](ref-getbuyervaultmarketoptionchain) — GET /v1/buyer/vault-markets/options/chain/{underlying}
+- [The at-the-money implied vol on an underlying’s nearest expiry, for display: derived from the options book, quality C, never a mark.](ref-getbuyervaultmarketoptioniv) — GET /v1/buyer/vault-markets/options/iv/{underlying}
+- [Your fractional options positions with their marks, P&L and Greeks (open by default; `status` all for closed and settled too). Read only.](ref-getbuyervaultmarketoptionposition) — GET /v1/buyer/vault-markets/options/positions
+- ["Will it hit?" prediction markets on Crossly prices (filter by book key, index slug, kind, status, expiry or text): strike, expiry, best Yes bid and ask, last price and the probability (the market's own price, display only).](ref-listbuyervaultmarketpredictionmarkets) — GET /v1/buyer/vault-markets/predictions/markets
+- [One prediction market: terms, the Yes ladder (live and practice), recent trades, settlement history and the series rules with their hash.](ref-getbuyervaultmarketpredictionmarket) — GET /v1/buyer/vault-markets/predictions/markets/{id}
+- [Your prediction positions (practice and live): side, contracts, cost, value at the last price, payout or refund once settled.](ref-listbuyervaultmarketpredictionpositions) — GET /v1/buyer/vault-markets/predictions/positions
+- [The busiest open prediction markets and their odds (the Trading Floor board). Anonymous.](ref-getbuyervaultmarketpredictionboard) — GET /v1/buyer/vault-markets/predictions/board
+- [A prediction market’s probability over time (display only, never a mark), candles on the Yes price, volume and open interest (`range` 1d, 1w, 1m, all; `venue` live or paper).](ref-getbuyervaultmarketpredictionmarkethistory) — GET /v1/buyer/vault-markets/predictions/markets/{id}/history
+- [One expiry’s markets with your holdings in each and their real worst and best case across them.](ref-getbuyervaultmarketpredictionevent) — GET /v1/buyer/vault-markets/predictions/events/{id}
+- [Opt-in forecaster leaderboards (`period` week | month | all; `metric` pnl | accuracy | brier; `venue` live | paper).](ref-getbuyervaultmarketpredictionleaderboard) — GET /v1/buyer/vault-markets/predictions/leaderboard
+- [A prediction market’s (or series’) discussion thread. Read only.](ref-listbuyervaultmarketpredictioncomments) — GET /v1/buyer/vault-markets/predictions/comments
+- [The options strategies the picker builds (vertical, calendar, diagonal, straddle, strangle, butterfly, iron condor, collar) and what each does. Read only.](ref-listbuyervaultmarketoptionstrategies) — GET /v1/buyer/vault-markets/options/strategies
+- [Options analytics on an underlying: vol surface and smile, IV rank and percentile, open interest and volume by strike and expiry, put/call ratios, expected move and historical vol. Derived, display only. Read only.](ref-getbuyervaultmarketoptionanalytic) — GET /v1/buyer/vault-markets/options/analytics/{underlying}
+- [Your options portfolio Greeks, a scenario's P&L (`priceShift`, `volShift`, `daysForward`) and the beta-weighted delta against an index. Read only.](ref-getbuyervaultmarketoptionrisk) — GET /v1/buyer/vault-markets/options/risk
+- [Your options strategies (working by default) with their legs, net price per unit and fills. Read only.](ref-listbuyervaultmarketoptioncombos) — GET /v1/buyer/vault-markets/options/combos
+- [Your options notices: expiry warnings, auto-closes, exercises, assignments, expiries worthless and rolls. Read only.](ref-listbuyervaultmarketoptionnotices) — GET /v1/buyer/vault-markets/options/notices
+- [Upcoming and open Vault Shares drops: phase, countdown, allocation (first come, pro-rata or lottery), your Crossly One early-access time (never a better price).](ref-listbuyervaultmarketsharedrops) — GET /v1/buyer/vault-markets/shares/drops
+- [Theme baskets: model portfolios of Vault Shares series you would own directly, never a fund.](ref-listbuyervaultmarketsharebaskets) — GET /v1/buyer/vault-markets/shares/baskets
+- [One theme basket: its series, weights and prices, and your holdings against them.](ref-getbuyervaultmarketsharebasket) — GET /v1/buyer/vault-markets/shares/baskets/{id}
+- [A Vault Shares series’ full price history (candles), the offering price and the appraisal history. Display only, never a mark.](ref-getbuyervaultmarketshareseryhistory) — GET /v1/buyer/vault-markets/shares/series/{id}/history
+- [Your holder perks on a series: badge, visit links, viewing days and your bookings.](ref-getbuyervaultmarketshareseryperk) — GET /v1/buyer/vault-markets/shares/series/{id}/perks
+- [Your recurring Vault Shares auto-invest plans.](ref-listbuyervaultmarketshareautoinvest) — GET /v1/buyer/vault-markets/shares/auto-invest
+- [Vault Shares gifts you sent or were offered.](ref-listbuyervaultmarketsharegifts) — GET /v1/buyer/vault-markets/shares/gifts
+- [Add a listing to your cart.](ref-createbuyercartitem) — POST /v1/buyer/cart/items
+- [Remove a line from your cart.](ref-deletebuyercartitem) — DELETE /v1/buyer/cart/items/{id}
+- [Price the cart, delivered — item, shipping, tax, total.](ref-createbuyercartquote) — POST /v1/buyer/cart/quote
+- [Gift cards you bought, newest first.](ref-listbuyergiftcards) — GET /v1/buyer/gift-cards
+- [Start a gift card purchase.](ref-createbuyergiftcard) — POST /v1/buyer/gift-cards
+- [Gift card credit on your account, and when it expires.](ref-listbuyergiftcardcredit) — GET /v1/buyer/gift-cards/credit
+- [Redeem a gift card code into your own balance.](ref-createbuyergiftcardredeem) — POST /v1/buyer/gift-cards/redeem
+- [Your saved cards, the default first.](ref-listbuyerpaymentmethods) — GET /v1/buyer/payment-methods
+- [Make one of your saved cards the default.](ref-updatebuyerpaymentmethoddefault) — PUT /v1/buyer/payment-methods/{id}/default
+- [Answer a seller’s counteroffer — accept, decline, or counter back.](ref-createbuyerofferrespond) — POST /v1/buyer/offers/{id}/respond
+- [Withdraw an offer you made that the seller has not answered.](ref-deletebuyeroffer) — DELETE /v1/buyer/offers/{id}
+- [Retract your bids under eBay’s rules — a typo, a changed listing, or an unreachable seller.](ref-createbuyerauctionretract) — POST /v1/buyer/auctions/{slug}/retract
+- [Pay for an auction you won whose automatic charge did not go through.](ref-createbuyerauctionpay) — POST /v1/buyer/auctions/{slug}/pay
+- [Cancel an order before it ships — refunds it in full.](ref-createbuyerordercancel) — POST /v1/buyer/orders/{id}/cancel
+- [Confirm you received an order.](ref-createbuyerorderreceived) — POST /v1/buyer/orders/{id}/received
+- [Open an item-not-received case.](ref-createbuyerorderinr) — POST /v1/buyer/orders/{id}/inr
+- [Report a seller to Crossly’s trust team.](ref-createbuyersellerreport) — POST /v1/buyer/sellers/{username}/report
+- [Report a store to Crossly’s trust team.](ref-createbuyerstorereport) — POST /v1/buyer/stores/{slug}/report
+- [Accept or reject the seller’s partial-refund offer on a case.](ref-createbuyercaserespond) — POST /v1/buyer/cases/{id}/respond
+- [Propose your own refund figure on a case.](ref-createbuyercasecounter) — POST /v1/buyer/cases/{id}/counter
+- [Post a message on a case thread.](ref-createbuyercasemessage) — POST /v1/buyer/cases/{id}/messages
+- [Ask Crossly to step in on a case.](ref-createbuyercaseescalate) — POST /v1/buyer/cases/{id}/escalate
+- [Withdraw a case you opened.](ref-createbuyercasewithdraw) — POST /v1/buyer/cases/{id}/withdraw
+- [Revise feedback you left, within 60 days.](ref-updatebuyerfeedback) — PATCH /v1/buyer/feedback/{id}
+- [Move a cart line to saved-for-later.](ref-createbuyercartitemsaveforlater) — POST /v1/buyer/cart/items/{id}/save-for-later
+- [Move a saved item back into your cart, at today’s price.](ref-createbuyercartsavedmovetocart) — POST /v1/buyer/cart/saved/{id}/move-to-cart
+- [Remove an item from saved-for-later. Returns the remaining list.](ref-deletebuyercartsaved) — DELETE /v1/buyer/cart/saved/{id}
+- [Cancel a total request you made.](ref-deletebuyertotalrequest) — DELETE /v1/buyer/total-requests/{id}
+- [Delete a wishlist and everything on it.](ref-deletebuyerwishlist) — DELETE /v1/buyer/wishlists/{id}
+- [Rename a wishlist, or make it public / private.](ref-updatebuyerwishlist) — PATCH /v1/buyer/wishlists/{id}
+- [Take a listing off a wishlist.](ref-deletebuyerwishlistitem) — DELETE /v1/buyer/wishlists/{id}/items/{slug}
+- [Share a wishlist — makes it public and returns its link.](ref-createbuyerwishlistshare) — POST /v1/buyer/wishlists/{id}/share
+- [Remove one listing from your recently viewed.](ref-deletebuyerrecentlyviewed) — DELETE /v1/buyer/recently-viewed/{slug}
+- [Clear your recently viewed list.](ref-deletebuyerrecentlyviewed2) — DELETE /v1/buyer/recently-viewed
+- [Clear the "new listings" count on a followed seller, or on all of them.](ref-createbuyerfollowingsellerseen) — POST /v1/buyer/following/sellers/seen
+- [Subscribe & save: a standing order charged to your saved card every interval. Checked against this key’s spending controls; send an Idempotency-Key.](ref-createbuyerlistingsubscribe) — POST /v1/buyer/listings/{slug}/subscribe
+- [Pause, resume, skip the next delivery, change the interval, or cancel.](ref-updatebuyersubscription) — PATCH /v1/buyer/subscriptions/{id}
+- [Split a purchase: one pay link per person; nobody is charged until all have paid.](ref-createbuyerlistingsplit) — POST /v1/buyer/listings/{slug}/split
+- [Tip the seller on one of your shipped orders, charged to your saved card. One tip per order; $1–$500; checked against this key’s spending controls.](ref-createbuyerordertip) — POST /v1/buyer/orders/{id}/tip
+- [Pause, resume or stop a hunt.](ref-updatebuyerhunt) — PATCH /v1/buyer/hunts/{id}
+- [Join a group buy: a hold at the starting price, captured at the price the group reaches. Checked against this key’s spending controls; send an Idempotency-Key.](ref-createbuyergroupbuyjoin) — POST /v1/buyer/group-buys/{id}/join
+- [Leave a group buy and release your hold.](ref-createbuyergroupbuyleave) — POST /v1/buyer/group-buys/{id}/leave
+- [Ask Crossly to buy an item back under its buyback guarantee.](ref-createbuyerbuybackrequest) — POST /v1/buyer/buybacks/{id}/request
+- [Add a listing to a shop-together board.](ref-createbuyertogetheritem) — POST /v1/buyer/together/{code}/items
+- [Cart optimizer: send a shopping list (one item per line, "2 Charizard Base Set") and get the cheapest delivered basket across sellers — one pick per line, items + each seller’s shipping with free-shipping thresholds applied. fewestPackages prefers fewer sellers. Nothing is added to the cart.](ref-createbuyercartoptimizer) — POST /v1/buyer/cart-optimizer
+- [What an item in your collection would fetch now: the top open bid on the market for the same variant, condition and grade, and Crossly’s instant offer in store credit when that is switched on (a quote valid for a limited time).](ref-getbuyercollectionoffer) — GET /v1/buyer/collection/{id}/offer
+- [Your instant offers: live quotes, accepted ones awaiting a label, approved ones (with the prepaid label) and paid ones.](ref-listbuyerinstantoffers) — GET /v1/buyer/instant-offers
+- [Accept Crossly’s instant offer on a collection item. Ops then send a prepaid label; the store credit is paid once the item arrives and checks out.](ref-createbuyerinstantofferaccept) — POST /v1/buyer/instant-offers/{id}/accept
+- [Sets you are collecting — a catalogue brand + model you own at least two pieces of — with owned / total and percent complete, most complete first; and whether you show on set leaderboards.](ref-listbuyercollectionsets) — GET /v1/buyer/collection/sets
+- [One set: every piece (owned or missing, with its lowest ask on the market), what completing it would cost now, and the leaderboard of collectors who opted in, with your rank.](ref-getbuyercollectionset) — GET /v1/buyer/collection/sets/{category}/{brand}/{model}
+- [Show or hide yourself (by your public handle) on set leaderboards.](ref-updatebuyercollectionsetleaderboard) — PUT /v1/buyer/collection/sets/leaderboard
+- [A graded listing’s cert, checked with the grader: the seller’s claim (grader, grade, cert number), status (verified, mismatch, not_found, or unchecked where the grader has no lookup), population and how many graded higher where the grader publishes them, and the grader’s own cert page.](ref-getbuyerlistingcert) — GET /v1/buyer/listings/{slug}/cert
+- [What you own in the Crossly vault: stored (authenticated, on a shelf), listed for sale, or on its way home — with the price to ship one home.](ref-listbuyervault) — GET /v1/buyer/vault
+- [Sell a vault item on the market at your price. It is already authenticated, so when it sells nothing ships in: the buyer keeps it vaulted or it ships straight to them.](ref-createbuyervaultlist) — POST /v1/buyer/vault/{id}/list
+- [Take a vault item off the market; it stays stored.](ref-createbuyervaultunlist) — POST /v1/buyer/vault/{id}/unlist
+- [Ship a vault item home, standard or expedited. The shipping, any storage it owes and the early-withdrawal fee (within 90 days of arriving) are charged to your saved card now, all checked against this key’s spending controls; send an Idempotency-Key.](ref-createbuyervaultwithdraw) — POST /v1/buyer/vault/{id}/withdraw
+- [Before you bid or buy: whether the lowest ask is vault stock (keep it vaulted, or pay fastShipCents to rush it), and the grading runs a raw card can go straight to (pass gradeWith on the bid).](ref-getbuyermarketpurchaseoption) — GET /v1/buyer/market/purchase-options
+- [Packs you can open: price, every tier with its published odds, what is left in it and its value range, and the expected value of one opening.](ref-listbuyerpacks) — GET /v1/buyer/packs
+- [Your provably-fair seeds: the active server-seed commitment (sha256), your client seed and nonce, and every retired seed in full so past openings can be re-run.](ref-getbuyerpackfairness) — GET /v1/buyer/packs/fairness
+- [Reveal your current server seed and start a new one (optionally with your own client seed). Refused while an opening is awaiting payment.](ref-createbuyerpackfairnessrotate) — POST /v1/buyer/packs/fairness/rotate
+- [One pack: tiers and odds, items left, expected value, the chase items still in it.](ref-getbuyerpack) — GET /v1/buyer/packs/{slug}
+- [Open a pack. SPENDS MONEY: charges the pack price to your saved card, then pulls one real item by the published odds (provably fair: see /buyer/packs/fairness) into your Crossly vault. confirmAdult must be true. Checked against this key’s spending controls; send an Idempotency-Key.](ref-createbuyerpackopen) — POST /v1/buyer/packs/{slug}/open
+- [Your pulls: what you got, its value, sell-back status, and the fairness proof for each (the server seed once rotated).](ref-listbuyerpackopenings) — GET /v1/buyer/pack-openings
+- [Sell a pull straight back for Crossly credit at the pack’s buyback rate, within its window, while it is still in your vault.](ref-createbuyerpackopeningsellback) — POST /v1/buyer/pack-openings/{id}/sell-back
+- [Whether an AI try-on is offered for this listing (a wearable with a photo) and whether the image model is configured.](ref-getbuyerlistingtryon) — GET /v1/buyer/listings/{slug}/try-on
+- [Render an AI try-on of this listing on the buyer’s own photo (base64 `photo`, or `reuseLastPhoto`). `confirmSelfAdult` must be true: the photo is of the buyer and they are 18+. Wearables only; capped per day; 503 naming TRYON_API_KEY when no image model is configured.](ref-createbuyerlistingtryon) — POST /v1/buyer/listings/{slug}/try-on
+- [Your AI try-ons: the rendered images (labelled AI-generated wherever shown).](ref-listbuyertryons) — GET /v1/buyer/try-ons
+- [Delete a try-on and its images — or pass `all` to delete every photo and result.](ref-deletebuyertryon) — DELETE /v1/buyer/try-ons/{id}
+- [A spoken summary of a listing (accessibility): the text, built only from the listing’s own fields and the seller’s description, and the recording of it when one exists.](ref-getbuyerlistingaudiosummary) — GET /v1/buyer/listings/{slug}/audio-summary
+- [Record the spoken summary of a listing (cached per listing version). 503 naming TTS_API_KEY when no speech provider is configured.](ref-createbuyerlistingaudiosummary) — POST /v1/buyer/listings/{slug}/audio-summary
+- [Whether Crossly takes USDC (Stripe stablecoin payments: Solana, Ethereum, Base, Polygon), and its per-order limit. Paying needs the buyer’s wallet, so it happens in the browser checkout, never unattended.](ref-getbuyercheckoutusdc) — GET /v1/buyer/checkout/usdc
+- [Your protection plans (bought at checkout with `protection`): status, term, coverage, contract id, and any refund.](ref-listbuyerprotectionplans) — GET /v1/buyer/protection-plans
+- [Cancel a protection plan. The insurer decides what is refundable (pro-rata after the free-look window); that amount goes back to the card.](ref-createbuyerprotectionplancancel) — POST /v1/buyer/protection-plans/{id}/cancel
+- [What a product passport tag opens: the item, whether it was authenticated, how many owners on Crossly and since when — never who or for how much.](ref-getbuyerpassport) — GET /v1/buyer/passports/{code}
+- [Claim a passport as the item’s current owner (the buyer of its latest sale) — shown as “in its owner’s hands” until it sells again.](ref-createbuyerpassportclaim) — POST /v1/buyer/passports/{code}/claim
+- [What a live show will sell, in order: each item, its price, and whether it is still available.](ref-listbuyerlivestreamlineup) — GET /v1/buyer/live-streams/{id}/lineup
+- [The live show a purchase was bought in, with the offset (seconds) into its replay where it sold. null when it was not bought in a show.](ref-getbuyerpurchaselivemoment) — GET /v1/buyer/purchases/{id}/live-moment
+- [Your one-box-per-show shipments: every order won in a show ships together, and postage is charged once (the rest refunded when it ships).](ref-listbuyerliveshipments) — GET /v1/buyer/live-shipments
+- [Items you sent as gifts: whether the teaser went out, whether it arrived and was opened, and any thank-you. Send one with `gift` on checkout.](ref-listbuyergiftsent) — GET /v1/buyer/gifts/sent
+- [Invite a friend into a chat with a seller: a single-use link (7 days) that makes whoever opens it a guest who can read and post. Only the thread’s buyer can invite; at most 5 guests.](ref-createbuyerconversationinvite) — POST /v1/buyer/conversations/{id}/invite
+- [Join a chat you were invited into, as a guest.](ref-createbuyerconversationjoin) — POST /v1/buyer/conversations/join/{token}
+- [Guests in a chat.](ref-listbuyerconversationguests) — GET /v1/buyer/conversations/{id}/guests
+- [Remove a guest (the thread’s buyer), or leave (a guest, with your own user id).](ref-deletebuyerconversationguest) — DELETE /v1/buyer/conversations/{id}/guests/{userId}
+- [Share a wishlist with a co-editor: a single-use link (14 days). Members add and remove items; only the owner renames, deletes or removes members. At most 20.](ref-createbuyerwishlistinvite) — POST /v1/buyer/wishlists/{id}/invite
+- [Join a wishlist you were invited to edit.](ref-createbuyerwishlistjoin) — POST /v1/buyer/wishlists/join/{token}
+- [Co-editors of a shared wishlist.](ref-listbuyerwishlistmembers) — GET /v1/buyer/wishlists/{id}/members
+- [Remove a co-editor (the owner), or leave a list shared with you (your own user id).](ref-deletebuyerwishlistmember) — DELETE /v1/buyer/wishlists/{id}/members/{userId}
+- [Your outfit boards: collages of listings, each with a share link.](ref-listbuyerboards) — GET /v1/buyer/boards
+- [Create an outfit board.](ref-createbuyerboard) — POST /v1/buyer/boards
+- [A shared outfit board, by its link token.](ref-getbuyerboardshared) — GET /v1/buyer/boards/shared/{token}
+- [One of your boards with its layout: each item’s x, y and width as fractions of the board, and stacking order.](ref-getbuyerboard) — GET /v1/buyer/boards/{id}
+- [Delete a board.](ref-deletebuyerboard) — DELETE /v1/buyer/boards/{id}
+- [Rename a board, change its description, or make it public / private.](ref-updatebuyerboard) — PATCH /v1/buyer/boards/{id}
+- [Replace a board’s layout: items by platform listing id or slug, with x, y, w (0–1) and z. At most 40.](ref-updatebuyerboardlayout) — PUT /v1/buyer/boards/{id}/layout
+- [Add a listing (by slug) to a board, at the next free spot.](ref-createbuyerboarditem) — POST /v1/buyer/boards/{id}/items
+- [Take a listing off a board.](ref-deletebuyerboarditem) — DELETE /v1/buyer/boards/{id}/items/{platformListingId}
+- [Shop-the-look tags on a story or lookbook photo: each tagged listing and where it sits on the image (x, y as fractions).](ref-listbuyerhotspots) — GET /v1/buyer/hotspots
+- [Sellers’ loyalty clubs you belong to: your spend with each, your tier and its discount, and the next tier.](ref-listbuyerclubs) — GET /v1/buyer/clubs
+- [A seller’s loyalty club: its tiers (spend threshold, discount, perks) and your standing. null when the seller has none.](ref-getbuyersellerclub) — GET /v1/buyer/sellers/{sellerUserId}/club
+- [Join a seller’s loyalty club (free). Your tier’s discount then applies to their items — the best of it and any other rate you have with them, never stacked.](ref-createbuyersellerclubjoin) — POST /v1/buyer/sellers/{sellerUserId}/club/join
+- [Leave a seller’s loyalty club.](ref-deletebuyersellerclubjoin) — DELETE /v1/buyer/sellers/{sellerUserId}/club/join
+- [The price today. When the seller has the same item live on another marketplace for less, this IS that price (`priceMatch` says where from), and `lowestAnywhere` lists the marketplaces it is guaranteed not to be cheaper on. `priceCheck` rates it against real sales of the same catalog item in the same condition over the last 180 days (great / good / fair / high, with the median and middle-half range in cents); null until there are 3+ sales from 2+ sellers.](ref-getbuyercataloglistingprice) — GET /v1/buyer/catalog/listings/{slug}/price
+- [Price protection on one order: if the item gets cheaper before `until`, the difference is credited to your Bucks automatically. `creditedCents` is what it has paid so far.](ref-getbuyerorderpriceprotection) — GET /v1/buyer/orders/{id}/price-protection
+- [Ask the seller for a video of an item (one open request per item). The seller is notified; their answer appears on the listing for every buyer.](ref-createbuyercataloglistingvideorequest) — POST /v1/buyer/catalog/listings/{slug}/video-requests
+- [Videos the seller recorded for this item on request, newest first, with the question each one answers.](ref-listbuyercataloglistingvideos) — GET /v1/buyer/catalog/listings/{slug}/videos
+- [Your video requests and their answers.](ref-listbuyervideorequests) — GET /v1/buyer/video-requests
+- [Your gift registries.](ref-listbuyerregistries) — GET /v1/buyer/registries
+- [Start a gift registry (wedding, baby, birthday, housewarming, graduation, other). Items are added like any wishlist item; set shipAddressId to one of your saved addresses so guests can buy — they never see it.](ref-createbuyerregistry) — POST /v1/buyer/registries
+- [Find a registry by its name or the registrant’s name. Current and recent registries only.](ref-listbuyerregistrysearch) — GET /v1/buyer/registries/search
+- [One of your registries: items with how many are wanted and bought.](ref-getbuyerregistry) — GET /v1/buyer/registries/{id}
+- [Delete a registry (and the wishlist behind it).](ref-deletebuyerregistry) — DELETE /v1/buyer/registries/{id}
+- [Edit a registry: title, kind, date, message, ship-to address.](ref-updatebuyerregistry) — PATCH /v1/buyer/registries/{id}
+- [How many of an item you want (1–50).](ref-updatebuyerregistryitem) — PUT /v1/buyer/registries/{id}/items/{platformListingId}
+- [Your thank-you list: who bought what off the registry, and whether you have thanked them.](ref-listbuyerregistrygifts) — GET /v1/buyer/registries/{id}/gifts
+- [Tick a gift as thanked (or untick it).](ref-createbuyerregistrygiftthanked) — POST /v1/buyer/registries/{id}/gifts/{giftId}/thanked
+- [A registry as a guest sees it: items, how many are still wanted, and whether it can ship. Never the address.](ref-getbuyerregistrybytoken) — GET /v1/buyer/registry/{token}
+- [Your layaways: price, paid so far, what is left, and the installment schedule. Put an item on layaway at checkout with layawayItemIds.](ref-listbuyerlayaways) — GET /v1/buyer/layaways
+- [One layaway and its schedule.](ref-getbuyerlayaway) — GET /v1/buyer/layaways/{id}
+- [Pay some (at least $1) or all of what is left now, on the saved card. Paid in full, it ships.](ref-createbuyerlayawaypay) — POST /v1/buyer/layaways/{id}/pay
+- [Cancel a layaway: everything paid comes back except the layaway fee (10% of the price, at most $15).](ref-createbuyerlayawaycancel) — POST /v1/buyer/layaways/{id}/cancel
+- [Whether a listing is for rent: day and week rates, the refundable deposit, length limits, the turnaround buffer, and the dates already booked. null when it is not for rent.](ref-getbuyercataloglistingrental) — GET /v1/buyer/catalog/listings/{slug}/rental
+- [Book a rental. Returns a Stripe PaymentIntent client secret for rent + shipping both ways + deposit; the dates are held 30 minutes for payment. Crossly buys both labels; the deposit comes back after the item does.](ref-createbuyercataloglistingrental) — POST /v1/buyer/catalog/listings/{slug}/rental
+- [Price a rental: rent (the cheaper of by-the-day and by-the-week), both shipping legs once a ship-to is given, and the deposit. `problem` says why the dates can’t be booked.](ref-createbuyercataloglistingrentalquote) — POST /v1/buyer/catalog/listings/{slug}/rental/quote
+- [Your rentals: dates, status (reserved, out, returned, claimed, closed, cancelled), the return label, and what happened to the deposit.](ref-listbuyerrentals) — GET /v1/buyer/rentals
+- [Cancel a rental that has not shipped: everything is refunded.](ref-createbuyerrentalcancel) — POST /v1/buyer/rentals/{id}/cancel
+- [Answer a deposit claim: accept (the claim is paid, the rest refunded) or dispute (Crossly decides).](ref-createbuyerrentalclaimresponse) — POST /v1/buyer/rentals/{id}/claim-response
+- [Can you rent right now: ID-verified (a photo ID and a matching selfie, once), the verified name rentals ship to, and your standing (one rental at a time until your first comes back; none after one that never did).](ref-getbuyerrentaleligibility) — GET /v1/buyer/rentals/eligibility
+- [Start the ID check renting needs (Stripe Identity: photo ID + selfie). Open `url` (hosted) or use `clientSecret` with Stripe.js.](ref-createbuyerrentalidentitystart) — POST /v1/buyer/rentals/identity/start
+- [Photograph a rental on arrival (URLs you uploaded): your side of the condition record.](ref-createbuyerrentalarrivalphoto) — POST /v1/buyer/rentals/{id}/arrival-photos
+- [Upcoming and live seller events across Crossly, soonest first.](ref-listbuyerevents) — GET /v1/buyer/events
+- [A seller event: schedule, location, host, linked listings, live show, promo code, RSVP counts and your own RSVP.](ref-getbuyerevent) — GET /v1/buyer/events/{slug}
+- [RSVP to an event: going (counts against its capacity) or interested.](ref-createbuyereventrsvp) — POST /v1/buyer/events/{slug}/rsvp
+- [Take back your RSVP.](ref-deletebuyereventrsvp) — DELETE /v1/buyer/events/{slug}/rsvp
+- [This item against your size: the size you keep in this kind of item (and in this brand), whether this one is your size, smaller or larger, a warning if this brand and size ran small or large on you before, and how other buyers say the brand runs. null for an unsized item.](ref-getbuyercataloglistingmysize) — GET /v1/buyer/catalog/listings/{slug}/my-size
+- [Delivered orders with a size that you haven’t said how they fit (the last 60 days).](ref-listbuyersizememoryprompts) — GET /v1/buyer/size-memory/prompts
+- [Say how a delivered purchase fit: true_to_size, small or large. It teaches your size memory and, pooled with other buyers, how the brand runs.](ref-createbuyerpurchasefit) — POST /v1/buyer/purchases/{id}/fit
+- [The sizes learned from what you bought and kept, by kind of item (shoes, tops, bottoms, dresses, outerwear) and department.](ref-listbuyersizememorysizes) — GET /v1/buyer/size-memory/sizes
+- [Cancel a split you organised; every held share is released.](ref-createbuyersplitcancel) — POST /v1/buyer/splits/{id}/cancel
+- [Add tracking to a return you shipped on your own label.](ref-createbuyerreturntracking) — POST /v1/buyer/returns/{id}/tracking
+- [Cancel a return before it ships.](ref-createbuyerreturncancel) — POST /v1/buyer/returns/{id}/cancel
+- [Delete a reference garment.](ref-deletebuyerfitref) — DELETE /v1/buyer/fit/refs/{id}
+- [Hold a spot in a pick-your-spot break, then buy it through checkout before the hold lapses.](ref-createbuyerbreakspothold) — POST /v1/buyer/breaks/{id}/spots/{spotId}/hold
+- [Release a break spot you hold.](ref-deletebuyerbreakspothold) — DELETE /v1/buyer/breaks/{id}/spots/{spotId}/hold
+- [Join a shop-together room by its code.](ref-createbuyertogetherjoin) — POST /v1/buyer/together/{code}/join
+- [Leave a shop-together room.](ref-createbuyertogetherleave) — POST /v1/buyer/together/{code}/leave
+- [Take an item you added off a room’s board.](ref-deletebuyertogetheritem) — DELETE /v1/buyer/together/{code}/items/{id}
+- [Vote an item on a room’s board up (1), down (-1) or clear (0).](ref-createbuyertogetheritemvote) — POST /v1/buyer/together/{code}/items/{id}/vote
+- [Say something in a shop-together room.](ref-createbuyertogethermessage) — POST /v1/buyer/together/{code}/messages
+- [Stop watching a market variant.](ref-deletebuyermarketwatch) — DELETE /v1/buyer/market/watches/{id}
+- [Cancel a resting market bid.](ref-deletebuyermarketbid) — DELETE /v1/buyer/market/bids/{id}
+- [What this buyer has compared lately.](ref-listbuyeractivity) — GET /v1/buyer/activity
+- [Report an item your user is looking at, and get our answer.](ref-createbuyeractivity) — POST /v1/buyer/activity
+- [The shopping profile derived from that activity.](ref-getbuyerpreference) — GET /v1/buyer/preferences
+
+---
+
+<sub>Source: [https://crossly.net/shop/docs/ref-buyer](https://crossly.net/shop/docs/ref-buyer). This repository mirrors the published Crossly docs; corrections are welcome as [issues](https://github.com/crossly-dev/crossly-docs/issues/new/choose).</sub>

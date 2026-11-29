@@ -1,0 +1,284 @@
+<!-- Synced from https://crossly.net/docs/ref-createvaultmarketdealerpoolclose.md by scripts/sync.mjs. Do not edit here: open an issue instead. -->
+# Close a curve pool: its legs come off the book; what filled stays filled.
+
+> Read this page on crossly.net: **[crossly.net/docs/ref-createvaultmarketdealerpoolclose](https://crossly.net/docs/ref-createvaultmarketdealerpoolclose)**, the always-current version.
+
+## Close a curve pool: its legs come off the book; what filled stays filled.
+
+**`POST https://crossly.net/api/v1/vault-markets/dealer/pools/{id}/close`** — Close a curve pool: its legs come off the book; what filled stays filled.
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| `id` | path | string | yes |  |
+
+### Responses
+
+**200** — OK
+
+Fields: as for `200` of `POST /v1/vault-markets/dealer/pools`.
+
+```json
+{
+  "id": "string",
+  "bookKey": "string",
+  "kind": "string",
+  "delta": 0,
+  "feeBps": 0,
+  "spotCents": 0,
+  "startSpotCents": 0,
+  "depth": 0,
+  "units": 0,
+  "cashCents": 0,
+  "minPriceCents": 0,
+  "maxPriceCents": 0,
+  "unitsBought": 0,
+  "unitsSold": 0,
+  "boughtCents": 0,
+  "soldCents": 0,
+  "valueCents": 0,
+  "status": "string",
+  "state": "string",
+  "stateReason": "string",
+  "recycleProceeds": true,
+  "recycle": {
+    "recycledCents": 0,
+    "pendingCents": 0,
+    "problems": 0
+  },
+  "opsPause": {
+    "at": "string",
+    "reason": "string"
+  },
+  "ladder": {
+    "bids": [
+      {
+        "side": "ask",
+        "level": 0,
+        "priceCents": 0,
+        "spotAfterCents": 0
+      }
+    ],
+    "asks": [
+      {
+        "side": "ask",
+        "level": 0,
+        "priceCents": 0,
+        "spotAfterCents": 0
+      }
+    ],
+    "bidLimit": "floor",
+    "askLimit": "floor"
+  },
+  "legs": [
+    {
+      "orderId": "string",
+      "side": "string",
+      "level": 0,
+      "priceCents": 0,
+      "createdAt": "string"
+    }
+  ],
+  "checkedAt": "string",
+  "createdAt": "string",
+  "closedAt": "string"
+}
+```
+
+**400** — Error
+
+Fields: as for `400` of `GET /v1/public/templates/{token}`.
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "details": {}
+  },
+  "correlationId": "string"
+}
+```
+
+**401** — Error
+
+Fields: as for `400` of `GET /v1/public/templates/{token}`.
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "details": {}
+  },
+  "correlationId": "string"
+}
+```
+
+**403** — Error
+
+Fields: as for `400` of `GET /v1/public/templates/{token}`.
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "details": {}
+  },
+  "correlationId": "string"
+}
+```
+
+**404** — Error
+
+Fields: as for `400` of `GET /v1/public/templates/{token}`.
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "details": {}
+  },
+  "correlationId": "string"
+}
+```
+
+**429** — Error
+
+Fields: as for `400` of `GET /v1/public/templates/{token}`.
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "details": {}
+  },
+  "correlationId": "string"
+}
+```
+
+**500** — Error
+
+Fields: as for `400` of `GET /v1/public/templates/{token}`.
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "details": {}
+  },
+  "correlationId": "string"
+}
+```
+
+### Code samples
+
+**cURL**
+
+```curl
+curl -X POST "https://crossly.net/api/v1/vault-markets/dealer/pools/{id}/close" \
+  -H "Authorization: Bearer $CROSSLY_API_KEY"
+```
+
+**TypeScript**
+
+```typescript
+const res = await fetch('https://crossly.net/api/v1/vault-markets/dealer/pools/{id}/close', {
+  method: 'POST',
+  headers: {
+    'Authorization': 'Bearer $CROSSLY_API_KEY',
+  },
+});
+const data = await res.json();
+```
+
+**Python**
+
+```python
+import requests
+
+res = requests.request(
+    "POST",
+    "https://crossly.net/api/v1/vault-markets/dealer/pools/{id}/close",
+    headers={
+    "Authorization": "Bearer $CROSSLY_API_KEY",
+    },
+)
+data = res.json()
+```
+
+**Go**
+
+```go
+package main
+
+import (
+	"fmt"
+	"io"
+	"net/http"
+)
+
+func main() {
+	req, _ := http.NewRequest("POST", "https://crossly.net/api/v1/vault-markets/dealer/pools/{id}/close", nil)
+	req.Header.Set("Authorization", "Bearer $CROSSLY_API_KEY")
+	res, _ := http.DefaultClient.Do(req)
+	defer res.Body.Close()
+	body, _ := io.ReadAll(res.Body)
+	fmt.Println(string(body))
+}
+```
+
+**PHP**
+
+```php
+<?php
+$ch = curl_init();
+curl_setopt($ch, CURLOPT_URL, 'https://crossly.net/api/v1/vault-markets/dealer/pools/{id}/close');
+curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'POST');
+curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+curl_setopt($ch, CURLOPT_HTTPHEADER, ['Authorization: Bearer $CROSSLY_API_KEY']);
+$response = curl_exec($ch);
+curl_close($ch);
+echo $response;
+```
+
+**Ruby**
+
+```ruby
+require 'net/http'
+require 'uri'
+
+uri = URI('https://crossly.net/api/v1/vault-markets/dealer/pools/{id}/close')
+req = Net::HTTP::Post.new(uri)
+req['Authorization'] = 'Bearer $CROSSLY_API_KEY'
+res = Net::HTTP.start(uri.hostname, uri.port, use_ssl: uri.scheme == 'https') do |http|
+  http.request(req)
+end
+puts res.body
+```
+
+**Java**
+
+```java
+import java.net.URI;
+import java.net.http.*;
+import java.net.http.HttpRequest.BodyPublishers;
+
+HttpClient client = HttpClient.newHttpClient();
+HttpRequest request = HttpRequest.newBuilder()
+    .uri(URI.create("https://crossly.net/api/v1/vault-markets/dealer/pools/{id}/close"))
+    .header("Authorization", "Bearer $CROSSLY_API_KEY")
+    .method("POST", BodyPublishers.noBody())
+    .build();
+HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+System.out.println(response.body());
+```
+
+---
+
+<sub>Source: [https://crossly.net/docs/ref-createvaultmarketdealerpoolclose](https://crossly.net/docs/ref-createvaultmarketdealerpoolclose). This repository mirrors the published Crossly docs; corrections are welcome as [issues](https://github.com/crossly-dev/crossly-docs/issues/new/choose).</sub>

@@ -1,0 +1,26 @@
+# The docs folders are rewritten by every sync, so a pull request that edits them can't be merged as is: thank the
+# author and explain where the fix goes. pull_request_target only so it may comment on pull requests from forks;
+# nothing from the pull request is checked out or run.
+name: pull-request
+
+on:
+  pull_request_target:
+    types: [opened]
+
+permissions:
+  contents: read
+
+jobs:
+  explain:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      pull-requests: write
+    steps:
+      - env:
+          GH_TOKEN: ${{ github.token }}
+          PR: ${{ github.event.pull_request.number }}
+        run: |
+          files=$(gh pr view "$PR" --repo "$GITHUB_REPOSITORY" --json files --jq '.files[].path')
+          if ! echo "$files" | grep -qE '^(guides|api|shop-docs|shop-help)/|^README\.md$'; then exit 0; fi
+          gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body "Thanks for this! These files are synced from crossly.net every six hours, so an edit here would be overwritten by the next sync. We'll apply your fix at the source, and it will show up on crossly.net and here on its own; this pull request stays open until then. A report rather than a fix works just as well as an [issue](https://github.com/$GITHUB_REPOSITORY/issues/new/choose)."
