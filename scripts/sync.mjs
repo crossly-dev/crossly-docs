@@ -159,6 +159,7 @@ function rootReadme(synced) {
 </p>
 
 <p align="center">
+  <a href="https://crossly.net/register">Create a free account</a> ·
   <a href="https://crossly.net/guides">Seller guides</a> ·
   <a href="https://crossly.net/docs">API docs</a> ·
   <a href="https://crossly.net/shop/docs">Buyer API docs</a> ·
