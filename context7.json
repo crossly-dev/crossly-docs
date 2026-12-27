@@ -1,0 +1,7 @@
+{
+  "$schema": "https://context7.com/schema/context7.json",
+  "projectTitle": "Crossly Docs",
+  "description": "Documentation for Crossly, a crosslisting and inventory platform for resellers: seller guides, the REST API and webhooks, the buyer API and shopper help.",
+  "excludeFolders": ["scripts"],
+  "excludeFiles": ["CONTRIBUTING.md"]
+}
