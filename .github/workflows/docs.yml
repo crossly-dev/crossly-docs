@@ -1,0 +1,96 @@
+# The Read the Docs mirror (https://crossly-docs.readthedocs.io/), built the way Read the Docs builds it: the image
+# and Python .readthedocs.yaml names, only the pinned scripts/readthedocs/requirements.txt, mkdocs build --strict.
+# Runs on pull requests and on pushes to main, and after every sync run, because the commit a sync pushes with
+# GITHUB_TOKEN starts no push workflow. Nothing is published from here: Read the Docs builds the site itself.
+name: docs
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_run:
+    workflows: [sync]
+    types: [completed]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  build:
+    if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.12'
+      - name: docs site, built as Read the Docs builds it (pinned, strict)
+        env:
+          READTHEDOCS_CANONICAL_URL: https://crossly-docs.readthedocs.io/en/latest/
+        run: |
+          python -m venv "$RUNNER_TEMP/rtd-venv"
+          . "$RUNNER_TEMP/rtd-venv/bin/activate"
+          python -m pip install -q --upgrade --no-cache-dir pip setuptools
+          python -m pip install -q --upgrade --no-cache-dir mkdocs
+          python -m pip install -q --exists-action=w --no-cache-dir -r scripts/readthedocs/requirements.txt
+          python --version
+          python -m pip freeze --exclude setuptools | sort -f > "$RUNNER_TEMP/rtd-installed.txt"
+          cat "$RUNNER_TEMP/rtd-installed.txt"
+          grep -Ev '^[[:space:]]*(#|$)' scripts/readthedocs/requirements.txt | sort -f > "$RUNNER_TEMP/rtd-pinned.txt"
+          diff "$RUNNER_TEMP/rtd-pinned.txt" "$RUNNER_TEMP/rtd-installed.txt" \
+            || { echo "::error::scripts/readthedocs/requirements.txt (left) does not pin exactly what was installed (right)"; exit 1; }
+
+          out="$RUNNER_TEMP/rtd-html"
+          start=$(date +%s)
+          python -m mkdocs build --clean --site-dir "$out" --config-file mkdocs.yml --strict
+          seconds=$(( $(date +%s) - start ))
+
+          # Every synced Markdown file is a page (each README.md is an index page), plus the home page.
+          sources=$(find guides api shop-docs shop-help -name '*.md' | wc -l)
+          pages=$(find "$out" -name 'index.html' | wc -l)
+          [ "$pages" -eq "$((sources + 1))" ] || { echo "::error::$pages pages built for $sources synced files and the home page"; exit 1; }
+
+          # Every page but the home page names its crossly.net original as canonical.
+          grep -rL --include=index.html '<link rel="canonical" href="https://crossly.net/' "$out" | grep -vx "$out/index.html" > "$RUNNER_TEMP/no-canonical.txt" || true
+          if [ -s "$RUNNER_TEMP/no-canonical.txt" ]; then
+            head -20 "$RUNNER_TEMP/no-canonical.txt"
+            echo "::error::$(wc -l < "$RUNNER_TEMP/no-canonical.txt") pages have no crossly.net canonical link"
+            exit 1
+          fi
+          if grep -rl --include=index.html '<link rel="canonical" href="https://crossly-docs.readthedocs.io' "$out" | grep -vx "$out/index.html" | grep -q .; then
+            echo "::error::a synced page names readthedocs.io as canonical"; exit 1
+          fi
+
+          size=$(du -sh "$out" | cut -f1)
+          index=$(stat -c %s "$out/search/search_index.json")
+          {
+            echo "### Crossly Docs mirror"
+            echo
+            echo "| | |"
+            echo "|---|---|"
+            echo "| Pages | $pages ($sources synced files and the home page) |"
+            echo "| mkdocs build --strict | ${seconds}s |"
+            echo "| Built site | $size |"
+            echo "| search/search_index.json | $index bytes |"
+            echo
+            echo "Canonical links, the first page of each folder:"
+            echo
+            echo '```'
+            for dir in guides api shop-docs shop-help; do
+              page=$(find "$out/$dir" -mindepth 3 -name index.html | LC_ALL=C sort | awk 'NR == 1')
+              echo "${page#"$out"/}"
+              grep -o '<link rel="canonical"[^>]*>' "$page"
+              grep -o '<title>[^<]*</title>' "$page" | cut -c1-160
+              grep -o '<p class="crossly-live">.*</p>' "$page"
+            done
+            echo "index.html"
+            grep -o '<link rel="canonical"[^>]*>' "$out/index.html"
+            echo "sitemap.xml: $(grep -c '<loc>' "$out/sitemap.xml") addresses, the first $(grep -o '<loc>[^<]*</loc>' "$out/sitemap.xml" | awk 'NR == 1')"
+            echo '```'
+          } | tee -a "$GITHUB_STEP_SUMMARY"

@@ -1,0 +1,93 @@
+# The Read the Docs mirror of the Crossly documentation: https://crossly-docs.readthedocs.io/ (built by Read the Docs
+# from .readthedocs.yaml, and by .github/workflows/docs.yml with the same pinned scripts/readthedocs/requirements.txt
+# and the same command).
+#
+# There is no `nav` here and only the home page under scripts/readthedocs/src: scripts/readthedocs/hooks.py adds
+# every page of guides/, api/, shop-docs/ and shop-help/ and builds the navigation on each build, so a sync that adds
+# or removes pages needs no change here. It also gives each page its crossly.net address as canonical URL.
+#
+# Nothing the site is built from lives in a folder scripts/sync.mjs rewrites.
+site_name: Crossly Docs
+site_description: >-
+  A mirror of the Crossly documentation published at crossly.net: seller guides, the REST API docs, the buyer API
+  docs and shopper help.
+# Read the Docs serves the site under a language and version path and gives each build its canonical address
+# (https://crossly-docs.readthedocs.io/en/latest/, or a custom domain once one is set there); anywhere else, the root.
+# Pages synced from crossly.net do not use it for their canonical link: the hook points that at crossly.net.
+site_url: !ENV [READTHEDOCS_CANONICAL_URL, 'https://crossly-docs.readthedocs.io/']
+repo_url: https://github.com/crossly-dev/crossly-docs
+repo_name: crossly-dev/crossly-docs
+edit_uri: ''
+
+docs_dir: scripts/readthedocs/src
+hooks:
+  - scripts/readthedocs/hooks.py
+
+# With --strict (docs.yml, and fail_on_warning on Read the Docs) every one of these fails the build.
+validation:
+  nav:
+    omitted_files: warn
+    not_found: warn
+    absolute_links: warn
+  links:
+    not_found: warn
+    anchors: warn
+    absolute_links: warn
+    unrecognized_links: warn
+
+theme:
+  name: material
+  font: false
+  palette:
+    - media: '(prefers-color-scheme: dark)'
+      scheme: slate
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-sunny
+        name: Switch to light mode
+    - media: '(prefers-color-scheme: light)'
+      scheme: default
+      primary: custom
+      accent: custom
+      toggle:
+        icon: material/weather-night
+        name: Switch to dark mode
+  features:
+    - navigation.tabs
+    - navigation.indexes
+    - navigation.prune
+    - navigation.top
+    - content.code.copy
+    - search.highlight
+
+extra_css:
+  - stylesheets/crossly.css
+
+extra:
+  social:
+    - icon: material/book-open-variant
+      link: https://crossly.net/docs
+      name: Crossly API docs on crossly.net
+    - icon: material/storefront
+      link: https://crossly.net/guides
+      name: Crossly seller guides on crossly.net
+    - icon: fontawesome/brands/python
+      link: https://crossly.readthedocs.io/
+      name: Crossly Python SDK reference
+    - icon: fontawesome/brands/github
+      link: https://github.com/crossly-dev/crossly-docs
+      name: crossly-docs on GitHub
+
+# attr_list is left out on purpose: it would read the `{id}` of a path such as /v1/listings/{id} as attributes.
+markdown_extensions:
+  - tables
+  - toc:
+      permalink: true
+      toc_depth: 3
+  - pymdownx.highlight
+  - pymdownx.superfences
+  - pymdownx.magiclink
+
+plugins:
+  - search

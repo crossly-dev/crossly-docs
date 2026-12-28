@@ -1,0 +1,46 @@
+# Asks Read the Docs to rebuild https://crossly-docs.readthedocs.io/ when something the site is made from changes
+# on main, or by hand. The build is requested from here with the RTD_TOKEN repository secret (a Read the Docs API
+# token); without the secret the job warns and does nothing. The sync workflow requests the same build in its own
+# last step, because the commit it pushes with GITHUB_TOKEN does not start this workflow.
+name: docs-publish
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - .readthedocs.yaml
+      - mkdocs.yml
+      - 'scripts/readthedocs/**'
+      - scripts/sync.mjs
+      - 'guides/**'
+      - 'api/**'
+      - 'shop-docs/**'
+      - 'shop-help/**'
+      - .github/workflows/docs-publish.yml
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: docs-publish
+  cancel-in-progress: true
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: ask Read the Docs for a build
+        env:
+          RTD_TOKEN: ${{ secrets.RTD_TOKEN }}
+        run: |
+          [ -n "$RTD_TOKEN" ] || { echo "::warning::RTD_TOKEN is not set: the documentation site was not rebuilt"; exit 0; }
+          code=$(curl -sS -o out.json -w '%{http_code}' -X POST -H "Authorization: Token $RTD_TOKEN" \
+            "https://readthedocs.org/api/v3/projects/crossly-docs/versions/latest/builds/")
+          if [ "$code" = 202 ] || [ "$code" = 200 ] || [ "$code" = 201 ]; then
+            echo "Read the Docs: build started for latest"
+          else
+            echo "::error::Read the Docs answered $code"
+            exit 1
+          fi
