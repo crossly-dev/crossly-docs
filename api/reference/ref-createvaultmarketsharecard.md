@@ -7,6 +7,8 @@
 
 **`POST https://crossly.net/api/v1/vault-markets/share-cards`** — Make a verified share card of a position, a vault unit, a public index or your portfolio (`kind`, `refId`). The % on it is the price move since your real fill; amounts stay hidden unless `showAmounts`.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -16,10 +18,15 @@
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
 | `id` | string | yes |  |
-| `kind` | string | yes |  |
+| `kind` | string | yes | One of: `position` \| `unit` \| `portfolio` \| `index`. |
 | `verified` | boolean | yes |  |
 | `createdAt` | string | yes |  |
 | `showAmounts` | boolean | yes |  |
+| `owner` | object | yes |  |
+| `owner.handle` |  | yes |  |
+| `owner.displayName` | string | yes |  |
+| `owner.avatarUrl` |  | no |  |
+| `owner.profileUrl` |  | yes |  |
 | `title` | string | yes |  |
 | `subtitle` | string | no |  |
 | `imageUrl` | string | no |  |
@@ -27,7 +34,7 @@
 | `indexSlug` | string | no |  |
 | `mark` | object | no |  |
 | `mark.cents` | number | no |  |
-| `mark.quality` | string | yes |  |
+| `mark.quality` | string | yes | One of: `none` \| `C` \| `A` \| `B`. |
 | `mark.asOf` | string | no |  |
 | `level` | object | no |  |
 | `level.value` | number | no |  |
@@ -37,10 +44,10 @@
 | `level.insufficient` | boolean | yes |  |
 | `change` | object | yes |  |
 | `change.bps` | number | no |  |
-| `change.since` | string | no | What the % is measured from. |
+| `change.since` | string | no | What the % is measured from. One of: `fill` \| `entry` \| `cost` \| `inception`. |
 | `change.sinceAt` | string | no |  |
-| `change.state` | string | yes |  |
-| `change.side` | string | no |  |
+| `change.state` | string | yes | One of: `live` \| `open` \| `closed` \| `sold` \| `held` \| `gone`. |
+| `change.side` | string | no | One of: `short` \| `long` \| `own`. |
 | `amounts` | object | no | Only when the owner turned amounts on. |
 | `amounts.fillCents` | number | no |  |
 | `amounts.exitCents` | number | no |  |
@@ -62,6 +69,12 @@
   "verified": true,
   "createdAt": "string",
   "showAmounts": true,
+  "owner": {
+    "handle": {},
+    "displayName": "string",
+    "avatarUrl": {},
+    "profileUrl": {}
+  },
   "title": "string",
   "subtitle": "string",
   "imageUrl": "string",
@@ -81,7 +94,7 @@
   },
   "change": {
     "bps": 0,
-    "since": "entry",
+    "since": "fill",
     "sinceAt": "string",
     "state": "live",
     "side": "short"
@@ -114,6 +127,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -129,6 +144,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -144,6 +161,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -159,6 +178,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -174,6 +195,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -189,6 +212,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/world/wishes`** — The Wishing Fountain in the Commons: data.day (today, UTC), today (wishes everyone has made today) and mine (madeToday, days -- how many days you have wished on, the Wishmaker pin comes at 7 -- and nextAt, when tomorrow's wish opens). One wish a day; a wish is made by tossing a coin at the fountain in Crossly World, never over the API, and nothing is spent.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -46,6 +48,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -61,6 +65,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -76,6 +82,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -91,6 +99,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -106,6 +116,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -121,6 +133,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

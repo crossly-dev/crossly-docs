@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/shop/help/creating-your-account](https://crossly.net/shop/help/creating-your-account)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/shop/help/llms.txt](https://crossly.net/shop/help/llms.txt).
+
 You need a Crossly account to follow sellers, make offers, bid, keep a watchlist and see your orders in one place. There is no separate sign-up form: the first time you sign in with a new email address, your account is created.
 
 **One account for everything.** Your Crossly Shop account is the same account sellers use for their stores. If you already sell on Crossly, sign in with the same details; if you start selling later, you don't need a second account.

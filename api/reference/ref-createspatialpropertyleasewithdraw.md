@@ -7,6 +7,8 @@
 
 **`POST https://crossly.net/api/v1/spatial/property/leases/{id}/withdraw`** — Withdraw a lease offer nobody has accepted yet.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Parameters
 
 | Name | In | Type | Required | Description |
@@ -17,7 +19,7 @@
 
 **200** — OK
 
-Fields: as for `200` of `DELETE /v1/spatial/streets/requests/{id}`.
+Fields: as for `200` of `DELETE /v1/worlds/parental/invite`.
 
 ```json
 {
@@ -36,6 +38,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -51,6 +55,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -66,6 +72,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -81,6 +89,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -96,6 +106,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -111,6 +123,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

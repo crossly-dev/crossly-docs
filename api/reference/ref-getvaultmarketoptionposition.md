@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/vault-markets/options/positions`** — Your options positions: signed milli-contracts, average open price, the price it is settled to (Crossly venue), the theoretical mark, unrealised and realised P&L in cents, the Greeks for your size, the protective-put flag and your auto-deleveraging queue lights. `status` open (default) / all, `subaccountId`.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -17,26 +19,26 @@
 | --- | --- | --- | --- |
 | `account` | object | yes |  |
 | `account.label` | string | yes |  |
-| `account.kind` | string | yes |  |
+| `account.kind` | string | yes | One of: `individual` \| `subaccount`. |
 | `account.subaccountId` | string | no |  |
 | `positions` | GetVaultMarketOptionPositionResponsePositions[] | yes |  |
 | `positions.id` | string | yes |  |
-| `positions.venue` | string | yes |  |
+| `positions.venue` | string | yes | One of: `self` \| `partner`. |
 | `positions.status` | string | yes |  |
 | `positions.contract` | object | yes |  |
 | `positions.contract.id` | string | yes |  |
 | `positions.contract.symbol` | string | yes |  |
-| `positions.contract.type` | string | yes |  |
+| `positions.contract.type` | string | yes | One of: `put` \| `call`. |
 | `positions.contract.strikeCents` | number | yes |  |
 | `positions.contract.expiryDay` | string | yes |  |
 | `positions.contract.expiresAt` | string | yes |  |
-| `positions.contract.cycle` | string | yes |  |
-| `positions.contract.status` | string | yes |  |
+| `positions.contract.cycle` | string | yes | One of: `weekly` \| `monthly`. |
+| `positions.contract.status` | string | yes | One of: `expired` \| `open` \| `delisted` \| `settled` \| `frozen`. |
 | `positions.contract.lastPriceCents` | number | no |  |
 | `positions.contract.openInterestMilli` | number | yes |  |
 | `positions.contract.partnerSymbol` | string | no |  |
 | `positions.contract.seriesId` | string | yes |  |
-| `positions.contract.underlyingKind` | string | yes |  |
+| `positions.contract.underlyingKind` | string | yes | One of: `key` \| `share` \| `index`. |
 | `positions.contract.underlying` | string | yes |  |
 | `positions.contract.underlyingName` | string | yes |  |
 | `positions.contract.code` | string | yes |  |
@@ -75,8 +77,8 @@
         "strikeCents": 0,
         "expiryDay": "string",
         "expiresAt": "string",
-        "cycle": "monthly",
-        "status": "open",
+        "cycle": "weekly",
+        "status": "expired",
         "lastPriceCents": 0,
         "openInterestMilli": 0,
         "partnerSymbol": "string",
@@ -116,6 +118,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -131,6 +135,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -146,6 +152,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -161,6 +169,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -176,6 +186,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -191,6 +203,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

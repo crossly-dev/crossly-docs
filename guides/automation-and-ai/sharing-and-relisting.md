@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/sharing-and-relisting](https://crossly.net/guides/sharing-and-relisting)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 On social marketplaces such as Poshmark, Mercari, Depop and Vinted, a listing nobody has seen lately slides down the feed. Sellers fight that by sharing their closet every day, joining Posh Parties, relisting stale items and following back. Crossly does all of it with [automation rules](https://crossly.net/guides/automation-rules), from its own servers, so you don't need a browser open.
 
 Every action in this guide is set up the same way: **Automation → Rules → Create Rule**, pick a trigger (usually a schedule), pick the action below, fill in its settings and choose the marketplaces.
@@ -78,10 +80,10 @@ The Crossly Network is an opt-in pool of Crossly sellers who share, follow and l
 
 :::stepper
 ::step{title="Join"}
-Go to **Settings → Add-ons → Crossly Network** and click **Join the pool**. Joining is free and you can leave at any time.
+The Network moved out of Settings: go to **Automation → Settings → Crossly Network** and click **Join**. Joining is free and you can leave at any time.
 ::
 ::step{title="Choose what others may do"}
-Tick **Allow other members to share my listings**, **Allow other members to follow me** and **Allow other members to like my listings**.
+Switch on **Let other members share my listings**, **Let other members follow me** and **Let other members like my listings**.
 ::
 ::step{title="Give back with a rule"}
 Create a scheduled rule with one of the pool actions:

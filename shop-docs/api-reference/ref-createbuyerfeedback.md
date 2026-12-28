@@ -9,6 +9,8 @@
 
 Each entry is checked on its own — one refused comment never sinks the others; read `data[].ok`. Orders to review come from GET /v1/buyer/feedback/pending.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/shop/docs/llms.txt](https://crossly.net/shop/docs/llms.txt).
+
 ### Request body (`application/json`)
 
 | Field | Type | Required | Description |
@@ -87,6 +89,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -102,6 +106,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -117,6 +123,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -132,6 +140,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -147,6 +157,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -162,6 +174,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

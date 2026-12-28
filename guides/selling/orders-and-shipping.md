@@ -3,9 +3,11 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/orders-and-shipping](https://crossly.net/guides/orders-and-shipping)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 **Orders** is where you ship what you've sold. Every order from every connected marketplace lands in one list, with the buyer, the item, what you earned and what still needs doing. You can buy labels, print packing slips, mark orders shipped, message buyers, cancel and refund without opening each marketplace.
 
-Open it from **Orders** in the sidebar. The page has two views at the top: **Orders** (this guide) and **Customers** (see [Customers](https://crossly.net/guides/customers)).
+Open it from **Orders** in the sidebar. The page has three views at the top, each with its own address: **Orders** (this guide, /orders/orders), **Customers** (/orders/customers, see [Customers](https://crossly.net/guides/customers)) and **Returns** (/orders/returns, see [Returns](https://crossly.net/guides/returns)).
 
 ## The order list
 
@@ -42,7 +44,7 @@ Open the filter panel for more: **Platforms** (leave empty for every connected m
 Tick the box on each order (or select all) and a bar appears with:
 
 - **Buy labels**: buys the cheapest Crossly Shipping label for each selected order, picking the box and weight from the items. You confirm first, and it charges your shipping balance. Orders that fail are skipped and not charged; a results window shows each order's outcome. An order whose items have no weight (common for listings on flat-rate or free shipping) is skipped rather than labelled on a guess: open it and enter the weight under **Get rates**. See [Crossly Shipping](https://crossly.net/guides/crossly-shipping#buying-labels-in-bulk).
-- **Print slips**: one PDF with a packing slip per selected order. Each slip ends with your thank-you line, set in **Settings → Shipping → Packing Slip Message**.
+- **Print slips**: one PDF with a packing slip per selected order. Each slip ends with your thank-you line, set in **Settings → Shipping → Packing slip**, where you can also turn on a product passport QR (for a unit scanned in Pack mode), a **Shop my store** QR with a single-use thank-you discount for the buyer, and your store logo.
 - **Schedule pickup** and **SCAN form**: for orders with Crossly Shipping labels. See [Crossly Shipping](https://crossly.net/guides/crossly-shipping#pickups-and-scan-forms).
 - **Mark shipped**: marks every selected order shipped.
 - **Export CSV**: downloads the selected orders as a spreadsheet.
@@ -97,7 +99,7 @@ Every order shows who reports its parcel's progress, on its **Shipping** card:
 - **eBay and Shopify** report deliveries for the carriers they follow (USPS, UPS, FedEx, Canada Post, Royal Mail, and DHL on eBay). Crossly copies their updates onto the order for free: in transit, out for delivery and delivered on Shopify, delivered on eBay. The card says **Tracked by** the marketplace.
 - **Every other parcel** (an Etsy label, a carrier eBay or Shopify doesn't follow, a number you typed): Crossly's carrier tracking is **off** by default, because it uses tracking credits after the free monthly allowance. The card says **Crossly isn't tracking this parcel**, and the order stays **Shipped** until you mark it delivered.
 
-To track those parcels, open **Settings → Detected events → Rules** and change the rule **A tracking number came in** to **Track it with Crossly (uses tracking credits)**. You can limit it, for example to outside sales only or to one marketplace. Crossly never spends a credit on a parcel whose marketplace reports its delivery itself.
+To track those parcels, open **Settings → Detected events → Orders & returns**, choose **A tracking number came in** (the order page's **Turn on tracking** link opens it directly), and pick **Track it with Crossly (uses tracking credits)**. See [Detected events](https://crossly.net/guides/detected-events). You can limit it, for example to outside sales only or to one marketplace. Crossly never spends a credit on a parcel whose marketplace reports its delivery itself.
 
 ### Orders with several items
 

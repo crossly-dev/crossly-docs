@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/listing-templates](https://crossly.net/guides/listing-templates)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 If you list similar items again and again (vintage tees, sneakers, graded cards), you're retyping the same structure every time: the same title pattern, the same description boilerplate, the same condition notes and shipping line. **Templates** save that work. A template can fill a whole listing or drop a snippet into the description, and placeholders like `{brand}` and `{size}` fill in from the item you're listing.
 
 Templates live in the listing editor, in the **Templates** drawer.

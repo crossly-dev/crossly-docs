@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/world/contests/mine`** — Your contest entries (best score, attempts used, payment state) and prizes (granted, or owed until their gate opens).
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -20,20 +22,20 @@
 | `data.entries.id` | string | yes |  |
 | `data.entries.createdAt` | string | yes |  |
 | `data.entries.userId` | string | yes |  |
-| `data.entries.stripePaymentIntentId` | string | no |  |
 | `data.entries.attempts` | number | yes |  |
+| `data.entries.stripePaymentIntentId` | string | no |  |
 | `data.entries.contestId` | string | yes |  |
 | `data.entries.bestScore` | number | no |  |
 | `data.entries.bestAt` | string | no |  |
-| `data.entries.paymentState` | string | yes |  |
+| `data.entries.paymentState` | string | yes | One of: `pending` \| `none` \| `failed` \| `paid` \| `refunded`. |
 | `data.prizes` | GetWorldContestMineResponseDataPrizes[] | yes |  |
+| `data.prizes.status` | string | yes | One of: `failed` \| `granted` \| `owed_cbx` \| `owed_cosm` \| `owed_item` \| `owed_pin`. |
+| `data.prizes.note` | string | no |  |
 | `data.prizes.id` | string | yes |  |
+| `data.prizes.kind` | string | yes |  |
 | `data.prizes.ref` | string | no |  |
 | `data.prizes.createdAt` | string | yes |  |
 | `data.prizes.userId` | string | yes |  |
-| `data.prizes.status` | string | yes |  |
-| `data.prizes.kind` | string | yes |  |
-| `data.prizes.note` | string | no |  |
 | `data.prizes.amount` | number | yes |  |
 | `data.prizes.place` | number | yes |  |
 | `data.prizes.contestId` | string | yes |  |
@@ -46,8 +48,8 @@
         "id": "string",
         "createdAt": "2024-01-01T00:00:00Z",
         "userId": "string",
-        "stripePaymentIntentId": "string",
         "attempts": 0,
+        "stripePaymentIntentId": "string",
         "contestId": "string",
         "bestScore": 0,
         "bestAt": "2024-01-01T00:00:00Z",
@@ -56,13 +58,13 @@
     ],
     "prizes": [
       {
+        "status": "failed",
+        "note": "string",
         "id": "string",
+        "kind": "string",
         "ref": "string",
         "createdAt": "2024-01-01T00:00:00Z",
         "userId": "string",
-        "status": "failed",
-        "kind": "string",
-        "note": "string",
         "amount": 0,
         "place": 0,
         "contestId": "string"
@@ -81,6 +83,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -96,6 +100,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -111,6 +117,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -126,6 +134,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -141,6 +151,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -156,6 +168,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

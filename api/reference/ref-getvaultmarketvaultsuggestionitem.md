@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/vault-markets/vault-suggestions/items/{id}`** — One inventory item: its vault suggestion, or in plain words why there is none (`status`: suggested, not_found, no_stock, not_matched, in_vault or no_market).
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Parameters
 
 | Name | In | Type | Required | Description |
@@ -22,7 +24,7 @@
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
 | `inventoryItemId` | string | yes |  |
-| `status` | string | yes |  |
+| `status` | string | yes | One of: `not_found` \| `suggested` \| `in_vault` \| `no_stock` \| `not_matched` \| `no_market`. |
 | `message` | string | yes | Plain words: why it is or is not suggested. |
 | `suggestion` | object | no |  |
 | `suggestion.inventoryItemId` | string | yes |  |
@@ -34,7 +36,7 @@
 | `suggestion.condition` | string | yes | The condition it would go into the vault as (the seller can change it when sending). |
 | `suggestion.gradeKey` | string | no |  |
 | `suggestion.market` | object | yes |  |
-| `suggestion.market.tier` | string | yes |  |
+| `suggestion.market.tier` | string | yes | One of: `C` \| `A` \| `B` \| `D`. |
 | `suggestion.market.tierLabel` | string | yes |  |
 | `suggestion.market.markCents` | number | no |  |
 | `suggestion.market.markQuality` | string | yes |  |
@@ -49,7 +51,7 @@
 | `suggestion.instantExit.line` | string | yes |  |
 | `suggestion.listPriceCents` | number | no |  |
 | `suggestion.exitVsListBps` | number | no |  |
-| `suggestion.exitBasis` | string | no |  |
+| `suggestion.exitBasis` | string | no | One of: `mark` \| `list_price`. |
 | `suggestion.daysListed` | number | no |  |
 | `suggestion.vaultFee` | object | yes |  |
 | `suggestion.vaultFee.sellNowFeeBps` | number | yes |  |
@@ -59,7 +61,7 @@
 | `suggestion.vaultFee.netNowCents` | number | no | The best bid less the sell-now fee, null without a bid. |
 | `suggestion.vaultFee.line` | string | yes |  |
 | `suggestion.score` | number | yes |  |
-| `suggestion.strength` | string | yes |  |
+| `suggestion.strength` | string | yes | One of: `strong` \| `good` \| `worth_a_look`. |
 | `suggestion.parts` | object | yes |  |
 | `suggestion.parts.tier` | number | yes |  |
 | `suggestion.parts.exitVsList` | number | yes |  |
@@ -148,6 +150,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -163,6 +167,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -178,6 +184,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -193,6 +201,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -208,6 +218,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -223,6 +235,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

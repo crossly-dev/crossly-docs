@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/vault-markets/options/chain/{underlying}`** — The option chain for an underlying (index slug or book key): its expiries, and for one expiry (`expiry`, default the nearest) each strike's call and put with best bid / ask, last, open interest, the theoretical price at the reference vol, the implied vol of the mid (display only, never a mark) and the Greeks. Prices are cents per contract.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Parameters
 
 | Name | In | Type | Required | Description |
@@ -22,21 +24,21 @@
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
 | `underlying` | object | yes |  |
-| `underlying.kind` | string | yes |  |
+| `underlying.kind` | string | yes | One of: `key` \| `share` \| `index`. |
 | `underlying.ref` | string | yes |  |
 | `underlying.name` | string | yes |  |
 | `underlying.code` | string | yes |  |
 | `underlying.spotCents` | number | no |  |
 | `underlying.spotAsOf` | string | no |  |
 | `underlying.spotQuality` | string | yes |  |
-| `underlying.spotSource` | string | yes |  |
+| `underlying.spotSource` | string | yes | One of: `index_close` \| `mark` \| `share_vwap`. |
 | `series` | object | yes |  |
 | `series.id` | string | yes |  |
 | `series.status` | string | yes |  |
 | `series.refVol` | number | yes |  |
 | `series.eligibility` | object | yes |  |
 | `venue` | object | yes |  |
-| `venue.mode` | string | yes |  |
+| `venue.mode` | string | yes | One of: `self` \| `partner` \| `paper`. |
 | `venue.partnerMissing` | string[] | yes |  |
 | `venue.selfMissing` | string[] | yes |  |
 | `venue.termsVersion` | string | no |  |
@@ -61,17 +63,17 @@
 | `rows.call.tradable` | boolean | yes |  |
 | `rows.call.id` | string | yes |  |
 | `rows.call.symbol` | string | yes |  |
-| `rows.call.type` | string | yes |  |
+| `rows.call.type` | string | yes | One of: `put` \| `call`. |
 | `rows.call.strikeCents` | number | yes |  |
 | `rows.call.expiryDay` | string | yes |  |
 | `rows.call.expiresAt` | string | yes |  |
-| `rows.call.cycle` | string | yes |  |
-| `rows.call.status` | string | yes |  |
+| `rows.call.cycle` | string | yes | One of: `weekly` \| `monthly`. |
+| `rows.call.status` | string | yes | One of: `expired` \| `open` \| `delisted` \| `settled` \| `frozen`. |
 | `rows.call.lastPriceCents` | number | no |  |
 | `rows.call.openInterestMilli` | number | yes |  |
 | `rows.call.partnerSymbol` | string | no |  |
 | `rows.call.seriesId` | string | yes |  |
-| `rows.call.underlyingKind` | string | yes |  |
+| `rows.call.underlyingKind` | string | yes | One of: `key` \| `share` \| `index`. |
 | `rows.call.underlying` | string | yes |  |
 | `rows.call.underlyingName` | string | yes |  |
 | `rows.call.code` | string | yes |  |
@@ -87,17 +89,17 @@
 | `rows.put.tradable` | boolean | yes |  |
 | `rows.put.id` | string | yes |  |
 | `rows.put.symbol` | string | yes |  |
-| `rows.put.type` | string | yes |  |
+| `rows.put.type` | string | yes | One of: `put` \| `call`. |
 | `rows.put.strikeCents` | number | yes |  |
 | `rows.put.expiryDay` | string | yes |  |
 | `rows.put.expiresAt` | string | yes |  |
-| `rows.put.cycle` | string | yes |  |
-| `rows.put.status` | string | yes |  |
+| `rows.put.cycle` | string | yes | One of: `weekly` \| `monthly`. |
+| `rows.put.status` | string | yes | One of: `expired` \| `open` \| `delisted` \| `settled` \| `frozen`. |
 | `rows.put.lastPriceCents` | number | no |  |
 | `rows.put.openInterestMilli` | number | yes |  |
 | `rows.put.partnerSymbol` | string | no |  |
 | `rows.put.seriesId` | string | yes |  |
-| `rows.put.underlyingKind` | string | yes |  |
+| `rows.put.underlyingKind` | string | yes | One of: `key` \| `share` \| `index`. |
 | `rows.put.underlying` | string | yes |  |
 | `rows.put.underlyingName` | string | yes |  |
 | `rows.put.code` | string | yes |  |
@@ -160,8 +162,8 @@
         "strikeCents": 0,
         "expiryDay": "string",
         "expiresAt": "string",
-        "cycle": "monthly",
-        "status": "open",
+        "cycle": "weekly",
+        "status": "expired",
         "lastPriceCents": 0,
         "openInterestMilli": 0,
         "partnerSymbol": "string",
@@ -187,8 +189,8 @@
         "strikeCents": 0,
         "expiryDay": "string",
         "expiresAt": "string",
-        "cycle": "monthly",
-        "status": "open",
+        "cycle": "weekly",
+        "status": "expired",
         "lastPriceCents": 0,
         "openInterestMilli": 0,
         "partnerSymbol": "string",
@@ -213,6 +215,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -228,6 +232,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -243,6 +249,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -258,6 +266,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -273,6 +283,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -288,6 +300,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

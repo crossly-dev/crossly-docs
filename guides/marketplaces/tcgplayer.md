@@ -3,9 +3,11 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/tcgplayer](https://crossly.net/guides/tcgplayer)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 TCGplayer is the largest US marketplace for collectible card games: Pokémon, Magic: The Gathering, Yu-Gi-Oh and more. A TCGplayer listing isn't a free-form listing at all. It's a quantity and a price on a catalog **SKU**: one specific printing of one card, in one condition, language and finish.
 
-TCGplayer is **by request** in Crossly, and for an unusual reason: TCGplayer has stopped granting new API access. If you already hold a TCGplayer API key pair (established sellers and partners from before access closed), request TCGplayer and connect with them. If you don't, TCGplayer won't issue one, and there's nothing Crossly can do to change that.
+TCGplayer connects with **your own API keys** (the card shows **Connect with your own app**), and for an unusual reason: TCGplayer has stopped granting new API access. If you already hold a TCGplayer API key pair (established sellers and partners from before access closed), connect with it. If you don't, TCGplayer won't issue one, and there's nothing Crossly can do to change that.
 
 ## At a glance
 
@@ -21,11 +23,8 @@ TCGplayer is **by request** in Crossly, and for an unusual reason: TCGplayer has
 ## Connect TCGplayer
 
 :::stepper
-::step{title="Request access"}
-In **Settings → Platforms**, the TCGplayer card shows **By request**. Click **Request**, then **Request access**, and mention that you hold TCGplayer API keys. The team gets back to you within one business day and opens TCGplayer for your account.
-::
 ::step{title="Open the Connect dialog"}
-Once it's open, click **Connect** on the TCGplayer card. **Connect TCGplayer** asks for your keys.
+In **Settings → Platforms**, click **Connect with your own app** on the TCGplayer card. **Connect TCGplayer** asks for your keys.
 ::
 ::step{title="Paste your keys"}
 Paste the **Public key** and **Private key** from your TCGplayer API application. Crossly stores the pair encrypted and uses it to renew your access token, which TCGplayer expires every 14 days, so you won't need to reconnect.

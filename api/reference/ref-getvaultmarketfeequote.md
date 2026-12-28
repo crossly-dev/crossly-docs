@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/vault-markets/fees/quote`** — Your fee for an order at a price: as maker (the order rests) and as taker (it fills at once), with the programme that sets your rate and any Crossly One trim. A buyer's fee is added to the price; a seller's comes out of the proceeds.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -15,47 +17,41 @@
 
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
-| `paidOnTop` | boolean | yes |  |
+| `bookKey` | string | yes |  |
+| `side` | string | yes | One of: `buy` \| `sell`. |
+| `priceCents` | number | yes |  |
+| `quantity` | number | yes |  |
+| `maker` | object | yes |  |
+| `maker.role` | string | yes | One of: `maker` \| `taker`. |
+| `maker.program` | string | yes | One of: `retail` \| `volume` \| `lp` \| `dmm`. |
+| `maker.rateBps` | number | yes |  |
+| `maker.trimCents` | number | yes | Crossly One trim, per unit, already taken off. |
+| `maker.perUnitCents` | number | yes |  |
+| `maker.totalCents` | number | yes |  |
+| `taker` | object | yes |  |
+| `taker.role` | string | yes | One of: `maker` \| `taker`. |
+| `taker.program` | string | yes | One of: `retail` \| `volume` \| `lp` \| `dmm`. |
+| `taker.rateBps` | number | yes |  |
+| `taker.trimCents` | number | yes | Crossly One trim, per unit, already taken off. |
+| `taker.perUnitCents` | number | yes |  |
+| `taker.totalCents` | number | yes |  |
+| `floorBps` | number | yes |  |
+| `paidOnTop` | boolean | yes | True for a buyer: the fee is added to the price. A seller's comes out of the proceeds. |
 | `programs` | object | yes |  |
 | `programs.lp` | boolean | yes |  |
 | `programs.dmm` | boolean | yes |  |
 | `programs.volumeTier` | boolean | yes |  |
-| `programs.memberTier` | string | no |  |
-| `side` | string | yes |  |
-| `priceCents` | number | yes |  |
-| `quantity` | number | yes |  |
-| `maker` | object | yes |  |
-| `maker.role` | string | yes |  |
-| `maker.program` | string | yes |  |
-| `maker.rateBps` | number | yes |  |
-| `maker.trimCents` | number | yes |  |
-| `maker.perUnitCents` | number | yes |  |
-| `maker.totalCents` | number | yes |  |
-| `taker` | object | yes |  |
-| `taker.role` | string | yes |  |
-| `taker.program` | string | yes |  |
-| `taker.rateBps` | number | yes |  |
-| `taker.trimCents` | number | yes |  |
-| `taker.perUnitCents` | number | yes |  |
-| `taker.totalCents` | number | yes |  |
-| `floorBps` | number | yes |  |
-| `bookKey` | string | yes |  |
+| `programs.memberTier` | string | no | One of: `pro` \| `classic`. |
 
 ```json
 {
-  "paidOnTop": true,
-  "programs": {
-    "lp": true,
-    "dmm": true,
-    "volumeTier": true,
-    "memberTier": "pro"
-  },
+  "bookKey": "string",
   "side": "buy",
   "priceCents": 0,
   "quantity": 0,
   "maker": {
     "role": "maker",
-    "program": "volume",
+    "program": "retail",
     "rateBps": 0,
     "trimCents": 0,
     "perUnitCents": 0,
@@ -63,14 +59,20 @@
   },
   "taker": {
     "role": "maker",
-    "program": "volume",
+    "program": "retail",
     "rateBps": 0,
     "trimCents": 0,
     "perUnitCents": 0,
     "totalCents": 0
   },
   "floorBps": 0,
-  "bookKey": "string"
+  "paidOnTop": true,
+  "programs": {
+    "lp": true,
+    "dmm": true,
+    "volumeTier": true,
+    "memberTier": "pro"
+  }
 }
 ```
 
@@ -83,6 +85,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -98,6 +102,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -113,6 +119,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -128,6 +136,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -143,6 +153,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -158,6 +170,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

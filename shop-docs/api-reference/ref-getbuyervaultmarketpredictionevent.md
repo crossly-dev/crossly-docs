@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/buyer/vault-markets/predictions/events/{id}`** — One expiry’s markets with your holdings in each and their real worst and best case across them.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/shop/docs/llms.txt](https://crossly.net/shop/docs/llms.txt).
+
 ### Parameters
 
 | Name | In | Type | Required | Description |
@@ -24,15 +26,15 @@
 | `eventId` | string | yes |  |
 | `expiryDay` | string | yes |  |
 | `seriesCode` | string | yes |  |
-| `unit` | string | yes |  |
-| `venue` | string | yes |  |
+| `unit` | string | yes | One of: `cents` \| `points`. |
+| `venue` | string | yes | One of: `self` \| `partner` \| `paper`. |
 | `playMoney` | boolean | yes |  |
 | `bucketSet` | boolean | yes |  |
 | `markets` | GetBuyerVaultMarketPredictionEventResponseMarkets[] | yes |  |
 | `markets.id` | string | yes |  |
 | `markets.ticker` | string | yes |  |
 | `markets.title` | string | yes |  |
-| `markets.shape` | string | yes |  |
+| `markets.shape` | string | yes | One of: `range` \| `bucket` \| `close_above` \| `close_below` \| `touch` \| `outperform`. |
 | `markets.strike` | number | no |  |
 | `markets.strikeLow` | number | no |  |
 | `markets.strikeHigh` | number | no |  |
@@ -60,7 +62,7 @@
   "eventId": "string",
   "expiryDay": "string",
   "seriesCode": "string",
-  "unit": "points",
+  "unit": "cents",
   "venue": "self",
   "playMoney": true,
   "bucketSet": true,
@@ -107,6 +109,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -122,6 +126,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -137,6 +143,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -152,6 +160,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -167,6 +177,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -182,6 +194,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

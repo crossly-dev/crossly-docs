@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/world/wallet`** — Every balance you hold in Crossly World, read-only: bucksCents (Crossly Bucks, cents); cbx (available, decimals, and the three CBX balances kept apart as base-unit STRINGS -- granted (spend here only), earned (withdrawable once matured), connected (a delegation ceiling on your own wallet, not cash on hand) -- plus pendingCents of cashback not yet matured); cosm (available, decimals, baseUnits string). available:false means that currency is not provisioned on this deployment, not that you hold none.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -17,11 +19,35 @@
 | --- | --- | --- | --- |
 | `data` | object | yes |  |
 | `data.bucksCents` | number | yes |  |
+| `data.cbx` | object | yes |  |
+| `data.cbx.available` | boolean | yes |  |
+| `data.cbx.decimals` | number | no |  |
+| `data.cbx.granted` | string | no |  |
+| `data.cbx.earned` | string | no |  |
+| `data.cbx.connected` | string | no |  |
+| `data.cbx.pendingCents` | number | no |  |
+| `data.cosm` | object | yes |  |
+| `data.cosm.available` | boolean | yes |  |
+| `data.cosm.decimals` | number | no |  |
+| `data.cosm.baseUnits` | string | no |  |
 
 ```json
 {
   "data": {
-    "bucksCents": 0
+    "bucksCents": 0,
+    "cbx": {
+      "available": true,
+      "decimals": 0,
+      "granted": "string",
+      "earned": "string",
+      "connected": "string",
+      "pendingCents": 0
+    },
+    "cosm": {
+      "available": true,
+      "decimals": 0,
+      "baseUnits": "string"
+    }
   }
 }
 ```
@@ -35,6 +61,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -50,6 +78,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -65,6 +95,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -80,6 +112,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -95,6 +129,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -110,6 +146,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

@@ -7,6 +7,32 @@
 
 **`POST https://crossly.net/api/v1/vault-markets/options/quote`** — Price a ticket without placing it: give a price per contract or an implied vol (`quoteMode`), get the other back, the premium and fee, the Greeks for your size, the payoff at expiry and the margin it would need on your account (authoritative on the Crossly venue, an estimate when the partner clears). A bad entry is reported, not thrown.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
+### Request body (`application/json`)
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `contractId` | string | yes |  |
+| `side` | string | yes | One of: `buy` \| `sell`. |
+| `quantity` | number | yes |  |
+| `quoteMode` | string | no | One of: `price` \| `iv`. |
+| `priceCents` | number | no |  |
+| `iv` | number | no |  |
+| `subaccountId` | string | no |  |
+
+```json
+{
+  "contractId": "string",
+  "side": "buy",
+  "quantity": 0,
+  "quoteMode": "price",
+  "priceCents": 0,
+  "iv": 0,
+  "subaccountId": "string"
+}
+```
+
 ### Responses
 
 **200** — OK
@@ -21,17 +47,17 @@
 | `contract` | object | yes |  |
 | `contract.id` | string | yes |  |
 | `contract.symbol` | string | yes |  |
-| `contract.type` | string | yes |  |
+| `contract.type` | string | yes | One of: `put` \| `call`. |
 | `contract.strikeCents` | number | yes |  |
 | `contract.expiryDay` | string | yes |  |
 | `contract.expiresAt` | string | yes |  |
-| `contract.cycle` | string | yes |  |
-| `contract.status` | string | yes |  |
+| `contract.cycle` | string | yes | One of: `weekly` \| `monthly`. |
+| `contract.status` | string | yes | One of: `expired` \| `open` \| `delisted` \| `settled` \| `frozen`. |
 | `contract.lastPriceCents` | number | no |  |
 | `contract.openInterestMilli` | number | yes |  |
 | `contract.partnerSymbol` | string | no |  |
 | `contract.seriesId` | string | yes |  |
-| `contract.underlyingKind` | string | yes |  |
+| `contract.underlyingKind` | string | yes | One of: `key` \| `share` \| `index`. |
 | `contract.underlying` | string | yes |  |
 | `contract.underlyingName` | string | yes |  |
 | `contract.code` | string | yes |  |
@@ -39,7 +65,7 @@
 | `rate` | number | yes |  |
 | `years` | number | yes |  |
 | `refVol` | number | yes |  |
-| `side` | string | no |  |
+| `side` | string | no | One of: `buy` \| `sell`. |
 | `qtyMilli` | number | no |  |
 | `priceCents` | number | no |  |
 | `iv` | number | no |  |
@@ -59,7 +85,7 @@
 | `payoff.breakevens` | number[] | yes |  |
 | `payoff.maxGainCents` | number | no |  |
 | `payoff.maxLossCents` | number | no |  |
-| `venue` | string | no |  |
+| `venue` | string | no | One of: `self` \| `partner` \| `paper`. |
 | `ivLabel` | string | no |  |
 
 ```json
@@ -74,8 +100,8 @@
     "strikeCents": 0,
     "expiryDay": "string",
     "expiresAt": "string",
-    "cycle": "monthly",
-    "status": "open",
+    "cycle": "weekly",
+    "status": "expired",
     "lastPriceCents": 0,
     "openInterestMilli": 0,
     "partnerSymbol": "string",
@@ -130,6 +156,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -145,6 +173,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -160,6 +190,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -175,6 +207,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -190,6 +224,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -205,6 +241,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -217,7 +255,9 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
 
 ```curl
 curl -X POST "https://crossly.net/api/v1/vault-markets/options/quote" \
-  -H "Authorization: Bearer $CROSSLY_API_KEY"
+  -H "Authorization: Bearer $CROSSLY_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"contractId":"string","side":"buy","quantity":0,"quoteMode":"price","priceCents":0,"iv":0,"subaccountId":"string"}'
 ```
 
 **TypeScript**
@@ -227,7 +267,9 @@ const res = await fetch('https://crossly.net/api/v1/vault-markets/options/quote'
   method: 'POST',
   headers: {
     'Authorization': 'Bearer $CROSSLY_API_KEY',
+    'Content-Type': 'application/json',
   },
+  body: JSON.stringify({"contractId":"string","side":"buy","quantity":0,"quoteMode":"price","priceCents":0,"iv":0,"subaccountId":"string"}),
 });
 const data = await res.json();
 ```
@@ -242,7 +284,9 @@ res = requests.request(
     "https://crossly.net/api/v1/vault-markets/options/quote",
     headers={
     "Authorization": "Bearer $CROSSLY_API_KEY",
+    "Content-Type": "application/json",
     },
+    json={"contractId": "string", "side": "buy", "quantity": 0, "quoteMode": "price", "priceCents": 0, "iv": 0, "subaccountId": "string"},
 )
 data = res.json()
 ```
@@ -256,11 +300,13 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"strings"
 )
 
 func main() {
-	req, _ := http.NewRequest("POST", "https://crossly.net/api/v1/vault-markets/options/quote", nil)
+	req, _ := http.NewRequest("POST", "https://crossly.net/api/v1/vault-markets/options/quote", strings.NewReader(`{"contractId":"string","side":"buy","quantity":0,"quoteMode":"price","priceCents":0,"iv":0,"subaccountId":"string"}`))
 	req.Header.Set("Authorization", "Bearer $CROSSLY_API_KEY")
+	req.Header.Set("Content-Type", "application/json")
 	res, _ := http.DefaultClient.Do(req)
 	defer res.Body.Close()
 	body, _ := io.ReadAll(res.Body)
@@ -276,7 +322,8 @@ $ch = curl_init();
 curl_setopt($ch, CURLOPT_URL, 'https://crossly.net/api/v1/vault-markets/options/quote');
 curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'POST');
 curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-curl_setopt($ch, CURLOPT_HTTPHEADER, ['Authorization: Bearer $CROSSLY_API_KEY']);
+curl_setopt($ch, CURLOPT_HTTPHEADER, ['Authorization: Bearer $CROSSLY_API_KEY', 'Content-Type: application/json']);
+curl_setopt($ch, CURLOPT_POSTFIELDS, '{"contractId":"string","side":"buy","quantity":0,"quoteMode":"price","priceCents":0,"iv":0,"subaccountId":"string"}');
 $response = curl_exec($ch);
 curl_close($ch);
 echo $response;
@@ -291,6 +338,8 @@ require 'uri'
 uri = URI('https://crossly.net/api/v1/vault-markets/options/quote')
 req = Net::HTTP::Post.new(uri)
 req['Authorization'] = 'Bearer $CROSSLY_API_KEY'
+req['Content-Type'] = 'application/json'
+req.body = '{"contractId":"string","side":"buy","quantity":0,"quoteMode":"price","priceCents":0,"iv":0,"subaccountId":"string"}'
 res = Net::HTTP.start(uri.hostname, uri.port, use_ssl: uri.scheme == 'https') do |http|
   http.request(req)
 end
@@ -308,7 +357,8 @@ HttpClient client = HttpClient.newHttpClient();
 HttpRequest request = HttpRequest.newBuilder()
     .uri(URI.create("https://crossly.net/api/v1/vault-markets/options/quote"))
     .header("Authorization", "Bearer $CROSSLY_API_KEY")
-    .method("POST", BodyPublishers.noBody())
+    .header("Content-Type", "application/json")
+    .method("POST", BodyPublishers.ofString("{\"contractId\":\"string\",\"side\":\"buy\",\"quantity\":0,\"quoteMode\":\"price\",\"priceCents\":0,\"iv\":0,\"subaccountId\":\"string\"}"))
     .build();
 HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
 System.out.println(response.body());

@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/shop/help/saved-searches-and-following](https://crossly.net/shop/help/saved-searches-and-following)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/shop/help/llms.txt](https://crossly.net/shop/help/llms.txt).
+
 Crossly can do the looking for you. Save a search, watch an item, or follow a seller, and you'll hear about what matters without checking every day.
 
 ## Saved searches

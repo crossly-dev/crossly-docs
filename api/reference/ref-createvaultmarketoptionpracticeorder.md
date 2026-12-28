@@ -7,6 +7,8 @@
 
 **`POST https://crossly.net/api/v1/vault-markets/options/practice/orders`** — Place a practice options order (the same ticket as a real one; fills against the practice maker at the reference vol). Play money only.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -18,12 +20,12 @@
 | `order` | object | yes |  |
 | `order.id` | string | yes |  |
 | `order.contractId` | string | yes |  |
-| `order.side` | string | yes |  |
+| `order.side` | string | yes | One of: `buy` \| `sell`. |
 | `order.priceCents` | number | yes |  |
 | `order.qtyMilli` | number | yes |  |
 | `order.filledMilli` | number | yes |  |
-| `order.tif` | string | yes |  |
-| `order.quoteMode` | string | yes |  |
+| `order.tif` | string | yes | One of: `gtc` \| `gtd` \| `ioc`. |
+| `order.quoteMode` | string | yes | One of: `price` \| `iv`. |
 | `order.iv` | number | no |  |
 | `order.status` | string | yes |  |
 | `order.cancelReason` | string | no |  |
@@ -68,6 +70,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -83,6 +87,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -98,6 +104,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -113,6 +121,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -128,6 +138,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -143,6 +155,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

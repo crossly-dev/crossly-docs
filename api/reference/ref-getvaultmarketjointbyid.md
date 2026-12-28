@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/vault-markets/joint/{id}`** — One joint vault (active members only): members and rights, the units in it at the mark with each owner of record, totals, recent joint trades, and the activity from the audit trail.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Parameters
 
 | Name | In | Type | Required | Description |
@@ -64,7 +66,7 @@
 | `units.onBook` | boolean | yes |  |
 | `units.markCents` | number | no |  |
 | `units.valueCents` | number | yes |  |
-| `units.valueSource` | string | yes |  |
+| `units.valueSource` | string | yes | One of: `none` \| `mark` \| `insured` \| `declared`. |
 | `totals` | object | yes |  |
 | `totals.units` | number | yes |  |
 | `totals.valueCents` | number | yes |  |
@@ -73,7 +75,7 @@
 | `trades.initiatorName` | string | yes |  |
 | `trades.ownerName` | string | yes |  |
 | `trades.id` | string | yes |  |
-| `trades.side` | string | yes |  |
+| `trades.side` | string | yes | One of: `buy` \| `sell`. |
 | `trades.bookKey` | string | yes |  |
 | `trades.quantity` | number | yes |  |
 | `trades.limitCents` | number | yes |  |
@@ -214,6 +216,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -229,6 +233,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -244,6 +250,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -259,6 +267,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -274,6 +284,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -289,6 +301,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

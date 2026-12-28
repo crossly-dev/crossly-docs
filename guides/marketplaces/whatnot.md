@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/whatnot](https://crossly.net/guides/whatnot)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 Whatnot is a live-shopping marketplace: sellers run livestream shows and also keep "buy it now" listings in the Whatnot marketplace. It's huge for trading cards, sneakers, collectibles, comics and vintage.
 
 Whatnot is **live** in Crossly and connects through the Crossly browser extension with your Whatnot login. After that, everything (listing, edits, pausing, sale checks, labels and messages) runs on Crossly's servers.

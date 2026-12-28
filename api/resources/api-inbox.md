@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/docs/api-inbox](https://crossly.net/docs/api-inbox)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 `/v1/inbox/*` is the API surface behind the [unified inbox](https://crossly.net/guides/unified-inbox). Every conversation Crossly knows about — Poshmark, Mercari, Depop, Grailed, Vinted, Whatnot, Facebook Marketplace, OfferUp, Vestiaire, eBay, Etsy — shows up under the same shape, keyed on `(platform, platformConversationId)`. Reads need `inbox:read`; reply and offer endpoints need `inbox:write`.
 
 The reply and offer endpoints are asynchronous. They queue work through the same pipeline the dashboard uses, return a `jobId`, and the actual platform call runs on Crossly's servers shortly afterwards, for API and cookie platforms alike.
@@ -141,7 +143,7 @@ Body:
 | --- | --- | --- |
 | `body` | yes | 1–8000 chars. Plain text. |
 
-> **Schema gap**: the SDK's `crossly.inbox.reply(id, { message })` ships the body under the key `message`, but the route's Zod schema requires the key `body`. Call the SDK with `{ body: '...' }` via `crossly.raw.request` until the SDK ships a fix, or curl directly.
+With the SDK: `crossly.inbox.reply(id, { body: '...' })`. (`{ message }` is still accepted as a deprecated alias and sent as `body`.)
 
 ```bash
 curl -X POST https://crossly.net/api/v1/inbox/c1d2e3f4-5a6b-7c8d-9e0f-1a2b3c4d5e6f/reply \
@@ -276,7 +278,7 @@ await crossly.raw.request({
 - [Unified inbox](https://crossly.net/guides/unified-inbox) — the product surface for the same data
 - [Listings](https://crossly.net/docs/api-listings) — the items conversations get linked to
 - [Orders](https://crossly.net/docs/api-orders) — what an accepted offer eventually turns into
-- [Webhooks](https://crossly.net/docs/api-webhooks) — subscribe to `inbox.message.received` and `inbox.offer.received` instead of polling
+- [Webhooks](https://crossly.net/docs/api-webhooks) — subscribe to `message.received`, `offer.received` and `offer.updated` instead of polling (`GET /v1/webhooks/events` lists every event)
 
 ---
 

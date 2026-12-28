@@ -9,6 +9,8 @@
 
 Accepting refunds the offered amount and closes the case. Rejecting hands it back to the seller for 72 hours. To propose your own figure instead, use the counter endpoint.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/shop/docs/llms.txt](https://crossly.net/shop/docs/llms.txt).
+
 ### Parameters
 
 | Name | In | Type | Required | Description |
@@ -19,7 +21,7 @@ Accepting refunds the offered amount and closes the case. Rejecting hands it bac
 
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
-| `decision` | string | yes | accept = take the refund; reject = send it back to the seller. |
+| `decision` | string | yes | accept = take the refund; reject = send it back to the seller. One of: `accept` \| `reject`. |
 
 ```json
 {
@@ -50,6 +52,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -65,6 +69,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -80,6 +86,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -95,6 +103,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -110,6 +120,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -125,6 +137,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

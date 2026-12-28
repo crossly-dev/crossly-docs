@@ -7,11 +7,13 @@
 
 **`PUT https://crossly.net/api/v1/world/pets/active`** — Walk one of your pets with you in the world, or none (kind: null).
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Request body (`application/json`)
 
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
-| `kind` | string | yes |  |
+| `kind` | string | yes | One of: `cat` \| `dog` \| `slab_bot`. |
 
 ```json
 {
@@ -28,7 +30,7 @@
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
 | `data` | object | yes |  |
-| `data.active` | string | no |  |
+| `data.active` | string | no | One of: `cat` \| `dog` \| `slab_bot`. |
 
 ```json
 {
@@ -47,6 +49,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -62,6 +66,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -77,6 +83,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -92,6 +100,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -107,6 +117,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -122,6 +134,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

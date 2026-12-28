@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/vault-markets/predictions/markets/{id}`** — One prediction market: its terms, the Yes ladder of the live venue and of the practice book, recent trades, settlement history (outcome, value, hash, review), the series rules text and hash, and your positions in it.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Parameters
 
 | Name | In | Type | Required | Description |
@@ -26,7 +28,7 @@
 | `market.ticker` | string | yes |  |
 | `market.title` | string | yes |  |
 | `market.shape` | string | yes |  |
-| `market.underlyingKind` | string | yes |  |
+| `market.underlyingKind` | string | yes | One of: `index` \| `book_key` \| `category_pair`. |
 | `market.bookKey` | string | no |  |
 | `market.indexId` | string | no |  |
 | `market.indexBId` | string | no |  |
@@ -35,7 +37,7 @@
 | `market.strike` | number | no |  |
 | `market.strikeLow` | number | no |  |
 | `market.strikeHigh` | number | no |  |
-| `market.unit` | string | yes |  |
+| `market.unit` | string | yes | One of: `points` \| `cents`. |
 | `market.strikeLabel` | string | no |  |
 | `market.eventId` | string | yes |  |
 | `market.seriesId` | string | yes |  |
@@ -54,10 +56,10 @@
 | `market.probability.label` | string | yes |  |
 | `market.probability.practice` | boolean | yes |  |
 | `market.probability.bps` | number | no |  |
-| `market.probability.basis` | string | yes |  |
+| `market.probability.basis` | string | yes | One of: `none` \| `mid` \| `last`. |
 | `market.probability.quality` | string | yes |  |
 | `venue` | object | yes |  |
-| `venue.mode` | string | yes |  |
+| `venue.mode` | string | yes | One of: `self` \| `partner` \| `paper`. |
 | `venue.live` | boolean | yes |  |
 | `venue.venueName` | string | yes |  |
 | `venue.bookRunBy` | string | yes |  |
@@ -103,7 +105,7 @@
 | `settlements` | GetVaultMarketPredictionMarketResponseSettlements[] | yes |  |
 | `settlements.id` | string | yes |  |
 | `settlements.marketId` | string | yes |  |
-| `settlements.outcome` | string | yes |  |
+| `settlements.outcome` | string | yes | One of: `void` \| `no` \| `yes`. |
 | `settlements.value` | number | no |  |
 | `settlements.reason` | string | yes |  |
 | `settlements.source` | object | yes |  |
@@ -129,7 +131,7 @@
 | `mine.title` | string | yes |  |
 | `mine.expiryDay` | string | yes |  |
 | `mine.marketStatus` | string | yes |  |
-| `mine.venue` | string | yes |  |
+| `mine.venue` | string | yes | One of: `self` \| `partner` \| `paper`. |
 | `mine.playMoney` | boolean | yes |  |
 | `mine.side` | string | no |  |
 | `mine.contracts` | number | yes |  |
@@ -320,6 +322,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -335,6 +339,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -350,6 +356,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -365,6 +373,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -380,6 +390,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -395,6 +407,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

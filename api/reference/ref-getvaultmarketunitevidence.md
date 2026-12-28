@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/vault-markets/units/{id}/evidence`** — Evidence on a vault unit:its 3D scans (model, texture, listing photos) and its grade report (grader, grade, cert, verified against the grader record, hub intake photos). No owner identity.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Parameters
 
 | Name | In | Type | Required | Description |
@@ -25,7 +27,7 @@
 | `scans` | GetVaultMarketUnitEvidenceResponseScans[] | yes |  |
 | `scans.id` | string | yes |  |
 | `scans.captureId` | string | yes |  |
-| `scans.source` | string | yes |  |
+| `scans.source` | string | yes | One of: `deposit` \| `owner` \| `ops` \| `grade_to_vault` \| `vault_grading` \| `grading_return`. |
 | `scans.atIntake` | boolean | yes |  |
 | `scans.capturedAt` | string | no |  |
 | `scans.qualityScore` | number | no |  |
@@ -34,12 +36,12 @@
 | `scans.textureUrl` | string | no | The item's real surface, for a category mesh. |
 | `scans.spinUrl` | string | no | A turntable spin, when one was made. |
 | `scans.fidelity` | string | no |  |
-| `scans.render` | string | yes | What the page can draw: the captured mesh, a texture, or only the photos. |
+| `scans.render` | string | yes | What the page can draw: the captured mesh, a texture, or only the photos. One of: `photos` \| `textured` \| `captured_mesh`. |
 | `scans.photos` | string[] | yes |  |
 | `grades` | GetVaultMarketUnitEvidenceResponseGrades[] | yes |  |
 | `grades.id` | string | yes |  |
 | `grades.submissionId` | string | yes |  |
-| `grades.source` | string | yes |  |
+| `grades.source` | string | yes | One of: `deposit` \| `owner` \| `ops` \| `grade_to_vault` \| `vault_grading` \| `grading_return`. |
 | `grades.atIntake` | boolean | yes |  |
 | `grades.byCrossly` | boolean | yes | Graded in a Crossly Grading Run at the hub (not the seller's own Direct account). |
 | `grades.graderSlug` | string | yes |  |
@@ -58,7 +60,7 @@
 | `grades.status` | string | yes |  |
 | `grades.gradedAt` | string | no |  |
 | `model` | object | no | The best 3D view of the unit: a captured mesh first, then a texture. |
-| `model.kind` | string | yes |  |
+| `model.kind` | string | yes | One of: `textured` \| `captured_mesh`. |
 | `model.url` | string | yes |  |
 | `model.longestEdgeMm` | number | no |  |
 | `summary` | object | yes |  |
@@ -83,7 +85,7 @@
       "textureUrl": "string",
       "spinUrl": "string",
       "fidelity": "string",
-      "render": "textured",
+      "render": "photos",
       "photos": [
         "string"
       ]
@@ -138,6 +140,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -153,6 +157,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -168,6 +174,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -183,6 +191,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -198,6 +208,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -213,6 +225,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

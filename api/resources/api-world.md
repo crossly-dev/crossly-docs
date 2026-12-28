@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/docs/api-world](https://crossly.net/docs/api-world)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 Crossly World is the 3D side of Crossly: shops as rooms, the Commons, streets, homes and Spaces. `/v1/world/*` lets an integration read what is on the shelves, see how your rooms are doing and act as you socially. It never moves money: buying happens through the normal cart on crossly.net, and a token can never spend COSM or CBX.
 
 Scopes: `activity:read` for reads, `world:write` for writes, `world:create` for building. Every route is also in the TypeScript SDK (`client.world`, `client.worldPlaces`, `client.worldSpaces`, `client.worldParties`, `client.worldHomes`, `client.worldStreets`, `client.worldAccount`, `client.spatialRooms`, `client.worldCreator`, `client.worldHunt`, `client.worldTrials`) and as MCP tools.
@@ -47,7 +49,7 @@ Messages and chat go through the world's chat guard; see the trust and safety no
 
 ## Your avatar and home
 
-Loadout, closet, outfits (`/v1/world/outfits*`), equip / unequip, pins (`PUT /v1/world/quests/pin`), auto-shop and your home's co-builders (`PUT /v1/world/home/builders`) — the same actions you take in the world.
+Loadout, closet, outfits (`/v1/world/outfits*`), equip / unequip, pins (`PUT /v1/world/quests/pin`) and your home's co-builders (`PUT /v1/world/home/builders`) — the same actions you take in the world.
 
 | Route | Scope |  |
 | --- | --- | --- |

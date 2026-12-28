@@ -7,6 +7,8 @@
 
 **`POST https://crossly.net/api/v1/vault-markets/pro/oco`** — Two orders on one key, one cancels the other: when one fills or its stop triggers, the other is cancelled (a partial fill shrinks it).
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -20,9 +22,9 @@
 | `a.clientOrderId` | string | no |  |
 | `a.source` | string | yes |  |
 | `a.bookKey` | string | yes |  |
-| `a.side` | string | yes |  |
-| `a.type` | string | yes |  |
-| `a.tif` | string | yes |  |
+| `a.side` | string | yes | One of: `buy` \| `sell`. |
+| `a.type` | string | yes | One of: `limit` \| `market` \| `stop` \| `stop_limit`. |
+| `a.tif` | string | yes | One of: `gtc` \| `gtd` \| `ioc` \| `fok`. |
 | `a.postOnly` | boolean | yes |  |
 | `a.quantity` | number | yes |  |
 | `a.filledQuantity` | number | yes |  |
@@ -30,7 +32,7 @@
 | `a.limitCents` | number | no |  |
 | `a.stopCents` | number | no |  |
 | `a.displayQuantity` | number | no |  |
-| `a.algo` | string | no |  |
+| `a.algo` | string | no | One of: `twap` \| `vwap`. |
 | `a.algoEndsAt` | string | no |  |
 | `a.funding` | string | yes |  |
 | `a.status` | string | yes |  |
@@ -44,9 +46,9 @@
 | `b.clientOrderId` | string | no |  |
 | `b.source` | string | yes |  |
 | `b.bookKey` | string | yes |  |
-| `b.side` | string | yes |  |
-| `b.type` | string | yes |  |
-| `b.tif` | string | yes |  |
+| `b.side` | string | yes | One of: `buy` \| `sell`. |
+| `b.type` | string | yes | One of: `limit` \| `market` \| `stop` \| `stop_limit`. |
+| `b.tif` | string | yes | One of: `gtc` \| `gtd` \| `ioc` \| `fok`. |
 | `b.postOnly` | boolean | yes |  |
 | `b.quantity` | number | yes |  |
 | `b.filledQuantity` | number | yes |  |
@@ -54,7 +56,7 @@
 | `b.limitCents` | number | no |  |
 | `b.stopCents` | number | no |  |
 | `b.displayQuantity` | number | no |  |
-| `b.algo` | string | no |  |
+| `b.algo` | string | no | One of: `twap` \| `vwap`. |
 | `b.algoEndsAt` | string | no |  |
 | `b.funding` | string | yes |  |
 | `b.status` | string | yes |  |
@@ -167,6 +169,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -182,6 +186,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -197,6 +203,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -212,6 +220,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -227,6 +237,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -242,6 +254,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

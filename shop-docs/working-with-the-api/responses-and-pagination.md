@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/shop/docs/responses-and-pagination](https://crossly.net/shop/docs/responses-and-pagination)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/shop/docs/llms.txt](https://crossly.net/shop/docs/llms.txt).
+
 Every Buyer API response uses the same envelope, so one accessor works everywhere.
 
 ## Single objects

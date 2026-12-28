@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/vault-markets/capacity`** — Capacity from the book: `bookKey` (+ `units`) gives ADV, depth within ±5% of the mark, vault stock, lendable units and days to liquidate at 20% of ADV; `index` + `notional` (cents) gives how much of the basket the asks fill now and the days the rest needs.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -25,7 +27,17 @@
 | `plannedCents` | number | yes | Whole units only: what the basket buys at the marks (a key's share under one unit's price buys none). |
 | `daysToComplete` | number | yes |  |
 | `unpriced` | string[] | yes |  |
-| `perKey` | object[] | yes |  |
+| `perKey` | GetVaultMarketCapacityResponsePerKeyItem[] | yes |  |
+| `perKey.bookKey` | string | yes |  |
+| `perKey.title` | string | yes |  |
+| `perKey.weightBps` | number | yes |  |
+| `perKey.targetCents` | number | yes |  |
+| `perKey.markCents` |  | yes |  |
+| `perKey.units` | number | yes |  |
+| `perKey.nowUnits` | number | yes |  |
+| `perKey.restUnits` | number | yes |  |
+| `perKey.restDays` |  | no |  |
+| `perKey.advUnits` | number | yes |  |
 | `notes` | string[] | yes |  |
 
 ```json
@@ -43,7 +55,18 @@
     "string"
   ],
   "perKey": [
-    {}
+    {
+      "bookKey": "string",
+      "title": "string",
+      "weightBps": 0,
+      "targetCents": 0,
+      "markCents": {},
+      "units": 0,
+      "nowUnits": 0,
+      "restUnits": 0,
+      "restDays": {},
+      "advUnits": 0
+    }
   ],
   "notes": [
     "string"
@@ -60,6 +83,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -75,6 +100,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -90,6 +117,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -105,6 +134,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -120,6 +151,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -135,6 +168,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/bricklink](https://crossly.net/guides/bricklink)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 BrickLink is the LEGO collector's marketplace, now owned by the LEGO Group. Every lot attaches to an item in BrickLink's catalogue, identified by its set number (like 10030-1) or minifigure number (like sw0001).
 
 BrickLink is **live** in Crossly. You connect with a "consumer" you register in your own BrickLink account.

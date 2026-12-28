@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/vault-markets/paper`** — Your paper trading account (play money only, never real or convertible; opened at $10,000 the first time): play cash, buying power, paper positions at the real marks, P&L, working paper orders, recent paper fills and this week on the leaderboard.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -57,9 +59,9 @@
 | `workingOrders.name` | string | no |  |
 | `workingOrders.id` | string | yes |  |
 | `workingOrders.bookKey` | string | yes |  |
-| `workingOrders.side` | string | yes |  |
-| `workingOrders.type` | string | yes |  |
-| `workingOrders.tif` | string | yes |  |
+| `workingOrders.side` | string | yes | One of: `buy` \| `sell`. |
+| `workingOrders.type` | string | yes | One of: `limit` \| `market`. |
+| `workingOrders.tif` | string | yes | One of: `gtc` \| `ioc`. |
 | `workingOrders.limitCents` | number | no |  |
 | `workingOrders.quantity` | number | yes |  |
 | `workingOrders.filledQuantity` | number | yes |  |
@@ -77,7 +79,7 @@
 | `recentFills.id` | string | yes |  |
 | `recentFills.orderId` | string | yes |  |
 | `recentFills.bookKey` | string | yes |  |
-| `recentFills.side` | string | yes |  |
+| `recentFills.side` | string | yes | One of: `buy` \| `sell`. |
 | `recentFills.quantity` | number | yes |  |
 | `recentFills.priceCents` | number | yes |  |
 | `recentFills.feeCents` | number | yes |  |
@@ -214,6 +216,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -229,6 +233,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -244,6 +250,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -259,6 +267,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -274,6 +284,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -289,6 +301,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

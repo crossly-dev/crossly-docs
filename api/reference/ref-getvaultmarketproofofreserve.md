@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/vault-markets/proof-of-reserves`** — Proof of reserves: the latest daily Merkle root over every unit in custody (leaf count, stored / listed / grading / withdrawing, pledged, on loan, open loans, receipts, insured value), its Solana memo anchor when VAULT_POR_ANCHOR_KEY is set, the last `days` roots, and the exact hashing method.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -32,7 +34,15 @@
 | `latest.loansOpen` | number | yes |  |
 | `latest.totalInsuredCents` | number | yes |  |
 | `latest.memo` | string | yes |  |
-| `history` | GetVaultMarketProofOfReserveByDayResponse[] | yes |  |
+| `latest.anchor` | object | yes |  |
+| `latest.anchor.anchored` | boolean | yes |  |
+| `latest.anchor.signature` | string | no |  |
+| `latest.anchor.signer` | string | no |  |
+| `latest.anchor.cluster` | string | no |  |
+| `latest.anchor.at` | string | no |  |
+| `latest.anchor.explorerUrl` | string | no |  |
+| `latest.anchor.reason` | string | no | One of: `off` \| `pending` \| `retrying`. |
+| `history` | GetVaultMarketProofOfReserveResponseHistory[] | yes |  |
 | `history.day` | string | yes |  |
 | `history.root` | string | yes |  |
 | `history.leafCount` | number | yes |  |
@@ -79,7 +89,16 @@
     },
     "loansOpen": 0,
     "totalInsuredCents": 0,
-    "memo": "string"
+    "memo": "string",
+    "anchor": {
+      "anchored": true,
+      "signature": "string",
+      "signer": "string",
+      "cluster": "string",
+      "at": "string",
+      "explorerUrl": "string",
+      "reason": "off"
+    }
   },
   "history": [
     {
@@ -126,6 +145,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -141,6 +162,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -156,6 +179,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -171,6 +196,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -186,6 +213,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -201,6 +230,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

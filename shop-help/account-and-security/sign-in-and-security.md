@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/shop/help/sign-in-and-security](https://crossly.net/shop/help/sign-in-and-security)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/shop/help/llms.txt](https://crossly.net/shop/help/llms.txt).
+
 Everything about how you sign in is on one page: **[/shop/settings/security](https://crossly.net/shop/settings/security)**, titled **Sign-in and security**.
 
 ## Ways to sign in

@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/vault-markets/options/rfq/{id}`** — One option quote request: yours with every answer, or one you were sent with your own answer.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Parameters
 
 | Name | In | Type | Required | Description |
@@ -23,9 +25,9 @@
 | --- | --- | --- | --- |
 | `id` | string | yes |  |
 | `contractId` | string | yes |  |
-| `side` | string | yes |  |
+| `side` | string | yes | One of: `buy` \| `sell`. |
 | `qtyMilli` | number | yes |  |
-| `status` | string | yes |  |
+| `status` | string | yes | One of: `expired` \| `open` \| `cancelled` \| `filled`. |
 | `filledMilli` | number | yes |  |
 | `expiresAt` | string | yes |  |
 | `mine` | boolean | yes |  |
@@ -33,7 +35,7 @@
 | `answers` | GetVaultMarketOptionComboRfqResponseAnswers[] | yes |  |
 | `answers.id` | string | yes |  |
 | `answers.priceCents` | number | yes |  |
-| `answers.status` | string | yes |  |
+| `answers.status` | string | yes | One of: `expired` \| `live` \| `accepted` \| `withdrawn`. |
 | `answers.firmUntil` | string | yes |  |
 | `answers.yours` | boolean | yes |  |
 
@@ -43,7 +45,7 @@
   "contractId": "string",
   "side": "buy",
   "qtyMilli": 0,
-  "status": "open",
+  "status": "expired",
   "filledMilli": 0,
   "expiresAt": "string",
   "mine": true,
@@ -52,7 +54,7 @@
     {
       "id": "string",
       "priceCents": 0,
-      "status": "live",
+      "status": "expired",
       "firmUntil": "string",
       "yours": true
     }
@@ -69,6 +71,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -84,6 +88,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -99,6 +105,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -114,6 +122,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -129,6 +139,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -144,6 +156,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

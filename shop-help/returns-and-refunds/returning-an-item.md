@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/shop/help/returning-an-item](https://crossly.net/shop/help/returning-an-item)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/shop/help/llms.txt](https://crossly.net/shop/help/llms.txt).
+
 There are two kinds of return on Crossly, and it helps to know which one you need:
 
 - **You changed your mind, or it doesn't fit.** That's a return under the **seller's return policy**, covered on this page.

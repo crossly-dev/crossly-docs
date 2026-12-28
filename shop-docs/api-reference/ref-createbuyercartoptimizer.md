@@ -7,6 +7,22 @@
 
 **`POST https://crossly.net/api/v1/buyer/cart-optimizer`** — Cart optimizer: send a shopping list (one item per line, "2 Charizard Base Set") and get the cheapest delivered basket across sellers — one pick per line, items + each seller’s shipping with free-shipping thresholds applied. fewestPackages prefers fewer sellers. Nothing is added to the cart.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/shop/docs/llms.txt](https://crossly.net/shop/docs/llms.txt).
+
+### Request body (`application/json`)
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `text` | string | yes |  |
+| `fewestPackages` | boolean | no |  |
+
+```json
+{
+  "text": "string",
+  "fewestPackages": true
+}
+```
+
 ### Responses
 
 **200** — OK
@@ -66,6 +82,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -81,6 +99,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -96,6 +116,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -111,6 +133,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -126,6 +150,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -141,6 +167,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -153,7 +181,9 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
 
 ```curl
 curl -X POST "https://crossly.net/api/v1/buyer/cart-optimizer" \
-  -H "Authorization: Bearer $CROSSLY_API_KEY"
+  -H "Authorization: Bearer $CROSSLY_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"text":"string","fewestPackages":true}'
 ```
 
 **TypeScript**
@@ -163,7 +193,9 @@ const res = await fetch('https://crossly.net/api/v1/buyer/cart-optimizer', {
   method: 'POST',
   headers: {
     'Authorization': 'Bearer $CROSSLY_API_KEY',
+    'Content-Type': 'application/json',
   },
+  body: JSON.stringify({"text":"string","fewestPackages":true}),
 });
 const data = await res.json();
 ```
@@ -178,7 +210,9 @@ res = requests.request(
     "https://crossly.net/api/v1/buyer/cart-optimizer",
     headers={
     "Authorization": "Bearer $CROSSLY_API_KEY",
+    "Content-Type": "application/json",
     },
+    json={"text": "string", "fewestPackages": True},
 )
 data = res.json()
 ```
@@ -192,11 +226,13 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"strings"
 )
 
 func main() {
-	req, _ := http.NewRequest("POST", "https://crossly.net/api/v1/buyer/cart-optimizer", nil)
+	req, _ := http.NewRequest("POST", "https://crossly.net/api/v1/buyer/cart-optimizer", strings.NewReader(`{"text":"string","fewestPackages":true}`))
 	req.Header.Set("Authorization", "Bearer $CROSSLY_API_KEY")
+	req.Header.Set("Content-Type", "application/json")
 	res, _ := http.DefaultClient.Do(req)
 	defer res.Body.Close()
 	body, _ := io.ReadAll(res.Body)
@@ -212,7 +248,8 @@ $ch = curl_init();
 curl_setopt($ch, CURLOPT_URL, 'https://crossly.net/api/v1/buyer/cart-optimizer');
 curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'POST');
 curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-curl_setopt($ch, CURLOPT_HTTPHEADER, ['Authorization: Bearer $CROSSLY_API_KEY']);
+curl_setopt($ch, CURLOPT_HTTPHEADER, ['Authorization: Bearer $CROSSLY_API_KEY', 'Content-Type: application/json']);
+curl_setopt($ch, CURLOPT_POSTFIELDS, '{"text":"string","fewestPackages":true}');
 $response = curl_exec($ch);
 curl_close($ch);
 echo $response;
@@ -227,6 +264,8 @@ require 'uri'
 uri = URI('https://crossly.net/api/v1/buyer/cart-optimizer')
 req = Net::HTTP::Post.new(uri)
 req['Authorization'] = 'Bearer $CROSSLY_API_KEY'
+req['Content-Type'] = 'application/json'
+req.body = '{"text":"string","fewestPackages":true}'
 res = Net::HTTP.start(uri.hostname, uri.port, use_ssl: uri.scheme == 'https') do |http|
   http.request(req)
 end
@@ -244,7 +283,8 @@ HttpClient client = HttpClient.newHttpClient();
 HttpRequest request = HttpRequest.newBuilder()
     .uri(URI.create("https://crossly.net/api/v1/buyer/cart-optimizer"))
     .header("Authorization", "Bearer $CROSSLY_API_KEY")
-    .method("POST", BodyPublishers.noBody())
+    .header("Content-Type", "application/json")
+    .method("POST", BodyPublishers.ofString("{\"text\":\"string\",\"fewestPackages\":true}"))
     .build();
 HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
 System.out.println(response.body());

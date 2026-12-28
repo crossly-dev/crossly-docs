@@ -7,6 +7,28 @@
 
 **`POST https://crossly.net/api/v1/vault-markets/entities`** — Open an entity account: you become its admin and the custodian partner starts KYB (its own flow; Crossly keeps only its reference). Needs a verified ID and the custodian (503 names what is missing).
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
+### Request body (`application/json`)
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `legalName` | string | yes |  |
+| `entityType` | string | yes | One of: `llc` \| `lp` \| `corp` \| `trust` \| `spv`. |
+| `jurisdiction` | string | yes |  |
+| `lei` | string | no |  |
+| `taxClassification` | string | no |  |
+
+```json
+{
+  "legalName": "string",
+  "entityType": "llc",
+  "jurisdiction": "string",
+  "lei": "string",
+  "taxClassification": "string"
+}
+```
+
 ### Responses
 
 **200** — OK
@@ -26,7 +48,7 @@
 | `entity.capsRaised` | boolean | yes |  |
 | `entity.usdOnly` | boolean | yes |  |
 | `entity.usdElectedAt` | object | no |  |
-| `myRole` | string | yes |  |
+| `myRole` | string | yes | One of: `viewer` \| `trader` \| `admin` \| `ops` \| `risk`. |
 | `can` | object | yes |  |
 | `can.trade` | boolean | yes |  |
 | `can.manage` | boolean | yes |  |
@@ -141,6 +163,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -156,6 +180,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -171,6 +197,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -186,6 +214,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -201,6 +231,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -216,6 +248,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -228,7 +262,9 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
 
 ```curl
 curl -X POST "https://crossly.net/api/v1/vault-markets/entities" \
-  -H "Authorization: Bearer $CROSSLY_API_KEY"
+  -H "Authorization: Bearer $CROSSLY_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"legalName":"string","entityType":"llc","jurisdiction":"string","lei":"string","taxClassification":"string"}'
 ```
 
 **TypeScript**
@@ -238,7 +274,9 @@ const res = await fetch('https://crossly.net/api/v1/vault-markets/entities', {
   method: 'POST',
   headers: {
     'Authorization': 'Bearer $CROSSLY_API_KEY',
+    'Content-Type': 'application/json',
   },
+  body: JSON.stringify({"legalName":"string","entityType":"llc","jurisdiction":"string","lei":"string","taxClassification":"string"}),
 });
 const data = await res.json();
 ```
@@ -253,7 +291,9 @@ res = requests.request(
     "https://crossly.net/api/v1/vault-markets/entities",
     headers={
     "Authorization": "Bearer $CROSSLY_API_KEY",
+    "Content-Type": "application/json",
     },
+    json={"legalName": "string", "entityType": "llc", "jurisdiction": "string", "lei": "string", "taxClassification": "string"},
 )
 data = res.json()
 ```
@@ -267,11 +307,13 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"strings"
 )
 
 func main() {
-	req, _ := http.NewRequest("POST", "https://crossly.net/api/v1/vault-markets/entities", nil)
+	req, _ := http.NewRequest("POST", "https://crossly.net/api/v1/vault-markets/entities", strings.NewReader(`{"legalName":"string","entityType":"llc","jurisdiction":"string","lei":"string","taxClassification":"string"}`))
 	req.Header.Set("Authorization", "Bearer $CROSSLY_API_KEY")
+	req.Header.Set("Content-Type", "application/json")
 	res, _ := http.DefaultClient.Do(req)
 	defer res.Body.Close()
 	body, _ := io.ReadAll(res.Body)
@@ -287,7 +329,8 @@ $ch = curl_init();
 curl_setopt($ch, CURLOPT_URL, 'https://crossly.net/api/v1/vault-markets/entities');
 curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'POST');
 curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-curl_setopt($ch, CURLOPT_HTTPHEADER, ['Authorization: Bearer $CROSSLY_API_KEY']);
+curl_setopt($ch, CURLOPT_HTTPHEADER, ['Authorization: Bearer $CROSSLY_API_KEY', 'Content-Type: application/json']);
+curl_setopt($ch, CURLOPT_POSTFIELDS, '{"legalName":"string","entityType":"llc","jurisdiction":"string","lei":"string","taxClassification":"string"}');
 $response = curl_exec($ch);
 curl_close($ch);
 echo $response;
@@ -302,6 +345,8 @@ require 'uri'
 uri = URI('https://crossly.net/api/v1/vault-markets/entities')
 req = Net::HTTP::Post.new(uri)
 req['Authorization'] = 'Bearer $CROSSLY_API_KEY'
+req['Content-Type'] = 'application/json'
+req.body = '{"legalName":"string","entityType":"llc","jurisdiction":"string","lei":"string","taxClassification":"string"}'
 res = Net::HTTP.start(uri.hostname, uri.port, use_ssl: uri.scheme == 'https') do |http|
   http.request(req)
 end
@@ -319,7 +364,8 @@ HttpClient client = HttpClient.newHttpClient();
 HttpRequest request = HttpRequest.newBuilder()
     .uri(URI.create("https://crossly.net/api/v1/vault-markets/entities"))
     .header("Authorization", "Bearer $CROSSLY_API_KEY")
-    .method("POST", BodyPublishers.noBody())
+    .header("Content-Type", "application/json")
+    .method("POST", BodyPublishers.ofString("{\"legalName\":\"string\",\"entityType\":\"llc\",\"jurisdiction\":\"string\",\"lei\":\"string\",\"taxClassification\":\"string\"}"))
     .build();
 HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
 System.out.println(response.body());

@@ -7,6 +7,8 @@
 
 **`POST https://crossly.net/api/v1/vault-markets/options/strategies/preview`** — Preview a strategy before placing it: by template (underlying, kind, direction, strikes, expiries) or by legs. Returns each leg at its bid / ask, the net per unit (+ debit, - credit), the payoff at the first expiry, max profit and max loss (null = unbounded), breakevens, net Greeks, and the scenario margin of the whole strategy next to its legs margined one by one.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -15,10 +17,10 @@
 
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
-| `kind` | string | yes |  |
+| `kind` | string | yes | One of: `custom` \| `vertical` \| `calendar` \| `diagonal` \| `straddle` \| `strangle` \| `butterfly` \| `iron_condor` \| `collar` \| `roll`. |
 | `underlying` | object | yes |  |
 | `underlying.ref` | string | yes |  |
-| `underlying.kind` | string | yes |  |
+| `underlying.kind` | string | yes | One of: `key` \| `share` \| `index`. |
 | `underlying.name` | string | yes |  |
 | `underlying.spotCents` | number | yes |  |
 | `quantity` | number | yes |  |
@@ -26,21 +28,21 @@
 | `legs.contract` | object | yes |  |
 | `legs.contract.id` | string | yes |  |
 | `legs.contract.symbol` | string | yes |  |
-| `legs.contract.type` | string | yes |  |
+| `legs.contract.type` | string | yes | One of: `put` \| `call`. |
 | `legs.contract.strikeCents` | number | yes |  |
 | `legs.contract.expiryDay` | string | yes |  |
 | `legs.contract.expiresAt` | string | yes |  |
-| `legs.contract.cycle` | string | yes |  |
-| `legs.contract.status` | string | yes |  |
+| `legs.contract.cycle` | string | yes | One of: `weekly` \| `monthly`. |
+| `legs.contract.status` | string | yes | One of: `expired` \| `open` \| `delisted` \| `settled` \| `frozen`. |
 | `legs.contract.lastPriceCents` | number | no |  |
 | `legs.contract.openInterestMilli` | number | yes |  |
 | `legs.contract.partnerSymbol` | string | no |  |
 | `legs.contract.seriesId` | string | yes |  |
-| `legs.contract.underlyingKind` | string | yes |  |
+| `legs.contract.underlyingKind` | string | yes | One of: `key` \| `share` \| `index`. |
 | `legs.contract.underlying` | string | yes |  |
 | `legs.contract.underlyingName` | string | yes |  |
 | `legs.contract.code` | string | yes |  |
-| `legs.side` | string | yes |  |
+| `legs.side` | string | yes | One of: `buy` \| `sell`. |
 | `legs.ratio` | number | yes |  |
 | `legs.bidCents` | number | no |  |
 | `legs.askCents` | number | no |  |
@@ -74,7 +76,7 @@
 | `comboBook` | object | yes |  |
 | `comboBook.bestBidCents` | number | yes |  |
 | `comboBook.bestAskCents` | number | yes |  |
-| `venue` | string | yes |  |
+| `venue` | string | yes | One of: `self` \| `partner` \| `paper`. |
 | `ivLabel` | string | yes |  |
 
 ```json
@@ -96,8 +98,8 @@
         "strikeCents": 0,
         "expiryDay": "string",
         "expiresAt": "string",
-        "cycle": "monthly",
-        "status": "open",
+        "cycle": "weekly",
+        "status": "expired",
         "lastPriceCents": 0,
         "openInterestMilli": 0,
         "partnerSymbol": "string",
@@ -166,6 +168,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -181,6 +185,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -196,6 +202,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -211,6 +219,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -226,6 +236,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -241,6 +253,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

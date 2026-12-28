@@ -3,16 +3,18 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/walmart](https://crossly.net/guides/walmart)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 Walmart Marketplace is an invitation-based marketplace for established sellers. Listings are catalog-driven: each product needs a Walmart category with its own required attributes and, for branded items, a real barcode (GTIN).
 
-Walmart is **by request** in Crossly. Walmart has no click-to-connect flow for third-party apps today; you link your account with API credentials from your own Walmart Seller Center, and the team switches Walmart on for your account when you request it.
+Walmart connects with **your own app keys** in Crossly. Walmart has no click-to-connect flow for third-party apps until Crossly's Solution Provider app is approved, so the card shows **Connect with your own app**: you link your account with API credentials from your own Walmart Seller Center and get the full integration on them.
 
 ## At a glance
 
 |  | Walmart in Crossly |
 | --- | --- |
 | How it connects | Paste your Client ID and Client Secret from Walmart Seller Center |
-| Status | By request |
+| Status | Connect with your own app |
 | Listings | Create (including variant groups), edit, end |
 | Sale detection | Crossly checks Walmart for new orders about every 5 minutes |
 | Orders | Seller-fulfilled: add tracking, cancel, refund (line by line) |
@@ -22,14 +24,11 @@ Walmart is **by request** in Crossly. Walmart has no click-to-connect flow for t
 ## Connect Walmart
 
 :::stepper
-::step{title="Request access"}
-In **Settings → Platforms**, the Walmart Marketplace card shows **By request**. Click **Request**, then **Request access**. The team gets back to you within one business day. (If the card already shows **Connect**, Walmart is open and you can skip this step.)
-::
 ::step{title="Get your API keys"}
 In Walmart **Seller Center → Developer Portal**, create API keys for your seller account.
 ::
 ::step{title="Paste them into Crossly"}
-Once Walmart is open for you, click **Connect**. **Connect Walmart Marketplace** asks for the **Client ID**, **Client Secret** and optionally your **Partner ID**. The secret is stored encrypted; Crossly creates short-lived access tokens from it as needed.
+In **Settings → Platforms**, click **Connect with your own app** on the Walmart Marketplace card. **Connect Walmart Marketplace** asks for the **Client ID**, **Client Secret** and optionally your **Partner ID**. The secret is stored encrypted; Crossly creates short-lived access tokens from it as needed.
 ::
 :::
 

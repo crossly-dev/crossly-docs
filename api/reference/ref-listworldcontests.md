@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/world/contests`** — Open skill contests on Crossly World games, soonest ending first: entry mode (free, sponsored, paid) and prizes.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -16,9 +18,9 @@
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
 | `data` | ListWorldContestsItem[] | yes | The rows. |
+| `data.status` | string | yes | One of: `open` \| `cancelled` \| `settled`. |
 | `data.id` | string | yes |  |
 | `data.createdAt` | string | yes |  |
-| `data.status` | string | yes |  |
 | `data.ownerUserId` | string | yes |  |
 | `data.endsAt` | string | yes |  |
 | `data.startsAt` | string | yes |  |
@@ -26,8 +28,8 @@
 | `data.settledAt` | string | no |  |
 | `data.gamePlace` | string | yes |  |
 | `data.gameObject` | string | yes |  |
-| `data.entryMode` | string | yes |  |
-| `data.scoreOrder` | string | yes |  |
+| `data.entryMode` | string | yes | One of: `free` \| `paid` \| `sponsored`. |
+| `data.scoreOrder` | string | yes | One of: `asc` \| `desc`. |
 | `pagination` | object | no | Present only when the endpoint pages. Absent — not null — when it returns everything. |
 | `pagination.page` | integer | yes | 1-indexed page number. |
 | `pagination.limit` | integer | yes | Rows per page. |
@@ -40,9 +42,9 @@
 {
   "data": [
     {
+      "status": "open",
       "id": "string",
       "createdAt": "2024-01-01T00:00:00Z",
-      "status": "open",
       "ownerUserId": "string",
       "endsAt": "2024-01-01T00:00:00Z",
       "startsAt": "2024-01-01T00:00:00Z",
@@ -74,6 +76,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -89,6 +93,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -104,6 +110,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -119,6 +127,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -134,6 +144,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -149,6 +161,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

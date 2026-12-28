@@ -3,16 +3,18 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/allegro](https://crossly.net/guides/allegro)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 Allegro is Poland's largest marketplace, by far. Polish buyers search in Polish, so a listing with an English title earns nothing there, even though Allegro will accept it.
 
-Allegro is in **beta** in Crossly. You connect by signing in to Allegro and approving Crossly.
+Allegro connects in Crossly with **your own Allegro app** (**Connect with your own app**) until Crossly's Allegro app is registered; then the card turns to a plain **Connect**. Everything below runs on your app. Allegro is in **Beta**: tell us if anything looks off.
 
 ## At a glance
 
 |  | Allegro in Crossly |
 | --- | --- |
-| How it connects | Sign in with Allegro (official authorization) |
-| Status | Beta |
+| How it connects | Your own Allegro app, then sign in with Allegro (official authorization) |
+| Status | Connect with your own app (Beta) |
 | Listings | Create, edit, end, reactivate |
 | Sale detection | Crossly checks Allegro for new orders about every 3 minutes |
 | Orders | Add tracking, refund |
@@ -21,7 +23,16 @@ Allegro is in **beta** in Crossly. You connect by signing in to Allegro and appr
 
 ## Connect Allegro
 
-**Settings → Platforms → Allegro → Connect**, sign in to Allegro and approve Crossly. If connecting fails with a message that Allegro isn't configured, it hasn't been switched on for this Crossly server yet; contact support.
+:::stepper
+::step{title="Register your own app"}
+On apps.developer.allegro.pl (self-serve; your Allegro account needs two-step login on) register an app, and add the redirect URI Crossly shows in the next step.
+::
+::step{title="Save it and connect"}
+**Settings → Platforms → Allegro → Connect with your own app**. Copy the redirect URI into your Allegro app, paste its **Client ID** and **Client Secret**, save, then sign in to Allegro and approve your app.
+::
+:::
+
+Offers, orders, messages, returns and Ship with Allegro labels all run on your app. Removing it later (**Your own app** on the card) disconnects Allegro.
 
 ## Listing on Allegro
 

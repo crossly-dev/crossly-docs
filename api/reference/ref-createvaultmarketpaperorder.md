@@ -7,6 +7,8 @@
 
 **`POST https://crossly.net/api/v1/vault-markets/paper/orders`** — Place a paper order (play money only). It takes visible real liquidity now at book prices with the taker fee simulated; a GTC limit rests the rest with a queue-position estimate, filled later as the real tape reaches it. Sells only paper units you hold (no paper shorts). Never touches the real book. Returns `{ order, fills }`.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -20,9 +22,9 @@
 | `order` | object | yes |  |
 | `order.id` | string | yes |  |
 | `order.bookKey` | string | yes |  |
-| `order.side` | string | yes |  |
-| `order.type` | string | yes |  |
-| `order.tif` | string | yes |  |
+| `order.side` | string | yes | One of: `buy` \| `sell`. |
+| `order.type` | string | yes | One of: `limit` \| `market`. |
+| `order.tif` | string | yes | One of: `gtc` \| `ioc`. |
 | `order.limitCents` | number | no |  |
 | `order.quantity` | number | yes |  |
 | `order.filledQuantity` | number | yes |  |
@@ -39,7 +41,7 @@
 | `fills.id` | string | yes |  |
 | `fills.orderId` | string | yes |  |
 | `fills.bookKey` | string | yes |  |
-| `fills.side` | string | yes |  |
+| `fills.side` | string | yes | One of: `buy` \| `sell`. |
 | `fills.quantity` | number | yes |  |
 | `fills.priceCents` | number | yes |  |
 | `fills.feeCents` | number | yes |  |
@@ -98,6 +100,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -113,6 +117,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -128,6 +134,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -143,6 +151,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -158,6 +168,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -173,6 +185,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/wholesale](https://crossly.net/guides/wholesale)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 Wholesale lets you sell your Crossly listings to **trade buyers**, such as shops, other resellers and businesses, at trade prices, through catalogs only they can open. You can also let trusted buyers **pay on account** with net terms, and track the invoices.
 
 Everything is in **Crossly Hub → Wholesale**, in four tabs: **Setup**, **Catalogs**, **Buyers** and **Orders & invoices**.
@@ -61,7 +63,9 @@ Saving applies these to every active catalog. A catalog edited on its own keeps 
 - **Case pack**: sold in multiples of this.
 - **Breaks**: quantity discounts.
 
-To set breaks on several items at once, select them and choose **Set quantity breaks**. Each break is a **From quantity** and a percent off that item's own price. Quantities start at 2, and percents run from 0.01 to 90. Applying replaces those items' existing breaks.
+In the catalog's **Quantity breaks** section, edit one item's breaks in place with its pencil icon: each break is a **From quantity** and a **Unit price ($)**, saved with **Save breaks**. To set breaks on several items at once, tick them and set one ladder: each break is a **From quantity** and a percent off that item's own price. Quantities start at 2, and percents run from 0.01 to 90. Applying replaces those items' existing breaks.
+
+These are the listing's own breaks, the same ones on its **Crossly** tab, and they apply to every buyer in every catalog. While an item has them, your **Buy more, save more** rules don't apply to it; the two never stack.
 
 Reorder items with the arrows, and remove one with **Remove from catalog**.
 

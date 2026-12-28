@@ -3,9 +3,11 @@
 
 > Read this page on crossly.net: **[crossly.net/docs/api-templates](https://crossly.net/docs/api-templates)**, the always-current version.
 
-Description templates are reusable text blocks with `{variable}` placeholders that fill from inventory item fields at apply time. `/v1/me/templates/*` is the CRUD surface — list, create, update, delete — plus render, share and import. Pair with [Listing templates](https://crossly.net/guides/listing-templates) for the substitution language reference and common patterns.
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
 
-Required scope: `inventory:read` for list, get, suggest and render; `inventory:write` for create / update / delete, share and import.
+Templates are reusable listing presets with `{variable}` placeholders that fill from item fields at apply time. One table holds both kinds: a **description** template (`scope: "description"`) is a reusable text block, and a **listing** template (`scope: "listing"`) presets a whole listing (title, description, brand, condition, size, weight, dimensions, tags, per-platform overrides…). `/v1/me/templates/*` is the CRUD surface — list, get, create, update, delete — plus suggest, render, bulk apply, share and import. Pair with [Listing templates](https://crossly.net/guides/listing-templates) for the substitution language reference and common patterns.
+
+Required scope: `inventory:read` for list, get, suggest and render; `inventory:write` for create / update / delete, apply-bulk, share and import. A seller can hold up to 200 templates.
 
 ## Template resource
 
@@ -13,19 +15,35 @@ Required scope: `inventory:read` for list, get, suggest and render; `inventory:w
 | --- | --- | --- |
 | `id` | UUID | Server-assigned. |
 | `userId` | UUID | Read-only. |
-| `name` | string (1–120) | Display label. |
-| `body` | string (1–8000) | The template text, including `{placeholders}`. |
-| `category` | string \| null | Free-form group label (`"sneakers"`, `"vintage"`, etc.). |
-| `sortOrder` | integer | Display order in the dashboard's template picker. Lower comes first. Defaults to `0`. |
+| `scope` | `listing` \| `description` | Required on create. |
+| `name` | string (1–120) | Display label. Required on create. |
+| `notes` | string \| null | ≤1000 chars. For you, never published. |
+| `title` | string \| null | ≤200 chars, may contain `{placeholders}`. |
+| `titleVariants` | string[] \| null | Up to 5 alternate titles (A/B). |
+| `description` | string \| null | The template text, including `{placeholders}`. |
+| `descriptionVariants` | string[] \| null | Up to 5 alternate descriptions. |
+| `brand`, `color`, `material`, `size`, `sizeSystem`, `department`, `gender`, `style`, `pattern`, `itemType` | string \| null | Item fields the template presets. |
+| `condition` | string \| null | `new`, `like_new`, `good`, `fair` or `poor`. |
+| `weightOz` | integer \| null | Weight in ounces. |
+| `dimensions` | object \| null | `{ lengthIn, widthIn, heightIn }`. |
+| `categoryPath` | object \| null | `{ main, sub, sub2 }`. |
+| `tags` | string[] \| null |  |
+| `platformOverrides` | object \| null | Per-platform field values: `{ "<platform>": { "<field>": "<value>" } }`. |
+| `defaultForCategory` | string \| null | The category this template is suggested for. |
+| `isDefault` | boolean | The default for `defaultForCategory`; one per category — setting it clears the previous one. |
+| `defaultForAll` | boolean | Applied to the empty fields of every new listing; one per seller, listing templates only. |
+| `shareToken` | string \| null | Set once the template is shared. |
+| `extras` | object \| null | Free-form bag. |
+| `sortOrder` | integer | Display order in the template picker. Lower comes first. Defaults to `0`. |
 | `createdAt`, `updatedAt` | ISO 8601 |  |
 
 ## List templates
 
 ```
-GET /api/v1/me/templates
+GET /api/v1/me/templates?scope=description&category=sneakers
 ```
 
-Returns every template the user owns, newest first. No pagination — users rarely have more than a few dozen.
+Returns every template the user owns, most recently updated first. `scope` (`listing` or `description`) and `category` (matches `defaultForCategory`) are optional filters. No pagination — a seller holds at most 200.
 
 ```bash
 curl -sS https://crossly.net/api/v1/me/templates \
@@ -34,12 +52,17 @@ curl -sS https://crossly.net/api/v1/me/templates \
 
 ```json
 {
-  "templates": [
+  "data": [
     {
       "id": "fa1b2c3d-4e5f-6789-0abc-def012345678",
+      "userId": "b2c4e6a8-1d3f-4567-89ab-cdef01234567",
+      "scope": "description",
       "name": "Vintage tee",
-      "body": "{brand} {size} tee — {year}. Single-stitch hem.\n\nMeasurements (laying flat):\n- Pit to pit: 5 in in\n- Length: 20 in in\n\nCondition: {condition}. Bundle for a discount.",
-      "category": "vintage",
+      "title": null,
+      "description": "{brand} {size} tee — {year}. Single-stitch hem.\n\nMeasurements (laying flat):\n- Pit to pit: 21 in\n- Length: 28 in\n\nCondition: {condition}. Bundle for a discount.",
+      "defaultForCategory": "vintage",
+      "isDefault": false,
+      "defaultForAll": false,
       "sortOrder": 0,
       "createdAt": "2026-03-15T14:22:11.001Z",
       "updatedAt": "2026-04-02T09:18:33.412Z"
@@ -47,6 +70,17 @@ curl -sS https://crossly.net/api/v1/me/templates \
   ]
 }
 ```
+
+(Rows carry every field in the table above; nulls trimmed here.)
+
+## Get one, or the default for a category
+
+```
+GET /api/v1/me/templates/{id}
+GET /api/v1/me/templates/suggest?category=sneakers
+```
+
+`GET /{id}` returns one template in full, or `404 not_found`. `suggest` returns `{ "template": … }` — the seller's default (`isDefault`) for that category, or with no `category` the "default for all new listings" template. It answers `{ "template": null }` rather than a 404 when there is none.
 
 ## Create
 
@@ -56,14 +90,7 @@ Content-Type: application/json
 Idempotency-Key: <uuid>
 ```
 
-Body:
-
-| Field | Required | Notes |
-| --- | --- | --- |
-| `name` | yes | 1–120 chars. |
-| `body` | yes | 1–8000 chars. |
-| `category` | no | Free-form, ≤80 chars. |
-| `sortOrder` | no | Integer. Default `0`. |
+`scope` and `name` are required; every other field in the [resource](#template-resource) is optional. A missing one answers `400 scope_required` / `400 name_required`; a 201st template answers `429 template_limit_reached`.
 
 ```bash
 curl -X POST https://crossly.net/api/v1/me/templates \
@@ -71,27 +98,17 @@ curl -X POST https://crossly.net/api/v1/me/templates \
   -H "Content-Type: application/json" \
   -H "Idempotency-Key: 88aabbcc-ddee-ff00-1122-334455667788" \
   -d '{
+    "scope": "listing",
     "name": "Sneakers",
-    "body": "{brand} {item_name} — Mens {size} US.\nColor: {color}.\n\nCondition: {condition}. Original box: Yes.\n\nShips double-boxed via UPS.",
-    "category": "sneakers",
-    "sortOrder": 10
+    "title": "{brand} {item_name} Mens {size}",
+    "description": "{brand} {item_name} — Mens {size} US.\nColor: {color}.\n\nCondition: {condition}. Original box: Yes.\n\nShips double-boxed via UPS.",
+    "weightOz": 48,
+    "defaultForCategory": "sneakers",
+    "isDefault": true
   }'
 ```
 
-`201 Created`:
-
-```json
-{
-  "id": "fb2c3d4e-5f60-7890-1234-567890abcdef",
-  "userId": "b2c4e6a8-1d3f-4567-89ab-cdef01234567",
-  "name": "Sneakers",
-  "body": "{brand} {item_name} — Mens {size} US.\nColor: {color}.\n\nCondition: {condition}. Original box: Yes.\n\nShips double-boxed via UPS.",
-  "category": "sneakers",
-  "sortOrder": 10,
-  "createdAt": "2026-05-25T15:18:01.998Z",
-  "updatedAt": "2026-05-25T15:18:01.998Z"
-}
-```
+`201 Created` with the full template row.
 
 ## Update
 
@@ -101,7 +118,7 @@ Content-Type: application/json
 Idempotency-Key: <uuid>
 ```
 
-Partial — only the fields you send change. Send an empty object and the server returns `400 no_changes`.
+Partial — only the fields you send change, and the response is the full updated row. Setting `isDefault` or `defaultForAll` clears the previous holder. `404 not_found` if the ID doesn't exist or isn't yours.
 
 ```bash
 curl -X PATCH https://crossly.net/api/v1/me/templates/fb2c3d4e-5f60-7890-1234-567890abcdef \
@@ -110,17 +127,6 @@ curl -X PATCH https://crossly.net/api/v1/me/templates/fb2c3d4e-5f60-7890-1234-56
   -d '{ "sortOrder": 5 }'
 ```
 
-```json
-{
-  "id": "fb2c3d4e-5f60-7890-1234-567890abcdef",
-  "name": "Sneakers",
-  "sortOrder": 5,
-  "updatedAt": "2026-05-25T15:21:09.222Z"
-}
-```
-
-`404 not_found` if the ID doesn't exist or isn't yours.
-
 ## Delete
 
 ```
@@ -128,7 +134,7 @@ DELETE /api/v1/me/templates/{id}
 Idempotency-Key: <uuid>
 ```
 
-Hard-delete — no soft-delete column. Listings that reference the template by name aren't affected; the substituted body is already baked into the listing description at apply time.
+Hard-delete — no soft-delete column. Listings the template was applied to aren't affected; the substituted values are already on the listing.
 
 ```bash
 curl -X DELETE https://crossly.net/api/v1/me/templates/fb2c3d4e-5f60-7890-1234-567890abcdef \
@@ -139,11 +145,34 @@ curl -X DELETE https://crossly.net/api/v1/me/templates/fb2c3d4e-5f60-7890-1234-5
 { "ok": true }
 ```
 
+## Apply to many listings
+
+```
+POST /api/v1/me/templates/{id}/apply-bulk
+Content-Type: application/json
+Idempotency-Key: <uuid>
+```
+
+Body: `ids` (1–500 of your listing ids) and `mode` — `fill_empty` (the default) fills only the fields a listing has no value for; `overwrite` replaces every field the template fills. Title and description render against each listing and are pushed to the marketplaces it is live on through a bulk job; the other fields land on the listing and go out with its next publish or sync.
+
+```json
+{ "matched": 42, "updated": 39, "unchanged": 3, "bulkJobId": "…" }
+```
+
+## Share and import
+
+| Endpoint | What it does |
+| --- | --- |
+| `POST /v1/me/templates/{id}/share` | Mint (or return the existing) share token: `{ token }`. |
+| `DELETE /v1/me/templates/{id}/share` | Revoke it: the public link stops resolving. Sharing again mints a new token. |
+| `GET /v1/public/templates/{token}` | The shared template, `{ template }`. Public — no auth. |
+| `POST /v1/me/templates/import` | Create templates from one exported template object or an array of them. Entries that fail validation are skipped; imports never become a default. Returns `{ imported, skipped, ids }`. |
+
 ## Substitution syntax
 
 Templates support `{token}` placeholders — **single** braces, not double.
 
-Rendering is a separate, read-only call: `POST /api/v1/me/templates/:id/render` with a `context` object. It returns the rendered title and description plus the tokens that had no value, so a form can warn _before_ applying rather than after a title reads oddly.
+Rendering is a separate, read-only call: `POST /api/v1/me/templates/{id}/render` with a `context` object (and an optional `variantIndex`). It returns `{ title, description, tokensUsed, missingTokens }`: the rendered title and description plus the tokens that had no value, so a form can warn _before_ applying rather than after a title reads oddly.
 
 ### Tokens
 
@@ -158,10 +187,10 @@ Rendering is a separate, read-only call: `POST /api/v1/me/templates/:id/render` 
 | `{size}` | `size` |
 | `{material}` | `material` |
 | `{style}` | `style` |
-| `{price}` | Price, formatted as money — whole dollars drop the `.00`, because "$42 Nike Tee" is what you'd have typed |
+| `{price}` | Price in dollars, formatted as money — whole dollars drop the `.00`, because "$42 Nike Tee" is what you'd have typed |
 | `{sku}` | `sku` |
 | `{year}` | Passed in the context |
-| `{month}` / `{date}` | Today, zero-padded |
+| `{month}` / `{date}` | Today: the zero-padded month, and `YYYY-MM-DD` |
 
 Anything else in braces is **left alone**, on purpose. `{50% off}` is a promotion you typed, not a token we failed to fill — silently deleting it would eat your copy and give you no way to find out why.
 
@@ -171,7 +200,7 @@ Titles are capped at **80 characters** — eBay's ceiling is the tightest of the
 
 ### A/B variants
 
-`titleVariants[]` and `descriptionVariants[]` hold alternate phrasings. Pass `variantIndex` to render one: `0` is the base title, `1` is the first stashed variant, and so on. An index past the end falls back to the base rather than rendering empty — a missing variant should never blank your title.
+`titleVariants[]` and `descriptionVariants[]` hold up to 5 alternate phrasings. Pass `variantIndex` (0–5) to render one: `0` is the base title, `1` is the first stashed variant, and so on. An index past the end falls back to the base rather than rendering empty — a missing variant should never blank your title.
 
 ## SDK
 
@@ -180,30 +209,31 @@ import { createClient } from '@crossly/sdk';
 const crossly = createClient({ pat: process.env.CROSSLY_PAT! });
 
 // Fetch.
-const { templates } = await crossly.templates.list() as {
-  templates: Array<{ id: string; name: string; body: string }>;
+const { data: templates } = await crossly.templates.list({ scope: 'description' }) as {
+  data: Array<{ id: string; name: string; description: string | null }>;
 };
 
 // Create a new template.
 const created = await crossly.templates.create(
-  { name: 'Designer bag', body: '{brand} {item_name}, color {color}.\n\nMeasurements:\n- Width: 10 in in\n- Height: 8 in in\n\nCondition: {condition}.' },
+  {
+    scope: 'description',
+    name: 'Designer bag',
+    description: '{brand} {item_name}, color {color}.\n\nMeasurements:\n- Width: 10 in\n- Height: 8 in\n\nCondition: {condition}.',
+  },
   { idempotencyKey: crypto.randomUUID() },
 );
 
-// Reorder all templates by category.
+// Reorder all templates.
 for (const [i, t] of templates.entries()) {
-  await crossly.templates.update(t.id, { sortOrder: i });
+  await crossly.templates.patch(t.id, { sortOrder: i });
 }
+
+// Preview, then apply to listings.
+const preview = await crossly.templates.render(created.id as string, { context: { brand: 'Coach', item_name: 'Tabby 26' } });
+await crossly.templates.applyBulk(created.id as string, { ids: listingIds, mode: 'fill_empty' });
 ```
 
-## More template endpoints
-
-| Endpoint | What it does |
-| --- | --- |
-| `GET /v1/me/templates/{id}` | One template in full. |
-| `GET /v1/me/templates/suggest?category=…` | The seller's default template for a category. |
-| `POST /v1/me/templates/{id}/share`, `DELETE …/share` | Mint (or return) a share link for a template; revoke it. |
-| `POST /v1/me/templates/import` | Create templates in bulk from an exported payload. |
+The rest are `get`, `suggest`, `remove`, `share`, `revokeShare`, `importJson` and `fetchShared(token)`. In MCP: `list_templates`, `get_template`, `suggest_template`, `create_template`, `update_template`, `delete_template`, `render_template`, `apply_template_bulk`, `share_template`, `revoke_template_share` and `import_templates`.
 
 ## Related
 

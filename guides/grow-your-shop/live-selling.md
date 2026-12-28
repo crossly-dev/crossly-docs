@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/live-selling](https://crossly.net/guides/live-selling)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 Live shows put you on camera in front of your followers, selling your Crossly listings as you go, with buy it now and auctions. Everything for live selling is in **Crossly Hub → Live**.
 
 A show has three stages. You **schedule** it, which gives followers a date. You **set up** the video connection and test it. Then you **go live** and run the show from the control room.

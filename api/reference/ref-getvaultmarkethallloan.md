@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/vault-markets/hall/loans`** — Your Hall of Grails desk: this week's exhibition, the rules (maxLive loans, shownPerHolder per exhibition, repPoints per exhibition shown), reputation (exhibitions finished), your loans (status active, ending or ended; onShowNow, showingUntil, exhibitions, the next exhibition it fits, the Lent to the Hall badge) and the vault units you could lend (canLend, or the blocker in words, and the next exhibition each fits). Display only.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -36,9 +38,9 @@
 | `loans.name` | string | yes |  |
 | `loans.imageUrl` | string | no |  |
 | `loans.grade` | string | no |  |
-| `loans.credit` | string | yes |  |
-| `loans.status` | string | yes |  |
-| `loans.endedReason` | string | no |  |
+| `loans.credit` | string | yes | One of: `name` \| `anonymous`. |
+| `loans.status` | string | yes | One of: `active` \| `ended` \| `ending`. |
+| `loans.endedReason` | string | no | One of: `opted_out` \| `unit_left`. |
 | `loans.since` | string | yes |  |
 | `loans.endedAt` | string | no |  |
 | `loans.onShowNow` | boolean | yes |  |
@@ -154,6 +156,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -169,6 +173,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -184,6 +190,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -199,6 +207,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -214,6 +224,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -229,6 +241,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

@@ -3,7 +3,9 @@
 
 > Read this page on crossly.net: **[crossly.net/docs/api-app-health](https://crossly.net/docs/api-app-health)**, the always-current version.
 
-Every OAuth app has a **Health** tab in Settings → Developers → your app. It shows the API calls your app made as Crossly saw them, so you can tell a bug in your client from a seller's account problem before your users tell you. The same data is one call away:
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
+Every OAuth app has a **Health** tab in Settings → API & developers → Your OAuth apps → your app. It shows the API calls your app made as Crossly saw them, so you can tell a bug in your client from a seller's account problem before your users tell you. The same data is one call away:
 
 ```bash
 curl https://crossly.net/api/v1/developer/apps/{appId}/health -H "Authorization: Bearer $CROSSLY_PAT"

@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/vault-markets/grading-signal`** — For a raw book key: the marks of the same item's graded keys, the spread over raw, grading cost per grader, the margin tier grading lifts it to, your raw vault units it pays to grade, and where to act.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -17,21 +19,27 @@
 | --- | --- | --- | --- |
 | `bookKey` | string | yes |  |
 | `rawMarkCents` | number | no |  |
-| `rawMarkQuality` | string | yes |  |
-| `graded` | GetVaultMarketKeyStatResponse[] | yes |  |
+| `rawMarkQuality` | string | yes | One of: `none` \| `C` \| `A` \| `B`. |
+| `graded` | GetVaultMarketGradingSignalResponseGraded[] | yes |  |
 | `graded.bookKey` | string | yes |  |
 | `graders` | GetVaultMarketGradingSignalResponseGraders[] | yes |  |
 | `graders.graderSlug` | string | yes |  |
 | `graders.graderName` | string | yes |  |
 | `graders.costCents` | number | no |  |
-| `graders.via` | string | no |  |
+| `graders.via` | string | no | One of: `single` \| `run`. |
 | `graders.runId` | string | no |  |
 | `graders.breakEvenGradeKey` | string | no |  |
 | `graders.worthIt` | boolean | no |  |
 | `worthIt` | boolean | yes |  |
-| `rawTier` | string | yes |  |
+| `rawTier` | string | yes | One of: `thin` \| `closed` \| `standard` \| `deep`. |
 | `myUnits` | string[] | yes | Units of yours it pays to grade (none when no grade pays). |
 | `myRawUnits` | number | yes |  |
+| `cta` | object | no |  |
+| `cta.action` | string | yes |  |
+| `cta.label` | string | yes |  |
+| `cta.href` | string | yes |  |
+| `cta.graderSlug` | string | yes |  |
+| `cta.runId` | string | no |  |
 
 ```json
 {
@@ -55,11 +63,18 @@
     }
   ],
   "worthIt": true,
-  "rawTier": "closed",
+  "rawTier": "thin",
   "myUnits": [
     "string"
   ],
-  "myRawUnits": 0
+  "myRawUnits": 0,
+  "cta": {
+    "action": "string",
+    "label": "string",
+    "href": "string",
+    "graderSlug": "string",
+    "runId": "string"
+  }
 }
 ```
 
@@ -72,6 +87,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -87,6 +104,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -102,6 +121,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -117,6 +138,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -132,6 +155,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -147,6 +172,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

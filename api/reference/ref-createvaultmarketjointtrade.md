@@ -7,6 +7,8 @@
 
 **`POST https://crossly.net/api/v1/vault-markets/joint/{id}/trades`** — Place a limit order for the joint vault (trade or full rights, ID shown). A buy (bookKey) is placed on you, paid from your own Vault Markets account, and what it buys is booked to the joint vault. A sell (vaultItemId of a unit in it) is placed on the unit owner of record, who gets the proceeds; pre-trade checks run against you too. Returns `{ tradeId, side, bookKey, ownerUserId, order }`.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Parameters
 
 | Name | In | Type | Required | Description |
@@ -22,7 +24,7 @@
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
 | `tradeId` | string | yes |  |
-| `side` | string | yes |  |
+| `side` | string | yes | One of: `buy` \| `sell`. |
 | `bookKey` | string | yes |  |
 | `ownerUserId` | string | yes |  |
 | `order` | object | yes |  |
@@ -30,9 +32,9 @@
 | `order.clientOrderId` | string | no |  |
 | `order.source` | string | yes |  |
 | `order.bookKey` | string | yes |  |
-| `order.side` | string | yes |  |
-| `order.type` | string | yes |  |
-| `order.tif` | string | yes |  |
+| `order.side` | string | yes | One of: `buy` \| `sell`. |
+| `order.type` | string | yes | One of: `limit` \| `market` \| `stop` \| `stop_limit`. |
+| `order.tif` | string | yes | One of: `gtc` \| `gtd` \| `ioc` \| `fok`. |
 | `order.postOnly` | boolean | yes |  |
 | `order.quantity` | number | yes |  |
 | `order.filledQuantity` | number | yes |  |
@@ -40,7 +42,7 @@
 | `order.limitCents` | number | no |  |
 | `order.stopCents` | number | no |  |
 | `order.displayQuantity` | number | no |  |
-| `order.algo` | string | no |  |
+| `order.algo` | string | no | One of: `twap` \| `vwap`. |
 | `order.algoEndsAt` | string | no |  |
 | `order.funding` | string | yes |  |
 | `order.status` | string | yes |  |
@@ -93,6 +95,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -108,6 +112,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -123,6 +129,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -138,6 +146,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -153,6 +163,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -168,6 +180,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

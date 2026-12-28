@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/vault-markets/valuation-statements/preview`** — An insurance or appraisal statement for a day (purpose, asOf YYYY-MM-DD, default today), built but not issued: every unit you held that day at its mark, with quality, last trade, grade and cert, and the total. No id, no hash.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -21,13 +23,13 @@
 | `kind` | string | yes |  |
 | `version` | string | yes |  |
 | `id` | string | no |  |
-| `purpose` | string | yes |  |
+| `purpose` | string | yes | One of: `appraisal` \| `insurance`. |
 | `title` | string | yes |  |
 | `asOf` | string | yes |  |
 | `issuedAt` | string | yes |  |
 | `account` | object | yes |  |
 | `account.label` | string | yes |  |
-| `account.kind` | string | yes |  |
+| `account.kind` | string | yes | One of: `individual` \| `subaccount`. |
 | `account.subaccountId` | string | no |  |
 | `preparedFor` | string | no |  |
 | `policyRef` | string | no |  |
@@ -42,7 +44,7 @@
 | `units.grader` | string | no |  |
 | `units.certNo` | string | no |  |
 | `units.markCents` | number | no | The mark for the statement day (or the newest within 90 days before it); null = no mark. |
-| `units.markQuality` | string | yes |  |
+| `units.markQuality` | string | yes | One of: `none` \| `C` \| `A` \| `B`. |
 | `units.markDay` | string | no |  |
 | `units.lastTrade` | object | no | The newest eligible trade in this book key on or before the statement day. |
 | `units.lastTrade.cents` | number | yes |  |
@@ -181,6 +183,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -196,6 +200,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -211,6 +217,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -226,6 +234,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -241,6 +251,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -256,6 +268,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

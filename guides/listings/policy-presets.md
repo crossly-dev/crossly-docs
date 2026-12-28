@@ -3,20 +3,22 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/policy-presets](https://crossly.net/guides/policy-presets)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 Every listing carries terms: how fast you ship, with which services and where to, whether you accept returns, and how buyers can pay. Rather than typing them into every listing, you save them as **policies** in **Settings → Policies**. One policy of each kind is your **Default**, and every listing that doesn't pick something else uses it. For the exceptions (say "No returns, final sale" for clearance, or "Heavy item, calculated shipping") you save more policies and pick them on the listing.
 
-"Your Crossly policies are the source of truth. Each marketplace gets the closest thing it supports; anything it can't follow is enforced at Crossly checkout and listed in the editor."
+Your Crossly policies are the source of truth. Each marketplace gets the closest thing it supports, and each policy's page shows, per marketplace, which fields are sent, which use the marketplace's own setting, and which are enforced at Crossly checkout instead.
 
 ## The Policies page
 
-**Settings → Policies** has three tabs, **Shipping**, **Returns** and **Payment**, each with its own list. The default sits at the top with a **Default** badge, and the line above the list says which one applies: "'Standard' applies to every listing that doesn't pick one."
+**Settings → Policies** has five tabs: **Shipping**, **Returns**, **Payment** and **Pricing**, each a list of policies, and **General** for [vacation mode](https://crossly.net/guides/vacation-mode). Each tab has its own address (for example `/settings/policies/returns`), and clicking a policy opens its own page. The default sits at the top with a **Default** badge, and the line above the list says which one applies: "'Standard' applies to every listing that doesn't pick one."
 
 Each policy row shows:
 
 - A one-line summary of its terms.
 - **Incomplete** if something it needs is missing. On your default this reads "Incomplete — buyers still see your last complete version", so fix it before relying on it.
 - **Used by N listings**.
-- **Set as default** (on any policy that isn't the default) and a **⋯** menu with **Edit**, **Duplicate** and **Delete**.
+- **Set as default** (on any policy that isn't the default) and a **⋯** menu with **Open**, **Duplicate** and **Delete**.
 
 Until you create a shipping policy, buyers on Crossly get the $5 standard rate. Until you create a return or payment policy, each marketplace uses its own default.
 
@@ -27,17 +29,17 @@ If a notice says "'…' was your default, but listings without a policy were get
 ## Create or edit a policy
 
 :::stepper
-::step{title="Open the editor"}
-On the tab you want, click **New** (or **Create one** on an empty list). A new policy starts as a copy of your current default, so you only change what's different. To change an existing one, use **Edit** in its **⋯** menu.
+::step{title="Open the page"}
+On the tab you want, click **New** (or **Create one** on an empty list). A new policy starts as a copy of your current default, so you only change what's different. To change an existing one, click it in the list.
 ::
 ::step{title="Name it"}
 Give it a **Name**, e.g. "Standard 30-day returns".
 ::
 ::step{title="Decide if it's the default"}
-Turn on **Default — used by every listing that doesn't pick a …** to make it the default. The first policy you create of each kind becomes the default automatically.
+Turn on **Default** to make it the one every listing that doesn't pick a policy uses. The first policy you create of each kind becomes the default automatically.
 ::
 ::step{title="Fill the terms and save"}
-Fill the fields below and click **Save**. If a field is invalid, the editor names it. Closing with unsaved edits asks **Discard changes?** first.
+Fill the fields. On a new policy click **Create policy**; on an existing one, the **Save** bar appears as soon as you change something. If a field is invalid, the page names it.
 ::
 :::
 
@@ -126,14 +128,23 @@ A new listing doesn't pin a policy: it follows your default, so if you change th
 Only when a label will be priced from the package. A flat-rate, free-shipping or ship-on-your-own-label listing publishes without a weight. A calculated policy needs the item's weight and dimensions, or a **Default package** on the policy. A few marketplaces (Whatnot, Vinted, and Mercari or Depop on their prepaid labels) price their label by weight or package size. See [Creating listings](https://crossly.net/guides/creating-listings#package-details).
 :::
 
-## eBay and Etsy: your policies or Crossly's
+## A policy's page
 
-eBay and Etsy keep policies of their own (eBay business policies, Etsy shipping profiles). The **Marketplace policies** card on the Policies page has a switch per connected account: **Manage my eBay policies from Crossly** and **Manage my Etsy shipping profiles from Crossly**.
+Each policy's page has, under its fields:
 
-- **Off** (the default): each marketplace keeps the policies you set there, and Crossly never overwrites them. A listing that explicitly picks a Crossly policy still uses it, and an eBay account with no shipping policy of its own gets your default.
-- **On**: your default Crossly policies replace them.
+- **Used by N listings**, a link to Listings filtered to that policy.
+- **Where this applies**: one row per connected marketplace account. Choose **Use this policy** (Crossly sends it, mapped to the closest thing that marketplace supports) or **Use the marketplace's own setting** (Crossly leaves the marketplace alone). On eBay you can also pick one of your own business policies. Turn on **Default for this marketplace** to make it the policy a listing on that account gets when it picks none. Click **Save** in the section to keep the changes.
+- **What each marketplace receives**: per account, each field and how it gets there: **Sent**, **Marketplace setting**, **Enforced at Crossly checkout** or **Not sent**. The last two are flagged.
+- **History**: every edit, rename, default change and "where it applies" change.
+- **Duplicate** and **Delete** at the top.
 
-Only eBay US accounts can be managed from Crossly; other eBay sites keep their Seller Hub policies. You can also pick eBay business policies directly in a listing's eBay tab and **Save as default** there. See [eBay](https://crossly.net/guides/ebay).
+eBay and Etsy keep policies of their own (eBay business policies, Etsy shipping profiles). Leaving an eBay or Etsy account on **Use the marketplace's own setting** means Crossly never overwrites them; **Use this policy** makes Crossly write this policy there. You can also pick eBay business policies directly in a listing's eBay tab. See [eBay](https://crossly.net/guides/ebay).
+
+## Pricing policies
+
+A **Pricing** policy prices a marketplace from your main price (these were the channel price rules). Set **Adjust by** (a percent, negative for a markdown), **Then add** (a fixed amount), a **Price ending** (exact, .99, .95 or a whole amount), **Never below** and **Never above**, and optionally **List in** another currency with a **Buffer on the rate**. **Category overrides** set a different adjustment for one category branch; blank fields there use the main adjustment. Turn off **Every category** to price only the overridden categories.
+
+A pricing policy has no default. Under **Where this applies**, pick **Use this policy** on each account it should price, or **Don't apply**. One account can only be priced by one pricing policy for the same categories; if two would overlap, saving says which policy already prices it. A price you set on a listing's marketplace tab always wins.
 
 ## How other marketplaces use your policies
 
@@ -149,7 +160,7 @@ If you run more than one store, every store follows these shared policies. A sto
 
 ## Vacation mode
 
-The same page has **Vacation mode**: "Pause selling across your marketplaces and see each one's current status — including which platforms currently have you on vacation." See [Vacation mode](https://crossly.net/guides/vacation-mode).
+Vacation mode has its own tab, **General**, rather than sitting under each policy kind. See [Vacation mode](https://crossly.net/guides/vacation-mode).
 
 ## Related guides
 

@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/world/places/{slug}/trade-tables`** — The open trade tables in a place: who is sitting and what is laid on the mat.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Parameters
 
 | Name | In | Type | Required | Description |
@@ -29,7 +31,7 @@
 | `data.totals.seller` | number | yes |  |
 | `data.totals.visitor` | number | yes |  |
 | `data.totals.feeCents` | number | yes |  |
-| `data.you` | string | no |  |
+| `data.you` | string | no | One of: `seller` \| `visitor`. |
 | `data.line` | object | yes |  |
 | `data.line.waiting` | number | yes |  |
 | `data.line.yourPlace` | number | no |  |
@@ -45,11 +47,11 @@
 | `data.mat.visitor` | ListWorldTradeTableBinderItem[] | yes |  |
 | `data.cash` | object | yes |  |
 | `data.cash.cents` | number | yes |  |
-| `data.cash.payer` | string | no |  |
+| `data.cash.payer` | string | no | One of: `seller` \| `visitor`. |
 | `data.shook` | object | yes |  |
 | `data.shook.seller` | boolean | yes |  |
 | `data.shook.visitor` | boolean | yes |  |
-| `data.status` | string | yes | open: dealing at the mat · done: shaken, a trade exists · closed: the seller left. |
+| `data.status` | string | yes | open: dealing at the mat · done: shaken, a trade exists · closed: the seller left. One of: `open` \| `done` \| `closed`. |
 | `data.tradeId` | string | no |  |
 | `data.version` | number | yes | Bumped on every change, so a client can drop a stale echo. |
 | `pagination` | object | no | Present only when the endpoint pages. Absent — not null — when it returns everything. |
@@ -145,6 +147,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -160,6 +164,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -175,6 +181,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -190,6 +198,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -205,6 +215,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -220,6 +232,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

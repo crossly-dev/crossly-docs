@@ -7,6 +7,8 @@
 
 **`POST https://crossly.net/api/v1/spatial/streets/{slug}/apply`** — Ask to open your shop on a street whose owner reviews applications.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Parameters
 
 | Name | In | Type | Required | Description |
@@ -22,11 +24,11 @@
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
 | `data` | object | yes |  |
+| `data.status` | string | yes |  |
 | `data.id` | string | yes |  |
+| `data.kind` | string | yes |  |
 | `data.createdAt` | string | yes |  |
 | `data.userId` | string | yes |  |
-| `data.status` | string | yes |  |
-| `data.kind` | string | yes |  |
 | `data.decidedAt` | string | no |  |
 | `data.sceneId` | string | yes |  |
 | `data.streetId` | string | yes |  |
@@ -34,11 +36,11 @@
 ```json
 {
   "data": {
+    "status": "string",
     "id": "string",
+    "kind": "string",
     "createdAt": "2024-01-01T00:00:00Z",
     "userId": "string",
-    "status": "string",
-    "kind": "string",
     "decidedAt": "2024-01-01T00:00:00Z",
     "sceneId": "string",
     "streetId": "string"
@@ -55,6 +57,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -70,6 +74,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -85,6 +91,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -100,6 +108,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -115,6 +125,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -130,6 +142,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

@@ -3,14 +3,16 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/auto-reply-and-templates](https://crossly.net/guides/auto-reply-and-templates)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 Most buyer messages are the same handful of questions: is this still available, will you take less, what are the measurements, when does it ship. Crossly gives you four ways to answer them faster, from one-click suggestions to fully automatic replies.
 
 | Tool | You review before sending? | Set up in |
 | --- | --- | --- |
-| **AI suggested reply** | Yes, one click to send or edit | **Settings → AI** |
+| **AI suggested reply** | Yes, one click to send or edit | **Settings → Integrations** (AI providers) |
 | **Saved replies** | Yes, inserted into your reply | The **Saved replies** button in the reply box |
 | **Automation rules** | No, sent automatically | **Automation → Rules** |
-| **Vacation auto-reply** | No, sent automatically while you're away | **Settings → Policies → Vacation mode** |
+| **Vacation auto-reply** | No, sent automatically while you're away | **Settings → Policies → Vacation** |
 
 ## AI suggested replies
 
@@ -25,10 +27,10 @@ AI suggestions run on **your own AI provider account**, because they run on ever
 
 :::stepper
 ::step{title="Add a provider key"}
-Go to **Settings → AI**. Under **Provider keys**, click **Add a provider key…**, choose your provider and paste your key. Crossly checks it and shows **Key works**.
+Go to **Settings → Integrations** and click **Connect AI provider**. Choose your provider, paste your key and click **Test key**. Once the provider accepts it, leave **All AI features** ticked under **Scopes and priority** and click **Save**.
 ::
 ::step{title="Check inbox triage is on"}
-Under **Actions**, find **Inbox triage + suggested replies**. It's switched on unless you turned it off. Choose the **Primary provider** (or **Use global default**), and optionally **Add fallback…** providers to try in order if the first fails.
+Under the key rows, open **AI routing**, then the **Support** group, and find **Inbox triage + suggested replies**. It's switched on unless you turned it off. Click it to set its **Provider order**: the keys to try, first to last, if one fails. With no keys of its own, the keys that serve **All AI features** run it.
 ::
 ::step{title="Check a conversation"}
 The next buyer message that arrives gets an intent label, a scam score and a suggested reply.
@@ -36,7 +38,7 @@ The next buyer message that arrives gets an intent label, a scam score and a sug
 :::
 
 :::hint{style="warning" title="It uses your AI account continuously"}
-Inbox triage makes one AI request for every buyer message, for as long as it's on and you have a key. Busy inboxes add up. Check your AI provider's usage after the first few days, and switch **Inbox triage + suggested replies** off in **Settings → AI** if you don't want it.
+Inbox triage makes one AI request for every buyer message, for as long as it's on and you have a key. Busy inboxes add up. Check your AI provider's usage after the first few days, and switch **Inbox triage + suggested replies** off in **AI routing** on **Settings → Integrations** if you don't want it.
 :::
 
 ### Scam protection
@@ -79,13 +81,13 @@ Automatic replies are sent only on marketplaces where Crossly can send messages.
 
 ## Vacation auto-reply
 
-While [vacation mode](https://crossly.net/guides/vacation-mode) is on, the **Auto-reply message** you set is sent automatically to buyers who message you. Leave it blank for no auto-reply.
+While [vacation mode](https://crossly.net/guides/vacation-mode) is on, the **Away message** you set is sent automatically (when **Auto-reply** is on under **When it is on**) to buyers who message you. Leave it blank for no auto-reply.
 
 ## FAQ
 
 :::expandablegroup
 :::expandable{title="Why don't I see an AI suggested reply?"}
-There's no working provider key in **Settings → AI**, inbox triage was switched off, or the thread is flagged as a likely scam (those never get a one-click reply). Suggestions are generated as new messages arrive.
+There's no working AI key in **Settings → Integrations**, inbox triage was switched off, or the thread is flagged as a likely scam (those never get a one-click reply). Suggestions are generated as new messages arrive.
 :::
 
 :::expandable{title="Can I stop AI Send from replying to threads I've already answered?"}

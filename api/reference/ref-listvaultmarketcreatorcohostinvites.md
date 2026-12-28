@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/vault-markets/creators/cohost-invites`** — For creators: your invites from Crossly to co-host a Market Open launch show (invited, accepted, declined or withdrawn), each with the key, its show and the guidance for co-hosts.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -20,7 +22,7 @@
 | `data.key.id` | string | yes |  |
 | `data.key.slug` | string | yes |  |
 | `data.key.title` | string | yes |  |
-| `data.key.status` | string | yes |  |
+| `data.key.status` | string | yes | One of: `live` \| `cancelled` \| `opening` \| `planned` \| `inviting`. |
 | `data.key.bookKey` | string | yes |  |
 | `data.key.opensAt` | string | no |  |
 | `data.key.liveStreamId` | string | no |  |
@@ -30,7 +32,7 @@
 | `data.id` | string | yes |  |
 | `data.keyId` | string | yes |  |
 | `data.roomId` | string | yes |  |
-| `data.status` | string | yes |  |
+| `data.status` | string | yes | One of: `accepted` \| `declined` \| `withdrawn` \| `invited`. |
 | `data.note` | string | no |  |
 | `data.invitedAt` | string | yes |  |
 | `data.respondedAt` | string | no |  |
@@ -89,6 +91,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -104,6 +108,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -119,6 +125,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -134,6 +142,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -149,6 +159,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -164,6 +176,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

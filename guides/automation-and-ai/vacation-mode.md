@@ -3,37 +3,43 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/vacation-mode](https://crossly.net/guides/vacation-mode)**, the always-current version.
 
-Vacation mode is the one switch for "I'm away and can't ship". It does three things at once:
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
 
-1. **Pauses Crossly's own selling activity**: every automation rule, the share scheduler and the auto-pricer stop until you come back.
-2. **Puts your marketplaces on vacation** where the marketplace has its own vacation, holiday or away mode.
-3. **Auto-replies to buyers** who message you, if you write a message.
+Vacation mode is the one switch for "I'm away and can't ship". It lives in **Settings → Policies → Vacation**. Under **When it is on** you choose what it does:
+
+1. **Closes your shop** to new orders on Crossly.
+2. **Pauses automations**: every automation rule, the share scheduler and the auto-pricer stop until you come back.
+3. **Auto-replies to buyers** who message you, using your away message.
+4. **Tells your marketplaces**: puts them on vacation where the marketplace has its own vacation, holiday or away mode.
 
 While it's on, a banner across the top of Crossly says **Vacation mode is on**, with a **Turn off** button.
 
 ## Turning it on
 
 :::stepper
-::step{title="Open Settings → Policies"}
-Scroll to **Vacation mode**.
+::step{title="Open Settings → Policies → Vacation"}
+The **Vacation mode** section is the only place it is set.
 ::
-::step{title="Set an end date"}
-Pick a **Vacation end date**. It's marked optional, but Poshmark, Depop and Grailed require one. If you leave it blank, Crossly uses 30 days from today for those marketplaces. You can change it later with **Update date**.
+::step{title="Choose where it applies"}
+Under **Applies to**, pick **Everywhere**, or **Chosen accounts** and switch on each marketplace account to pause. A future start date turns vacation on by itself that day, and the end date turns it off.
 ::
-::step{title="Write an auto-reply (optional)"}
-Under **Auto-reply message (optional)**, write what buyers should see, for example "Hi! I'm on vacation until next Friday and will respond when I return." Leave it blank to send no auto-reply.
+::step{title="Set the dates"}
+Under **Schedule**, pick a start and an end. Leave the start blank to start when you save; a future start schedules it. The end is optional, but Poshmark, Depop and Grailed require one. If you leave it blank, Crossly uses 30 days from today for those marketplaces.
 ::
-::step{title="Turn it on"}
-Click **Turn on** and confirm **Turn on vacation mode**. Crossly pauses your automations and pushes vacation mode to every connected marketplace that supports it.
+::step{title="Write an away message (optional)"}
+Under **Away message**, write what buyers should see, for example "Hi! I'm away until next Friday and will reply when I'm back." Leave it blank to send no auto-reply.
+::
+::step{title="Pick what it does, then save"}
+Turn on **Vacation mode**, check the switches under **When it is on**, and click **Save**. Confirm, and Crossly does what you ticked.
 ::
 ::step{title="Check the results"}
-Under **Pushed to platforms**, each marketplace shows **✓ updated**, a reason it was skipped, or an error.
+Under **Your marketplaces**, each one shows its current state and what the last save did there.
 ::
 :::
 
 ## Marketplace by marketplace
 
-Under **Marketplace status** you see every connected marketplace with its own switch. Flip one to pause or resume just that marketplace; the main switch pushes to all of them at once. Click refresh to re-read each marketplace's current state.
+Under **Your marketplaces** you see every connected marketplace and whether it is on vacation right now. Click **Refresh** to re-read each marketplace's current state. To pause only some marketplaces, set **Applies to** to **Chosen accounts**.
 
 eBay, Etsy and Whatnot report their real current state back to Crossly. For the others, the status shows what Crossly last asked the marketplace to do.
 
@@ -64,7 +70,7 @@ While vacation mode is on, the message you wrote is sent automatically to buyers
 
 ## Turning it off
 
-Click **Turn off** on the banner or in **Settings → Policies → Vacation mode**. Crossly resumes your automations and takes your marketplaces off vacation. Check **Pushed to platforms** again to make sure each one came back.
+Click **Turn off** on the banner, or turn off **Vacation mode** in **Settings → Policies → Vacation** and save. Crossly resumes your automations and takes your marketplaces off vacation. Check **Your marketplaces** again to make sure each one came back.
 
 ## Automating vacation mode
 

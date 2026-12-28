@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/docs/creator-card-games](https://crossly.net/docs/creator-card-games)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 Crossly runs card games on one framework: our own three (Grail Hunters, The Vault Heist, Living Relics) and any game a creator brings. You bring the whole game: the cards, their art, and the rules. Crossly runs the matches, the deck builder, the boosters and the shelf. Your cards are sold for COSM, minted as NFTs once the set is popular, and printed once NFT sales pay for a print run.
 
 Design background: `docs/CROSSLY-TCG.md`. Contract: `packages/shared/src/tcg/game-module.ts`.
@@ -15,7 +17,9 @@ npx @crossly/world-kit card check my-game            # what Crossly's review run
 CROSSLY_TOKEN=<token with world:create> npx @crossly/world-kit card publish my-game
 ```
 
-You can also choose the folder in the **Card Game Studio** (`/shop/production/cards`). It runs the same check and submits it.
+Get the token in Settings → Personal access tokens (scope `world:create`).
+
+Card games are made in **Creator Studio**, where your cards are: design the card set in Creator Studio → Cards (`/studio/creator/cards`), then bring the whole game (rules, cards, art) to the **Card Game Studio** in Creator Studio → Card games (`/studio/creator/card-games`). Choose the folder there and it runs the same check as `card check` and submits it. The old addresses (`/studio/carnival/card-games`, `/shop/production/cards`) redirect there. Once it is live it is listed in Carnival Studio with your other games.
 
 ## A package
 

@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/docs/api-orders](https://crossly.net/docs/api-orders)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 An `order` is the fulfillment-side record of something that sold. It has the buyer, the address (when available), the tracking, the carrier status, and the dollar accounting (sale price, platform fee, label cost, COGS, net profit). Every successful sale produces one `orders` row and one corresponding `sales` row.
 
 Required scope: `orders:read` for reads, `orders:write` for tracking + refunds.
@@ -14,6 +16,7 @@ Required scope: `orders:read` for reads, `orders:write` for tracking + refunds.
 | `id` | UUID | Server-assigned. |
 | `inventoryItemId` | UUID \| null | The inventory item that sold. Null on rare orders without a linked item. |
 | `listingId` | UUID \| null | The crossposted listing this order came from. |
+| `clientReferenceId` | string \| null | **Your** id for that listing ([`clientReferenceId`](https://crossly.net/docs/api-listings#your-own-item-id-clientreferenceid), set on create or update). `null` when you gave none. Each line item carries its own `clientReferenceId` too. Match sales to your items by it rather than by SKU. |
 | `platformListingId` | UUID \| null | The specific platform-listing row this order came from. |
 | `platform` | string | `poshmark`, `mercari`, `ebay`, `etsy`, etc. |
 | `platformOrderId` | string \| null | Marketplace-native order ID. Used for idempotency on sale detection. |
@@ -29,11 +32,16 @@ Required scope: `orders:read` for reads, `orders:write` for tracking + refunds.
 | `estimatedDelivery` | date | Carrier's estimate. |
 | `carrierStatus`, `carrierStatusDetail` | string | The carrier's most recent status. |
 | `trackingSubmittedAt`, `trackingSubmitStatus` | timestamp / string | When tracking was pushed back to the marketplace and whether it succeeded. |
-| `salePrice` | decimal string | Total the buyer paid. |
-| `platformFee` | decimal string | Marketplace cut, calculated via `calculatePlatformFee()`. |
+| `salePrice` | number \| null | Dollars for the line, tax excluded. Same value and type as the `order.created` webhook. Null while `detailsPending`. |
+| `platformFee` | number \| null | Dollars: the marketplace's cut (`feeSource` says whether it is the charged fee or an estimate). |
+| `taxCollected`, `shippingCharged` | number \| null | Dollars: tax the marketplace remitted (never income) and the buyer-paid shipping part of the price. |
+| `feeSource` | string \| null | `exact` (the marketplace reported the fee) or `estimated`. |
+| `detailsPending` | boolean | The sale was recorded before its price and buyer loaded: money is null and `lineItems` is empty, never a $0 sale. |
+| `sku` | string \| null | The listing's SKU. |
+| `quantity` | integer | Units on this order. |
+| `lineItems` | array | Exactly the webhook's `lineItems`: one entry `{ lineKey, listingId, inventoryItemId, platformListingId, sku, variantId, quantity, unitPrice, total }`. `platformListingId` here is the marketplace's listing id, `sku` the variant SKU else the listing's, `unitPrice`/`total` dollars. A multi-item marketplace order is one order per line, sharing `platformOrderId`, each with its own `lineKey`. Empty when there is no priced sale or no listing behind it. |
 | `labelCost` | decimal string | What you paid for shipping (if known). |
 | `costOfGoods` | decimal string | Pulled from the inventory item's invoice records. |
-| `netProfit` | decimal string | `salePrice − platformFee − labelCost − costOfGoods`. |
 | `isDisputed`, `disputeReason`, `disputePlatformCaseId`, `disputeResolvedAt` | various | Dispute tracking. |
 | `refundAmount`, `refundReason`, `refundPlatformId`, `refundedAt` | various | Populated by the refund flow. |
 | `notes` | string \| null | Private notes. |
@@ -59,6 +67,7 @@ GET /api/v1/orders?status=needs_fulfillment&platform=poshmark&page=1&limit=50
 | --- | --- |
 | `status` | Exact-match. Common values: `needs_fulfillment`, `shipped`, `delivered`, `refunded`, `disputed`. |
 | `platform` | Filter to one marketplace. |
+| `clientReferenceId` | Only orders for the listing carrying **your** id. |
 | `page`, `limit` | See [Pagination](https://crossly.net/docs/api-pagination). |
 
 ```bash
@@ -85,9 +94,28 @@ curl -sS "https://crossly.net/api/v1/orders?status=needs_fulfillment&limit=50" \
         "country": "US"
       },
       "status": "needs_fulfillment",
-      "salePrice": "84.00",
-      "platformFee": "16.79",
-      "netProfit": "47.21",
+      "salePrice": 84,
+      "platformFee": 16.79,
+      "taxCollected": null,
+      "shippingCharged": null,
+      "feeSource": "exact",
+      "detailsPending": false,
+      "sku": "DNM-501-32",
+      "quantity": 1,
+      "lineItems": [
+        {
+          "lineKey": null,
+          "listingId": "8b1d2e3f-4a5b-6c7d-8e9f-0a1b2c3d4e5f",
+          "inventoryItemId": "3f4a7d9c-2b8e-4a1f-9c6d-1e2f3a4b5c6d",
+          "platformListingId": "6655a0f1e2d3c4b5a6978877",
+          "sku": "DNM-501-32",
+          "variantId": null,
+          "quantity": 1,
+          "unitPrice": 84,
+          "total": 84
+        }
+      ],
+      "appShare": null,
       "createdAt": "2026-05-22T19:08:42.110Z"
     }
   ],
@@ -261,6 +289,7 @@ await crossly.orders.refund(
 | `POST /v1/orders/{id}/refunds`, `GET …/refunds`, `POST …/refunds/{refundId}/resolve` | Refund in full or in part, list refunds, settle one Crossly could not confirm. |
 | `POST /v1/orders/{id}/message` | Message the buyer on the marketplace. |
 | `POST /v1/orders/{id}/rates`, `POST …/label`, `POST …/label/void`, `GET …/label/print`, `POST …/pickup-label` | Crossly Shipping: quote, buy, void and print a label; a label for a pickup-point order. |
+| `GET /v1/orders/{id}/shipping-protection` | Insurance, signature and customs starting values: the store's rules applied to the order total, and the order lines as customs items when the label crosses a border. Send `insurance` (`{ amountCents }`, `null` = none), `signature` (`none` \| `standard` \| `adult`) and `customs` (`{ contentsType, items[], eelPfc? }`) on `POST …/rates`: every quoted rate includes their cost. |
 | `POST /v1/orders/{id}/platform-label/pull` (also `…/pull-platform-label`) | Fetch the marketplace's prepaid label into Crossly. |
 | `GET /v1/orders/{id}/platform-label/state`, `GET …/options`, `GET …/url`, `POST …/quote`, `POST …/purchase`, `POST …/package/quote`, `POST …/package`, `GET …/packing-slip` | Marketplace-issued labels, one set of routes for every platform: the platform's shipment, purchase options and quote, buying (or generating) the label, the package it is priced from, and the platform's own packing slip. Each platform supports what its label capability declares; any other order gets a 400. |
 | `GET /v1/orders/{id}/whatnot/shipment`, `POST …/whatnot/package/quote`, `POST …/whatnot/package`, `POST …/whatnot/label`, `GET …/whatnot/packing-slip` | Kept aliases of the platform-label routes for Whatnot orders. |
@@ -270,6 +299,8 @@ await crossly.orders.refund(
 | `POST /v1/orders/{id}/link-listing` | Link an unmatched sale to one of your listings (marks it sold, delists it elsewhere). |
 | `POST /v1/orders/import` | Re-pull connected marketplaces' order history for a window of days. |
 | `POST /v1/orders/bulk-mark-shipped`, `…/bulk-delete`, `…/bulk-export` | Bulk ship, delete, or export as CSV. |
+| `POST /v1/orders/bulk-message`, `…/bulk-mark-delivered`, `…/bulk-mark-completed` | Message the buyers of up to 100 orders (a body or saved reply, `{buyer}` `{item}` `{price}` `{tracking}` filled per order), or mark a selection delivered or completed. Per-order results. |
+| `POST /v1/orders/bulk-reprint-labels`, `…/bulk-cancel` | One PDF of the labels the orders already have, in one paper size; cancel in two steps (without `confirm` it only checks, listing the ineligible orders and why; `confirm: true` cancels the eligible ones). |
 
 Request and response schemas are in the [Seller API reference](https://crossly.net/docs/ref-crossly-seller-api).
 

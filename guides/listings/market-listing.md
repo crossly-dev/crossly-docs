@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/market-listing](https://crossly.net/guides/market-listing)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 **Market listing** (the page is titled **Quick list**) is the fastest way to list something Crossly already knows: sneakers, trading cards, records, LEGO sets and other products in Crossly's catalogue. Catalogue items already have their name, brand, category and pictures, so there's nothing to photograph or type. You search, press **Enter**, and the item is listed.
 
 It's built for working through a stack. You set your condition, quantity and destination once for the whole session, then list item after item from the keyboard. Each item you list lands in a running list below the search box, so you can see your progress.

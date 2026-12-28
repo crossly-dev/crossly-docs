@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/schedule-c-tax](https://crossly.net/guides/schedule-c-tax)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 If you sell as a business in the US, your reselling income and costs go on a Schedule C. Pulling them together from a dozen marketplaces is the worst part of tax season. Crossly already has every sale, fee, label, refund and cost, plus your mileage log, so it lays them out line by line for you.
 
 :::hint{style="warning" title="Not tax advice"}

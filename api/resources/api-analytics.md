@@ -3,19 +3,22 @@
 
 > Read this page on crossly.net: **[crossly.net/docs/api-analytics](https://crossly.net/docs/api-analytics)**, the always-current version.
 
-`/v1/analytics/*` and `/v1/tax/*` are the aggregate endpoints. They take the raw `sales` and `orders` data and return summaries you can drop straight into a dashboard or a tax export.
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
 
-The reads require `analytics:read`; the mileage and tax reads also accept the narrower `tax:read`, and writing mileage entries needs `tax:write`.
+`/v1/analytics/*`, `/v1/mileage*` and `/v1/tax/*` are the aggregate endpoints. They read the same numbers as the dashboard's analytics overview (completed sales; cancelled and deleted sales don't count) and return summaries you can drop straight into a dashboard or a tax export.
+
+The analytics reads require `analytics:read`; goals, experiments and benchmark sharing are written with `analytics:write`. The mileage and tax reads accept `tax:read` (or `analytics:read`, kept for older tokens), and writing mileage entries and saved places needs `tax:write`.
 
 ## Headline summary
 
 ```
-GET /api/v1/analytics/summary?days=30
+GET /api/v1/analytics/summary?days=30&tz=America/New_York
 ```
 
-| Param | Default | Min | Max |
-| --- | --- | --- | --- |
-| `days` | `30` | `1` | `365` |
+| Param | Default | Notes |
+| --- | --- | --- |
+| `days` | `30` | Calendar days back, today included. Min `1`; larger values are clamped to `365`. |
+| `tz` | `UTC` | IANA time zone for day boundaries. An unknown zone is a `400`. |
 
 Returns a single row aggregating the window:
 
@@ -29,16 +32,25 @@ curl -sS "https://crossly.net/api/v1/analytics/summary?days=30" \
   "days": 30,
   "sales": 47,
   "revenue": 3284.50,
-  "fees": 521.18
+  "fees": 521.18,
+  "pendingDetailsCount": 2,
+  "unitsSold": 45,
+  "netSalesCents": 328450,
+  "feesCents": 52118,
+  "netProfitCents": 171204
 }
 ```
 
 | Field | Meaning |
 | --- | --- |
 | `days` | Echo of the window. |
-| `sales` | Count of `sales` rows with `detected_at >= now() - days`. |
-| `revenue` | Sum of `sale_price`. |
-| `fees` | Sum of `platform_fee`. |
+| `sales` | Units sold plus sales whose details are still pending (the pending ones carry no money yet). |
+| `revenue` | Net sales (gross minus refunds), in dollars. |
+| `fees` | Marketplace fees on the completed sales, in dollars. A fully refunded period still reports its fees. |
+| `pendingDetailsCount` | Sales still waiting on their details. |
+| `unitsSold` | Completed units sold. |
+| `netSalesCents` / `feesCents` | The same two numbers in integer cents. |
+| `netProfitCents` | Net profit in integer cents (`null` when it can't be computed). |
 
 Use it for the "last 30 days" tile on your homepage.
 
@@ -48,7 +60,7 @@ Use it for the "last 30 days" tile on your homepage.
 GET /api/v1/analytics/by-platform?days=30
 ```
 
-Same `days` semantics. Returns one row per platform with `count > 0` in the window:
+Same `days` and `tz` semantics. Returns one row per platform with sales in the window:
 
 ```bash
 curl -sS "https://crossly.net/api/v1/analytics/by-platform?days=90" \
@@ -59,10 +71,18 @@ curl -sS "https://crossly.net/api/v1/analytics/by-platform?days=90" \
 {
   "days": 90,
   "breakdown": [
-    { "platform": "poshmark", "sales": 84, "revenue": 5410.20, "fees": 1082.04, "netProfit": 2914.51 },
-    { "platform": "mercari",  "sales": 42, "revenue": 2189.00, "fees":  281.34, "netProfit": 1418.66 },
-    { "platform": "ebay",     "sales": 31, "revenue": 4892.75, "fees":  631.17, "netProfit": 3210.18 },
-    { "platform": "depop",    "sales":  9, "revenue":  548.50, "fees":   60.85, "netProfit":  321.04 }
+    {
+      "platform": "poshmark",
+      "sales": 84,
+      "revenue": 5410.20,
+      "fees": 1082.04,
+      "netProfit": 2914.51,
+      "pendingDetailsCount": 0,
+      "netSalesCents": 541020,
+      "feesCents": 108204,
+      "netProfitCents": 291451,
+      "share": 0.41
+    }
   ]
 }
 ```
@@ -70,12 +90,13 @@ curl -sS "https://crossly.net/api/v1/analytics/by-platform?days=90" \
 | Field | Meaning |
 | --- | --- |
 | `platform` | Platform ID. |
-| `sales` | Count of sales on that platform in the window. |
-| `revenue` | Sum of `sale_price`. |
-| `fees` | Sum of `platform_fee`. |
-| `netProfit` | Sum of `net_profit` (`salePrice − fees − labelCost − costOfGoods`). |
-
-Sort it yourself client-side — the server returns it in arbitrary order.
+| `sales` | Units sold on that platform in the window. |
+| `revenue` | Net sales, in dollars. |
+| `fees` | Marketplace fees, in dollars. |
+| `netProfit` | Net profit, in dollars. |
+| `pendingDetailsCount` | That platform's sales still waiting on details. |
+| `netSalesCents` / `feesCents` / `netProfitCents` | The same numbers in integer cents. |
+| `share` | The platform's fraction (0–1) of the window's net sales. |
 
 ## Daily time series
 
@@ -83,7 +104,7 @@ Sort it yourself client-side — the server returns it in arbitrary order.
 GET /api/v1/analytics/timeseries?days=30
 ```
 
-Returns one row per UTC calendar day in the window, ordered ascending:
+Returns one row per calendar day (in `tz`) in the window, ordered ascending:
 
 ```bash
 curl -sS "https://crossly.net/api/v1/analytics/timeseries?days=14" \
@@ -93,28 +114,89 @@ curl -sS "https://crossly.net/api/v1/analytics/timeseries?days=14" \
 ```json
 {
   "days": 14,
+  "granularity": "day",
   "series": [
-    { "day": "2026-05-12", "sales": 2, "revenue":  142.50 },
-    { "day": "2026-05-13", "sales": 0, "revenue":    0.00 },
-    { "day": "2026-05-14", "sales": 5, "revenue":  398.20 },
-    { "day": "2026-05-15", "sales": 1, "revenue":   58.00 },
-    { "day": "2026-05-16", "sales": 3, "revenue":  221.10 },
-    { "day": "2026-05-17", "sales": 4, "revenue":  287.45 },
-    { "day": "2026-05-18", "sales": 1, "revenue":   62.50 },
-    { "day": "2026-05-19", "sales": 0, "revenue":    0.00 },
-    { "day": "2026-05-20", "sales": 2, "revenue":  168.00 },
-    { "day": "2026-05-21", "sales": 6, "revenue":  482.34 },
-    { "day": "2026-05-22", "sales": 3, "revenue":  204.50 },
-    { "day": "2026-05-23", "sales": 1, "revenue":   84.00 },
-    { "day": "2026-05-24", "sales": 4, "revenue":  315.20 },
-    { "day": "2026-05-25", "sales": 2, "revenue":  149.00 }
+    { "day": "2026-05-12", "sales": 2, "revenue": 142.50, "netSalesCents": 14250, "netProfitCents": 8130 },
+    { "day": "2026-05-13", "sales": 0, "revenue":   0.00, "netSalesCents":     0, "netProfitCents":    0 },
+    { "day": "2026-05-14", "sales": 5, "revenue": 398.20, "netSalesCents": 39820, "netProfitCents": 21544 }
   ]
 }
 ```
 
-**Days with zero sales are included** as `{ sales: 0, revenue: 0 }`. That's intentional — your chart axis stays continuous without client-side gap-filling.
+**Days with zero sales are included** as zero rows, so your chart axis stays continuous without client-side gap-filling. The grain is always `day`, however long the window. Pass `tz` to put the day boundaries in your store's time zone.
 
-The grouping is by UTC calendar day (`AT TIME ZONE 'UTC'`). If your store operates in a different timezone, shift the days client-side or use the smaller windows where the boundary error is negligible.
+## Analytics in depth
+
+The dashboard's analytics pages are each one read. They share one query grammar:
+
+| Param | Notes |
+| --- | --- |
+| `range` | `7d`, `30d` (default), `90d`, `1y`, `ytd`, `all` or `custom` (with `from` / `to`, `YYYY-MM-DD` inclusive). |
+| `compare` | Window for deltas: `prev`, `yoy`, `none` or `custom` (with `cmpFrom` / `cmpTo`). |
+| `labels`, `platforms` | Comma-separated inventory labels / platform ids. |
+| `category`, `brand` | Canonical main-category key; brand name. |
+| `tz` | IANA time zone. Default `UTC`. |
+
+Each answers `{ "data": … }`.
+
+| Endpoint | What it returns |
+| --- | --- |
+| `GET /v1/analytics/overview` | KPIs with deltas (net sales, net profit, units, ASP, margin, sell-through, median days to sell, active listings, take rate), the trend series, by-marketplace split, top categories, brands and items, sell-through cohort, data health and insights. Optional `stores` (comma-separated store ids). |
+| `GET /v1/analytics/performance` | Per-listing performance, paged and sortable: channels, views, favorites, offers, units sold, net sales and profit, margin, days to sell and a 0–100 health score. `status` (`all`, `active`, `sold`, `unsold`, `ended`), `q`, `sort`, `dir`, `page`, `size` (`25`, `50`, `100`), `minDays`. |
+| `GET /v1/analytics/items/{listingId}` | One listing in depth: channels, timeline, engagement series, price history, comps, money waterfall, offers, messages, experiments and suggestions. `by=listing` or `by=inventory`. |
+| `GET /v1/analytics/compare?ids=…` | Compare 2–4 listings (the first is arm A): price, quality, channels, engagement curves and the fields that differ. `align` (`age` or `calendar`), `platform`. |
+| `GET /v1/analytics/marketplaces` | Every marketplace side by side; `vs` (2–3 platform ids) adds a head-to-head over listings live on all of them. `sort`, `dir`. |
+| `GET /v1/analytics/marketplaces/{platform}` | One marketplace in depth: money series, fee breakdown, days-to-sell and price-realization histograms, top items, at-risk listings, a day-by-hour heatmap and offer stats. |
+| `GET /v1/analytics/segments?dim=…` | Niches along one dimension, with sell-through, days to sell, net sales and profit, margin and ROI; rows under `minN` are flagged `lowSample`. `sort`, `dir`, `q`. |
+| `GET /v1/analytics/segments/{dim}/{key}` | One niche in depth, including the 10 oldest unsold listings in it. |
+| `GET /v1/analytics/inventory` | Unsold stock: aging buckets with cost, listed and market value, the 20 listings most in need of attention, shelf value over time and cohort sell-through. |
+| `GET /v1/analytics/offers` | Offers received and sent, accept rate, average offer vs ask, conversion to a sale and the discount given, split by marketplace, by who answered and by discount band. Optional `platform`. |
+| `GET /v1/insights/by-platform` | Platform velocity and margin over 90 days: units, net sales, median days to sell, ASP and net after real fees. |
+| `GET /v1/analytics/dashboard` | The dashboard in one call: KPIs, breakdowns and recent activity. |
+| `GET /v1/analytics/today` | Today's checklist and a 14-day activity streak. |
+| `GET /v1/analytics/items` | Per-item profit and loss for sold inventory. |
+| `GET /v1/analytics/bookkeeping` | Monthly profit and loss with a per-platform breakdown for a calendar year (`year`). |
+| `GET /v1/analytics/automation` | What each workflow earned over `days` (7, 30, 90 or 365; default 30): runs, touches, attributed orders, revenue and net profit in cents, offers accepted and ad spend. |
+| `GET /v1/analytics/automation/{workflowId}` | One workflow's automation impact plus a zero-filled daily series. |
+| `GET /v1/analytics/programs/{program}` | One Hub program's report over a date range (default the last 30 days, at most 366): KPIs, a daily trend and a breakdown table. Money in integer cents. |
+
+**Automation attribution.** A completed sale counts for one workflow: the one whose share, relist, bump, price change, offer, crosspost or boost touched the sale's listing last in the 7 days before it sold. An offer the workflow accepted in that span wins over any later touch and counts as `directOrders`. Only live runs record touches; test and dry runs never do.
+
+### Goals
+
+```
+GET    /api/v1/analytics/goals            # your store's goals
+GET    /api/v1/analytics/goals/progress   # each active goal this period: actual, expected by now, projection, status
+POST   /api/v1/analytics/goals            # analytics:write
+PATCH  /api/v1/analytics/goals/{id}       # change target or start date, pause (active: false) or resume
+DELETE /api/v1/analytics/goals/{id}
+```
+
+A goal is a `metric` (`profit`, `revenue`, `units_sold`, `listings_created`, `sell_through`), a `period` (`week`, `month`, `quarter`, `year`) and a `targetValue` in the metric's unit: integer cents for money, a count, or a fraction 0–1 for `sell_through`. Progress reports `ahead`, `on_pace`, `behind` or `achieved`.
+
+### Listing experiments
+
+```
+GET    /api/v1/analytics/experiments?status=all     # all, running, concluded, draft
+GET    /api/v1/analytics/experiments/{id}           # arms, exposure, tests per arm, guardrails, daily series
+POST   /api/v1/analytics/experiments                # analytics:write
+PATCH  /api/v1/analytics/experiments/{id}           # rename, hypothesis, notes, planned end
+DELETE /api/v1/analytics/experiments/{id}           # the listings are untouched
+POST   /api/v1/analytics/experiments/{id}/stop      # no more data is counted after now
+POST   /api/v1/analytics/experiments/{id}/declare   # record a winning arm, no difference, or inconclusive
+```
+
+A `split` experiment observes 2–4 live platform listings over the same window; a `sequential` one compares one platform listing before and after `changeAt` (optionally applying a new price).
+
+### Benchmarks
+
+```
+GET /api/v1/analytics/benchmarks           # your sell-through, days to sell, take rate and offer discount vs similar sellers
+GET /api/v1/analytics/benchmarks/sharing   # whether your numbers are shared (default on)
+PUT /api/v1/analytics/benchmarks/sharing   # { "sharing": false } (analytics:write)
+```
+
+Cohorts are the same marketplace, top-level category and size band; you get p25 / p50 / p75 and the share of the cohort you beat. A cohort under 20 sellers is hidden. Turning sharing off removes your numbers from every cohort and you see no benchmarks.
 
 ## Mileage (Tax)
 
@@ -128,9 +210,12 @@ GET /api/v1/mileage?year=2025&page=1&limit=100
 
 | Param | Default | Notes |
 | --- | --- | --- |
-| `year` | – | Optional filter — omitted = all years. |
-| `limit` | `100` | Caps at `200`. |
+| `year` | – | Optional — only trips dated in this calendar year. |
+| `from` / `to` | – | Optional `YYYY-MM-DD`, inclusive. Combine with `year`. |
+| `limit` | `100` | Clamped to `500`. |
 | `page` | `1` |  |
+
+Newest trip first:
 
 ```bash
 curl -sS "https://crossly.net/api/v1/mileage?year=2025" \
@@ -143,14 +228,45 @@ curl -sS "https://crossly.net/api/v1/mileage?year=2025" \
     {
       "id": "e1f2a3b4-c5d6-7890-1234-567890abcdef",
       "date": "2025-04-12",
-      "miles": "14.8",
+      "miles": "29.60",
       "purpose": "Sourcing — Goodwill bins",
-      "fromCity": "Brooklyn, NY",
-      "toCity": "Long Island City, NY",
+      "startLocation": "Brooklyn, NY",
+      "endLocation": "Long Island City, NY",
+      "notes": null,
+      "roundTrip": true,
+      "fromPlaceId": null,
+      "toPlaceId": null,
+      "sourcingLogRef": null,
+      "seriesId": null,
       "createdAt": "2025-04-12T22:11:18.110Z"
     }
-  ]
+  ],
+  "pagination": { "page": 1, "limit": 100, "total": 142, "totalPages": 2 }
 }
+```
+
+`miles` is a decimal string and the stored total: on a round trip it is both legs.
+
+### Write entries
+
+```
+POST   /api/v1/mileage        # tax:write
+PATCH  /api/v1/mileage/{id}
+DELETE /api/v1/mileage/{id}
+```
+
+The body takes `date` (`YYYY-MM-DD`), `miles`, `purpose`, and optionally `startLocation`, `endLocation`, `notes`, `roundTrip` (then `miles` is one way and the stored total doubles it), `fromPlaceId` / `toPlaceId` (saved places; `miles` may be left out when that pair was driven before), `repeatWeeklyUntil` (one trip per week up to that date, not past today) and `sourcingLogRef` (ties the trip to a sourcing receipt — one trip per receipt, else `409`).
+
+### Saved places
+
+```
+GET    /api/v1/mileage/places                                     # home first
+GET    /api/v1/mileage/places/{id}
+GET    /api/v1/mileage/places/route?fromPlaceId=…&toPlaceId=…     # one-way miles of the newest trip between them; legMiles null when never driven
+POST   /api/v1/mileage/places                                     # name, address, optional lat/lng; isHome makes it the one home
+PATCH  /api/v1/mileage/places/{id}
+DELETE /api/v1/mileage/places/{id}
+POST   /api/v1/mileage/from-sourcing                              # suggested round trips for sourcing receipts; writes nothing
 ```
 
 ### Annual summary
@@ -168,13 +284,15 @@ curl -sS "https://crossly.net/api/v1/mileage/summary?year=2025" \
 {
   "year": 2025,
   "ratePerMile": 0.70,
+  "rates": [{ "from": "2025-01-01", "ratePerMile": 0.70 }],
   "totalMiles": 1284.4,
   "deduction": 899.08,
+  "deductionCents": 89908,
   "entryCount": 142
 }
 ```
 
-`ratePerMile` is the published IRS standard mileage rate for that tax year. `deduction` is `round(totalMiles * ratePerMile, 2)`.
+Each trip is priced at the IRS standard mileage rate in effect on its own date, so a year with a mid-year change (2026 has two rates) is still exact. `rates` lists every rate that applied in the year; `ratePerMile` is the January rate. `deduction` is dollars, `deductionCents` the exact sum in cents.
 
 `year` defaults to the current calendar year if omitted.
 
@@ -184,7 +302,7 @@ curl -sS "https://crossly.net/api/v1/mileage/summary?year=2025" \
 GET /api/v1/tax/schedule-c?year=2025
 ```
 
-Returns a JSON object pre-populated for IRS Form 1040 Schedule C — gross receipts, returns and allowances, cost of goods sold, expenses, net profit. The shape mirrors the line items on the form so you can pipe it straight into bookkeeping software.
+Returns a JSON object pre-populated for IRS Form 1040 Schedule C, from the same profit and loss as `GET /v1/books` and the web Books page: line 1 gross receipts before refunds, line 2 refunds, cost of goods sold in Part III, completed sales only.
 
 ```bash
 curl -sS "https://crossly.net/api/v1/tax/schedule-c?year=2025" \
@@ -192,9 +310,9 @@ curl -sS "https://crossly.net/api/v1/tax/schedule-c?year=2025" \
   | jq
 ```
 
-The exact response shape depends on which tax-year-specific lines apply — call the endpoint and inspect. Common top-level keys: `grossReceipts`, `returnsAndAllowances`, `costOfGoodsSold`, `expenses.*`, `netProfit`.
+Top-level keys: `year`, `businessName`, `ein`, `address`, `accountingMethod`, `grossReceipts`, `returnsAndAllowances`, `netSales`, `otherIncome`, `expenses` (`platformFees`, `shippingExpenses`, `costOfGoodsSold`, `carAndTruckMileage`, `carAndTruckMiles`, `otherExpenses`), `totalExpenses`, `netProfit`, `partII` (other expense lines), `partIII` (inventory lines 35–42), `cents` (the main lines in integer cents) and `counts` (`sales`, `refunds`, `mileageEntries`). Amounts outside `cents` are dollars.
 
-`year` defaults to **last year** (so calling without a year in March 2026 gets you 2025). This is what you usually want during tax season.
+`year` defaults to the **current** calendar year. During tax season, pass last year explicitly.
 
 The export is opinionated — Crossly assumes single-member LLC / sole proprietor. If you operate under a different entity, treat it as a worksheet, not a finished return.
 
@@ -219,10 +337,23 @@ const crossly = createClient({ pat: process.env.CROSSLY_PAT! });
 
 const summary    = await crossly.analytics.summary({ days: 30 });
 const byPlatform = await crossly.analytics.byPlatform({ days: 90 });
-const timeseries = await crossly.analytics.timeseries({ days: 14 });
+const timeseries = await crossly.analytics.timeseries({ days: 14, tz: 'America/New_York' });
+
+const overview   = await crossly.analytics.overview({ range: '90d', compare: 'prev' });
+const perf       = await crossly.analytics.performance({ status: 'unsold', minDays: 60 });
+const item       = await crossly.analytics.item(listingId);
+const markets    = await crossly.analytics.marketplaces();
+const aging      = await crossly.analytics.inventory();
+const offers     = await crossly.analytics.offers();
+const impact     = await crossly.analytics.automationImpact({ days: 30 });
+
+const progress   = await crossly.analytics.goals.progress();
+const tests      = await crossly.analytics.experiments.list({ status: 'running' });
+const bench      = await crossly.analytics.benchmarks.get();
 
 const mileage = await crossly.tax.mileage({ year: 2025 });
 const mileageSummary = await crossly.tax.mileageSummary({ year: 2025 });
+const places = await crossly.tax.mileagePlaces();
 const scheduleC = await crossly.tax.scheduleC({ year: 2025 });
 
 const collects  = await crossly.tax.crosslyCollects();
@@ -231,23 +362,14 @@ const notTaxed  = await crossly.tax.salesTaxNotCollected({ page: 1, limit: 100 }
 const orderTax  = await crossly.tax.orderSalesTax(orderId);
 ```
 
-## More analytics endpoints
-
-| Endpoint | What it returns |
-| --- | --- |
-| `GET /v1/analytics/dashboard` | The dashboard in one call: KPIs, breakdowns and recent activity. |
-| `GET /v1/analytics/today` | Today's checklist and a 14-day activity streak. |
-| `GET /v1/analytics/items` | Per-item profit and loss for sold inventory. |
-| `GET /v1/analytics/bookkeeping` | Monthly profit and loss with a per-platform breakdown for a calendar year. |
-
-Mileage entries can also be corrected or removed with `PATCH` / `DELETE /v1/mileage/{id}` (scope `tax:write`).
+Mileage writes are `crossly.tax.createMileage`, `updateMileage` and `deleteMileage`; saved places `createMileagePlace`, `updateMileagePlace`, `deleteMileagePlace` and `mileageRoute`.
 
 ## Behavior notes
 
-- **No filter on `days` granularity finer than 1 day.** For hourly / minutely analysis, walk `/v1/sales` and aggregate client-side
-- **All sums skip `NULL`.** A sale without a `cost_of_goods` doesn't drag down `netProfit` — it's simply excluded. Surface this caveat in your UI if precision matters
-- **Numbers are JSON numbers**, not strings. Note the difference from the `/v1/sales` endpoint, which returns decimal strings (`"84.00"`) to preserve precision. The aggregate endpoints convert via `::float` for Postgres-native sums, which means you can hit 2^53 precision concerns for very high-revenue accounts (over ~$90M in a single rollup). Practically not an issue
-- **Sub-second freshness.** Aggregates query `sales` live — there's no caching layer. A sale detected one second ago shows up here one second later
+- **One source of numbers.** Summary, by-platform and timeseries read the same overview the dashboard does, so the API and the web app agree for the same seller and window
+- **Dollars and cents.** `revenue`, `fees`, `netProfit` and `deduction` are dollars as JSON numbers; every `*Cents` field is integer cents. Note the difference from the `/v1/sales` endpoint, which returns decimal strings (`"84.00"`)
+- **No granularity finer than 1 day.** For hourly analysis, walk `/v1/sales` and aggregate client-side, or use the day-by-hour heatmap on `/v1/analytics/marketplaces/{platform}`
+- **Sales still waiting on details** count in `sales` and `pendingDetailsCount` but carry no money until their details arrive
 
 ## Related
 

@@ -1,17 +1,20 @@
 <!-- Synced from https://crossly.net/shop/docs/ref-deletebuyereventrsvp.md by scripts/sync.mjs. Do not edit here: open an issue instead. -->
-# Take back your RSVP.
+# Take back your RSVP: for one date (?occurrence=), or every date still ahead.
 
 > Read this page on crossly.net: **[crossly.net/shop/docs/ref-deletebuyereventrsvp](https://crossly.net/shop/docs/ref-deletebuyereventrsvp)**, the always-current version.
 
-## Take back your RSVP.
+## Take back your RSVP: for one date (?occurrence=), or every date still ahead.
 
-**`DELETE https://crossly.net/api/v1/buyer/events/{slug}/rsvp`** — Take back your RSVP.
+**`DELETE https://crossly.net/api/v1/buyer/events/{slug}/rsvp`** — Take back your RSVP: for one date (?occurrence=), or every date still ahead.
+
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/shop/docs/llms.txt](https://crossly.net/shop/docs/llms.txt).
 
 ### Parameters
 
 | Name | In | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | `slug` | path | string | yes |  |
+| `occurrence` | query | string | no |  |
 
 ### Responses
 
@@ -36,6 +39,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -51,6 +56,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -66,6 +73,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -81,6 +90,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -96,6 +107,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -111,6 +124,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/shop/docs/webhook-signatures](https://crossly.net/shop/docs/webhook-signatures)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/shop/docs/llms.txt](https://crossly.net/shop/docs/llms.txt).
+
 Every monitor delivery is signed with the monitor's secret, using the same scheme as Crossly's seller webhooks. Verify every request before you act on it; a webhook URL is public, and anyone can POST to it.
 
 ## The scheme

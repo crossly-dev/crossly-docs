@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/docs/api-pagination](https://crossly.net/docs/api-pagination)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 Every list endpoint in the v1 API uses **page-based pagination** with `page` and `limit` query parameters. This is deliberately boring — no cursors to bookkeep, no opaque tokens to URL-encode, easy to resume from a saved offset.
 
 ## Defaults and caps

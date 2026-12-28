@@ -1,0 +1,260 @@
+<!-- Synced from https://crossly.net/docs/ref-updateautomationautoprint.md by scripts/sync.mjs. Do not edit here: open an issue instead. -->
+# Turn auto-print labels on or off. On creates the one "Auto-print labels" workflow (or re-enables it); it never buys a label; labels print once per parcel and only while your print agent is online. Pause and quiet hours apply.
+
+> Read this page on crossly.net: **[crossly.net/docs/ref-updateautomationautoprint](https://crossly.net/docs/ref-updateautomationautoprint)**, the always-current version.
+
+## Turn auto-print labels on or off. On creates the one "Auto-print labels" workflow (or re-enables it); it never buys a label; labels print once per parcel and only while your print agent is online. Pause and quiet hours apply.
+
+**`PUT https://crossly.net/api/v1/automation/auto-print`** — Turn auto-print labels on or off. On creates the one "Auto-print labels" workflow (or re-enables it); it never buys a label; labels print once per parcel and only while your print agent is online. Pause and quiet hours apply.
+
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
+### Request body (`application/json`)
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `enabled` | boolean | yes |  |
+
+```json
+{
+  "enabled": true
+}
+```
+
+### Responses
+
+**200** — OK
+
+Fields: as for `200` of `GET /v1/automation/auto-print`.
+
+```json
+{
+  "data": {
+    "enabled": true,
+    "workflowId": "string",
+    "lastPrintedAt": "string",
+    "printedToday": 0
+  }
+}
+```
+
+**400** — Error
+
+Fields: as for `400` of `GET /v1/public/templates/{token}`.
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
+    "details": {}
+  },
+  "correlationId": "string"
+}
+```
+
+**401** — Error
+
+Fields: as for `400` of `GET /v1/public/templates/{token}`.
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
+    "details": {}
+  },
+  "correlationId": "string"
+}
+```
+
+**403** — Error
+
+Fields: as for `400` of `GET /v1/public/templates/{token}`.
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
+    "details": {}
+  },
+  "correlationId": "string"
+}
+```
+
+**404** — Error
+
+Fields: as for `400` of `GET /v1/public/templates/{token}`.
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
+    "details": {}
+  },
+  "correlationId": "string"
+}
+```
+
+**429** — Error
+
+Fields: as for `400` of `GET /v1/public/templates/{token}`.
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
+    "details": {}
+  },
+  "correlationId": "string"
+}
+```
+
+**500** — Error
+
+Fields: as for `400` of `GET /v1/public/templates/{token}`.
+
+```json
+{
+  "error": {
+    "code": "string",
+    "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
+    "details": {}
+  },
+  "correlationId": "string"
+}
+```
+
+### Code samples
+
+**cURL**
+
+```curl
+curl -X PUT "https://crossly.net/api/v1/automation/auto-print" \
+  -H "Authorization: Bearer $CROSSLY_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"enabled":true}'
+```
+
+**TypeScript**
+
+```typescript
+const res = await fetch('https://crossly.net/api/v1/automation/auto-print', {
+  method: 'PUT',
+  headers: {
+    'Authorization': 'Bearer $CROSSLY_API_KEY',
+    'Content-Type': 'application/json',
+  },
+  body: JSON.stringify({"enabled":true}),
+});
+const data = await res.json();
+```
+
+**Python**
+
+```python
+import requests
+
+res = requests.request(
+    "PUT",
+    "https://crossly.net/api/v1/automation/auto-print",
+    headers={
+    "Authorization": "Bearer $CROSSLY_API_KEY",
+    "Content-Type": "application/json",
+    },
+    json={"enabled": True},
+)
+data = res.json()
+```
+
+**Go**
+
+```go
+package main
+
+import (
+	"fmt"
+	"io"
+	"net/http"
+	"strings"
+)
+
+func main() {
+	req, _ := http.NewRequest("PUT", "https://crossly.net/api/v1/automation/auto-print", strings.NewReader(`{"enabled":true}`))
+	req.Header.Set("Authorization", "Bearer $CROSSLY_API_KEY")
+	req.Header.Set("Content-Type", "application/json")
+	res, _ := http.DefaultClient.Do(req)
+	defer res.Body.Close()
+	body, _ := io.ReadAll(res.Body)
+	fmt.Println(string(body))
+}
+```
+
+**PHP**
+
+```php
+<?php
+$ch = curl_init();
+curl_setopt($ch, CURLOPT_URL, 'https://crossly.net/api/v1/automation/auto-print');
+curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'PUT');
+curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+curl_setopt($ch, CURLOPT_HTTPHEADER, ['Authorization: Bearer $CROSSLY_API_KEY', 'Content-Type: application/json']);
+curl_setopt($ch, CURLOPT_POSTFIELDS, '{"enabled":true}');
+$response = curl_exec($ch);
+curl_close($ch);
+echo $response;
+```
+
+**Ruby**
+
+```ruby
+require 'net/http'
+require 'uri'
+
+uri = URI('https://crossly.net/api/v1/automation/auto-print')
+req = Net::HTTP::Put.new(uri)
+req['Authorization'] = 'Bearer $CROSSLY_API_KEY'
+req['Content-Type'] = 'application/json'
+req.body = '{"enabled":true}'
+res = Net::HTTP.start(uri.hostname, uri.port, use_ssl: uri.scheme == 'https') do |http|
+  http.request(req)
+end
+puts res.body
+```
+
+**Java**
+
+```java
+import java.net.URI;
+import java.net.http.*;
+import java.net.http.HttpRequest.BodyPublishers;
+
+HttpClient client = HttpClient.newHttpClient();
+HttpRequest request = HttpRequest.newBuilder()
+    .uri(URI.create("https://crossly.net/api/v1/automation/auto-print"))
+    .header("Authorization", "Bearer $CROSSLY_API_KEY")
+    .header("Content-Type", "application/json")
+    .method("PUT", BodyPublishers.ofString("{\"enabled\":true}"))
+    .build();
+HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
+System.out.println(response.body());
+```
+
+---
+
+<sub>Source: [https://crossly.net/docs/ref-updateautomationautoprint](https://crossly.net/docs/ref-updateautomationautoprint). This repository mirrors the published Crossly docs; corrections are welcome as [issues](https://github.com/crossly-dev/crossly-docs/issues/new/choose).</sub>

@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/core-concepts](https://crossly.net/guides/core-concepts)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 Crossly's data model has four nouns. Internalize them and everything else — automation rules, returns, analytics, the MCP tools — slots in without surprise.
 
 ## The four nouns

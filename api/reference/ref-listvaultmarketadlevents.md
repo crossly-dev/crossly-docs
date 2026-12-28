@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/vault-markets/adl/events`** — The ADL events your positions were part of, newest first: role bankrupt (yours went under water) or counterparty (yours was first in line), the price both closed at and the transfer status.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -17,10 +19,10 @@
 | --- | --- | --- | --- |
 | `data` | ListVaultMarketAdlEventsItem[] | yes | The rows. |
 | `data.id` | string | yes |  |
-| `data.kind` | string | yes | 'unit' = closed at the bankruptcy price against an opposite position; 'cash' = a settlement-time loss covered from a profit. |
+| `data.kind` | string | yes | 'unit' = closed at the bankruptcy price against an opposite position; 'cash' = a settlement-time loss covered from a profit. One of: `cash` \| `unit`. |
 | `data.bookKey` | string | yes |  |
-| `data.role` | string | yes | 'bankrupt' = your position went under water; 'counterparty' = yours was first in line. |
-| `data.side` | string | yes |  |
+| `data.role` | string | yes | 'bankrupt' = your position went under water; 'counterparty' = yours was first in line. One of: `bankrupt` \| `counterparty`. |
+| `data.side` | string | yes | One of: `short` \| `long`. |
 | `data.positionId` | string | yes |  |
 | `data.priceCents` | number | yes |  |
 | `data.units` | number | yes |  |
@@ -76,6 +78,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -91,6 +95,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -106,6 +112,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -121,6 +129,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -136,6 +146,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -151,6 +163,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

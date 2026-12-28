@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/docs/api-listings](https://crossly.net/docs/api-listings)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 A `listing` is the public-facing record of an inventory item on one or more marketplaces. It's the bridge between your platform-agnostic `inventory_items` and the platform-specific `platform_listings` rows that hold each marketplace's listing ID.
 
 The crosspost flow is asynchronous: you `POST /v1/listings`, the API enqueues a job per platform, and the actual publish happens in a worker on Crossly's servers: through the marketplace's API, or with the seller's connected session for marketplaces without one (no browser needs to be open). The response gives you per-platform job IDs to track.
@@ -36,6 +38,8 @@ When you create a listing via `POST /v1/listings`, the listing row is inserted i
 | `status` | string | `draft` / `active` / `ended`. |
 | `condition`, `brand`, `size`, `color`, `category`, `tags`, `sku` | various | Inherit from the inventory item on create; override at the listing level. |
 | `quantity`, `quantityAvailable` | integer | Mirrored from inventory at create time. |
+| `clientReferenceId` | string \| null | **Your** id for this listing, as you set it on create or update. `null` when you gave none. Each app sees only its own; another app's id, or the offline-draft id the Crossly desktop and mobile apps use, is never shown. See [Your own item id](#your-own-item-id-clientreferenceid). |
+| `dashboardUrl` | string | The listing's page in the seller's Crossly dashboard: `https://crossly.net/listings/{id}/edit`. On every listing response: `GET /v1/listings`, `GET /v1/listings/{id}`, `POST /v1/listings/by-ids` and the `listing` of a create. See [Linking to a listing](#linking-to-a-listing). |
 | `createdAt`, `updatedAt` | ISO 8601 |  |
 
 ### `platformOverrides`
@@ -79,6 +83,7 @@ GET /api/v1/listings?platform=poshmark&status=active&page=1&limit=50
 | --- | --- |
 | `platform` | Filter to one platform. |
 | `status` | Filter on `listings.status`. |
+| `clientReferenceId` | Exact match on **your** id for a listing (it reaches variant listings too). |
 | `page`, `limit` | See [Pagination](https://crossly.net/docs/api-pagination). |
 
 ```bash
@@ -168,10 +173,10 @@ Body schema:
 | Field | Required | Type | Notes |
 | --- | --- | --- | --- |
 | `inventoryItemId` | recommended | UUID | If set, the listing inherits inventory defaults and the sale cascade can find this listing on sale. Omitting it creates a "loose" listing not tied to inventory. |
-| `platforms` | yes | string[] (1–15) | Platform IDs to crosspost to. See [supported platforms](https://crossly.net/guides/platform-overview). |
+| `platforms` | no | string[] (0–15) | Platform IDs to crosspost to. See [supported platforms](https://crossly.net/guides/platform-overview). Empty or omitted saves a draft and dispatches nothing. |
 | `data` | yes | object | Listing fields — `title`, `description`, `price`, `images`, `category`, `weightLb` / `weightOz`, etc. Merged on top of inventory defaults. May include `platformOverrides`. |
 | `createInventoryItem` | no | boolean | With no `inventoryItemId`, also create the inventory item from `data`. Counts towards the plan's monthly new items. |
-| `clientReferenceId` | no | string (≤100) | Your own id for this listing (SKU, product id). A repeat with the same reference answers `200` with the listing already made and `existing: true`. Scoped to your app. |
+| `clientReferenceId` | no | string (≤100) | Your own id for this listing (SKU, product id). A repeat with the same reference answers `200` with the listing already made and `existing: true`. Scoped to your app. See [Your own item id](#your-own-item-id-clientreferenceid). |
 | `storefrontId` | no | UUID | `crossly` only: the store to publish into (default store when omitted). |
 | `policies`, `categoryId`, `itemSpecifics`, `supplier`, eBay shipping fields | no | — | See [Package weight](#package-weight), [Coming from eBay](#coming-from-ebay), [Dropship policy](#dropship-policy) and [Selling through Crossly as a channel](https://crossly.net/docs/api-channel-listings). |
 
@@ -339,6 +344,7 @@ Body:
 | `changes` | yes | Object of fields to apply on each platform (`price`, `title`, `description`, etc.). |
 | `data` | — | Alias of `changes` (the name create and bulk create use). Send one or the other; both is a `400`. |
 | `platforms` | no | Restrict to a subset. Omit to update on every platform where this listing is live. |
+| `clientReferenceId` | no | Set or change **your** id for this listing (string, 1–100), or `null` to clear it. A body with only this field needs no `changes` and touches no marketplace. `409 client_reference_in_use` when another of the seller's listings already carries it (`details.listingId` names it), or when the listing carries an offline-draft id from the Crossly desktop or mobile app or another app's id (`details.reason`), which are never overwritten. |
 
 ```bash
 curl -X PATCH https://crossly.net/api/v1/listings/8b1d2e3f-4a5b-6c7d-8e9f-0a1b2c3d4e5f \
@@ -360,6 +366,49 @@ curl -X PATCH https://crossly.net/api/v1/listings/8b1d2e3f-4a5b-6c7d-8e9f-0a1b2c
 ```
 
 Same polling pattern as create. The `platformListings.status` stays `active` throughout — only the data drifts to match.
+
+## Your own item id (`clientReferenceId`)
+
+`clientReferenceId` is your app's own id for an item: your SKU, product or row id. Use it to tie Crossly's listings, orders and sales back to your records without matching on SKU (SKUs get edited, reused and shared by variants; your id does not).
+
+- **Set it** on `POST /v1/listings` (and every item of `POST /v1/listings/bulk`), or later with `PATCH /v1/listings/{id}` (`null` clears it).
+- **It dedupes creates.** A create with a reference you already used answers `200` with that listing and `existing: true`; nothing new is made, even if two requests race.
+- **It comes back everywhere:** on every listing (`GET /v1/listings`, `GET /v1/listings/{id}`, create and update responses), on every order and each of its `lineItems`, on every sale, and in `order.*`, `sale.*` and `listing.*` webhook payloads delivered to your app.
+- **Look items up by it:** `?clientReferenceId=` on `GET /v1/listings`, `GET /v1/orders` and `GET /v1/sales`.
+- **It is yours alone.** References are namespaced per OAuth app (your personal access tokens share one namespace). Another app never sees yours, and you never see theirs: on a listing that carries none of yours it reads `null`.
+
+**How it relates to `Idempotency-Key`.** The reference is the durable dedupe for _creating an item_: it holds for as long as the listing exists, across retries, restarts and days. `Idempotency-Key` covers _any_ write for 24 hours: a retried request with the same key replays the first answer instead of running again, and while the first is still running the retry gets `409 idempotency_in_progress` with `Retry-After: 2`. Send both on creates.
+
+## Linking to a listing
+
+To send a seller to one listing in their Crossly dashboard (from your app's UI, an email, a notification), link to its page. Every listing response carries the URL as `dashboardUrl`, so you never build it yourself:
+
+```json
+{ "id": "3f2a9c1e-8b7d-4e6f-9a0b-1c2d3e4f5a6b", "dashboardUrl": "https://crossly.net/listings/3f2a9c1e-8b7d-4e6f-9a0b-1c2d3e4f5a6b/edit" }
+```
+
+Both URL forms open the listing:
+
+| URL | What it does |
+| --- | --- |
+| `https://crossly.net/listings/{id}/edit` | The listing's editor. This is `dashboardUrl`. |
+| `https://crossly.net/listings/{id}` | Redirects to `/listings/{id}/edit`, keeping the query string (for example your `utm_*` parameters). |
+
+The seller must be signed in to the account (or store) that owns the listing; signed out, Crossly asks them to sign in first and then opens it. Orders carry the same link for each sold listing as `dashboardUrl` on every entry of `lineItems`, and sales carry it as `listingDashboardUrl` (`null` for a sale with no listing behind it).
+
+## Drafts-only apps (`listings:draft`)
+
+`listings:draft` is the scope for an app that prepares listings for the seller to review: an AI lister, a sourcing tool, a photo app. It can never publish, crosspost, relist, delist, delete, or change a live listing. It includes `listings:read`. A token with `listings:write` can do everything below too.
+
+| Call | With `listings:draft` |
+| --- | --- |
+| `POST /v1/listings`, `POST /v1/listings/bulk` | Allowed when nothing would be dispatched: no `platforms` (absent or `[]`, so no Crossly store publish either), no schedule (`publishAt` / `scheduledPlatforms`) and `data.status` absent or `draft`. The listing is created as a `draft`. |
+| `PATCH /v1/listings/{id}` | Allowed while the listing is a draft: status `draft`, no schedule armed, and not live, sold or scheduled on any marketplace. A body that only sets `clientReferenceId` is allowed on any listing, because it changes nothing on a marketplace. |
+| `POST /v1/listings/{id}/magic-fill`, `PUT /v1/listings/{id}/custom-fields`, `POST /v1/listings/{id}/revisions/{revisionId}/restore` | Allowed while the listing is a draft. |
+| Reads (`GET /v1/listings…`, `POST /v1/listings/by-ids`, check-duplicates) | Allowed (it includes `listings:read`). |
+| Everything else that needs `listings:write` (crosspost, relist, delist, delete, schedule, duplicate, bulk edits, tags, photo cleanup, discrepancy resolve, …) | `403 insufficient_scope`. |
+
+A refusal is `403 insufficient_scope` with `required: "listings:write"` and a message saying why (which platform it would publish to, or what makes the listing not a draft). Ask the seller to publish from Crossly, or for `listings:write` if your app really needs to publish.
 
 ## Delist
 

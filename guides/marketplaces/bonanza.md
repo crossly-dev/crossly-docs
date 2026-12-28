@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/bonanza](https://crossly.net/guides/bonanza)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 Bonanza is a general US marketplace with low fees, popular as an eBay alternative for clothing, collectibles and home goods.
 
 Bonanza is **live** in Crossly and connects through Bonanza's official authorization: you sign in on Bonanza and approve Crossly.

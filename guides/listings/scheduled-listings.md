@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/scheduled-listings](https://crossly.net/guides/scheduled-listings)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 Not every listing is ready the moment you start it. Crossly lets you save a listing as a **draft** and come back later, or **schedule** it to publish itself at a time you choose: the evening drop when your buyers are online, the start of a sale, or a steady trickle of new listings through the week.
 
 ## Drafts

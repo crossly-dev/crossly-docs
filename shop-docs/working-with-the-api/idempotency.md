@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/shop/docs/idempotency](https://crossly.net/shop/docs/idempotency)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/shop/docs/llms.txt](https://crossly.net/shop/docs/llms.txt).
+
 Networks fail in the worst place: after the server did the work and before you heard back. The `Idempotency-Key` header lets you retry a write without doing it twice.
 
 ```bash

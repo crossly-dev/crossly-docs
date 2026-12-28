@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/vault-markets/large-trader-reports`** — Your large-trader reports (with any linked accounts, as one party): due first, then filed, then cleared in the last 90 days. Each has `action`: file | amend | refile | none.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -24,7 +26,7 @@
 | `data.sharePct` | number | yes |  |
 | `data.notionalCents` | number | no |  |
 | `data.status` | string | yes |  |
-| `data.action` | string | yes |  |
+| `data.action` | string | yes | One of: `file` \| `none` \| `amend` \| `refile`. |
 | `data.filedAt` | string | no |  |
 | `data.filedVia` | string | no |  |
 | `data.filing` | object | no |  |
@@ -51,7 +53,7 @@
       "sharePct": 0,
       "notionalCents": 0,
       "status": "string",
-      "action": "none",
+      "action": "file",
       "filedAt": "string",
       "filedVia": "string",
       "filing": {},
@@ -80,6 +82,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -95,6 +99,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -110,6 +116,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -125,6 +133,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -140,6 +150,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -155,6 +167,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

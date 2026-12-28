@@ -3,16 +3,18 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/ebid](https://crossly.net/guides/ebid)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 eBid is a general marketplace with a UK and a US site, offering both auctions and Buy Now listings with low fees. eBid never holds buyers' money; buyers pay you directly through the payment options your eBid site offers.
 
-eBid is in **beta** in Crossly: it's connectable, but newer than most integrations, so check your first listings and sales on eBid itself.
+eBid connects in Crossly with **your own eBid app** (**Connect with your own app**) until eBid activates Crossly's app; then the card turns to a plain **Connect**. Everything below runs on your app. eBid is in **Beta**: tell us if anything looks off.
 
 ## At a glance
 
 |  | eBid in Crossly |
 | --- | --- |
-| How it connects | Sign in on eBid's own page after choosing your site |
-| Status | Beta |
+| How it connects | Your own eBid app, then sign in on eBid's own page after choosing your site |
+| Status | Connect with your own app (Beta) |
 | Sites | eBid United Kingdom (ebid.net/uk), eBid United States (ebid.net/us) |
 | Listings | Create, edit, end. Buy Now or auction |
 | Sale detection | Crossly checks eBid for new sales about every 5 minutes |
@@ -23,8 +25,11 @@ eBid is in **beta** in Crossly: it's connectable, but newer than most integratio
 ## Connect eBid
 
 :::stepper
-::step{title="Open the Connect dialog"}
-**Settings → Platforms → eBid → Connect**.
+::step{title="Get your own eBid app keys"}
+Sign up on the eBid developer portal (ebid.3scale.net) and press **Give me my API keys now!**. eBid activates new apps on its side; until it has, connecting says the app is not active yet.
+::
+::step{title="Save your app in Crossly"}
+**Settings → Platforms → eBid → Connect with your own app**. Paste the **App ID** as the client id and the **App Key** as the secret, then save. The key is stored encrypted and never shown again.
 ::
 ::step{title="Choose your site"}
 Pick **eBid site**: **eBid United Kingdom (ebid.net/uk)** or **eBid United States (ebid.net/us)**. Every eBid action names a site, so this has to be right. Listing needs a **Seller** or **Seller+** eBid account.
@@ -34,7 +39,7 @@ Click **Continue to eBid** and sign in on eBid's page. eBid asks how long the lo
 ::
 :::
 
-If you land back on **Settings → Platforms** without eBid connected, eBid may not have been switched on for Crossly yet; contact support.
+If you land back on **Settings → Platforms** without eBid connected, eBid may not have activated your app yet. Removing your app later (**Your own app** on the card) disconnects eBid.
 
 ## Listing on eBid
 

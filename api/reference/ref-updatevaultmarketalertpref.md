@@ -7,6 +7,8 @@
 
 **`PUT https://crossly.net/api/v1/vault-markets/alert-prefs`** — Change vault alert settings: `matrix` ({ kind: { channel: true|false } }, merged onto what is set), `quietHours` ({ start: "HH:MM", end: "HH:MM", tz } or null to clear) and `telegram` (the Telegram master switch). Locked switches are ignored. Returns the new settings.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -17,7 +19,7 @@ Fields: as for `200` of `GET /v1/vault-markets/alert-prefs`.
 {
   "kinds": [
     {
-      "key": "price",
+      "key": "fill",
       "label": "string",
       "hint": "string",
       "critical": true,
@@ -34,13 +36,6 @@ Fields: as for `200` of `GET /v1/vault-markets/alert-prefs`.
     }
   ],
   "matrix": {
-    "price": {
-      "email": true,
-      "push": true,
-      "webhook": true,
-      "telegram": true,
-      "terminal": true
-    },
     "fill": {
       "email": true,
       "push": true,
@@ -48,14 +43,28 @@ Fields: as for `200` of `GET /v1/vault-markets/alert-prefs`.
       "telegram": true,
       "terminal": true
     },
-    "auction": {
+    "account": {
       "email": true,
       "push": true,
       "webhook": true,
       "telegram": true,
       "terminal": true
     },
-    "account": {
+    "price": {
+      "email": true,
+      "push": true,
+      "webhook": true,
+      "telegram": true,
+      "terminal": true
+    },
+    "follow": {
+      "email": true,
+      "push": true,
+      "webhook": true,
+      "telegram": true,
+      "terminal": true
+    },
+    "auction": {
       "email": true,
       "push": true,
       "webhook": true,
@@ -118,13 +127,6 @@ Fields: as for `200` of `GET /v1/vault-markets/alert-prefs`.
       "telegram": true,
       "terminal": true
     },
-    "follow": {
-      "email": true,
-      "push": true,
-      "webhook": true,
-      "telegram": true,
-      "terminal": true
-    },
     "share_offering": {
       "email": true,
       "push": true,
@@ -156,7 +158,7 @@ Fields: as for `200` of `GET /v1/vault-markets/alert-prefs`.
   },
   "locked": [
     {
-      "kind": "price",
+      "kind": "fill",
       "channel": "string"
     }
   ],
@@ -185,6 +187,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -200,6 +204,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -215,6 +221,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -230,6 +238,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -245,6 +255,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -260,6 +272,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

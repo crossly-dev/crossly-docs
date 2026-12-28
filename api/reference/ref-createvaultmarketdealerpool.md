@@ -7,6 +7,8 @@
 
 **`POST https://crossly.net/api/v1/vault-markets/dealer/pools`** — Open a curve pool on a key (approved dealers, ID checked): linear (delta in cents) or exponential (delta in bps), spot, fee, levels per side, units it may sell, and a buy budget from your custodian account. Its ladder goes up at once.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -45,17 +47,17 @@
 | `opsPause.reason` | string | no |  |
 | `ladder` | object | yes |  |
 | `ladder.bids` | ListVaultMarketDealerPoolsItemLadderBids[] | yes |  |
-| `ladder.bids.side` | string | yes |  |
+| `ladder.bids.side` | string | yes | One of: `ask` \| `bid`. |
 | `ladder.bids.level` | number | yes | 0 = nearest the spot. |
 | `ladder.bids.priceCents` | number | yes |  |
 | `ladder.bids.spotAfterCents` | number | yes | Spot once this level fills. |
 | `ladder.asks` | ListVaultMarketDealerPoolsItemLadderBids[] | yes |  |
-| `ladder.asks.side` | string | yes |  |
+| `ladder.asks.side` | string | yes | One of: `ask` \| `bid`. |
 | `ladder.asks.level` | number | yes | 0 = nearest the spot. |
 | `ladder.asks.priceCents` | number | yes |  |
 | `ladder.asks.spotAfterCents` | number | yes | Spot once this level fills. |
-| `ladder.bidLimit` | string | no |  |
-| `ladder.askLimit` | string | no |  |
+| `ladder.bidLimit` | string | no | One of: `floor` \| `ceiling` \| `no_units` \| `no_cash` \| `curve_end`. |
+| `ladder.askLimit` | string | no | One of: `floor` \| `ceiling` \| `no_units` \| `no_cash` \| `curve_end`. |
 | `legs` | ListVaultMarketDealerPoolsItemLegs[] | yes |  |
 | `legs.orderId` | string | yes |  |
 | `legs.side` | string | yes |  |
@@ -142,6 +144,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -157,6 +161,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -172,6 +178,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -187,6 +195,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -202,6 +212,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -217,6 +229,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

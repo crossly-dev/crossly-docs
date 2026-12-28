@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/shop/docs/introduction](https://crossly.net/shop/docs/introduction)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/shop/docs/llms.txt](https://crossly.net/shop/docs/llms.txt).
+
 The Crossly Buyer API lets an app act on **a person's own shopping** on Crossly Shop: what is in their cart, what they bought, the wishlists they keep, the offers they made, the cases they opened, and the searches they want to be told about. It is the API behind shopping assistants, price trackers, collection tools and AI agents that help someone buy well.
 
 It is a different API from the one sellers use to run their stores. Both live on the same host, but they authenticate **different principals**, and a token for one never works on the other.
@@ -10,7 +12,7 @@ It is a different API from the one sellers use to run their stores. Both live on
 |  | Seller API | Buyer API |
 | --- | --- | --- |
 | Acts on | a seller's **store** | a person's **own shopping** |
-| Token | `crossly_pat_…` or a seller `crossly_oat_…` | a buyer `crossly_oat_…` |
+| Token | `crossly_pat_…` or a seller OAuth access token (a JWT from Atlas) | a buyer OAuth access token (a JWT from Atlas, `buyer:*` scopes) |
 | Scopes | `<domain>:<read\|write>` | `buyer:*` |
 | Examples | listings, crossposting, fulfilment | cart, orders, wishlists, offers |
 | Docs | [crossly.net/docs](https://crossly.net/docs) | you are here |

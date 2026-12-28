@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/inventory-model](https://crossly.net/guides/inventory-model)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 Your inventory is the record of what you physically own. A listing is one way of selling something; the inventory item is the thing itself. The same pair of sneakers stays one inventory item whether it is live on three marketplaces, sitting in a draft, or waiting on a shelf.
 
 Keeping that split matters because it is how Crossly keeps your stock honest. When one marketplace sells the last unit, Crossly knows every other listing for that item is now selling something you no longer have, and takes them down. When you restock, it knows which listings to bring back.
@@ -84,7 +86,7 @@ You don't need SKUs, but they help:
 
 ### Automatic SKUs
 
-Go to **Settings → Listings & inventory → Custom SKU template** and Crossly will create a SKU for every new listing that doesn't already have one. Click a variable to add it, then put any separators you like between variables. The variables are **Item name**, **Brand**, **Category**, **Condition**, **Color**, **Size**, **Price**, **Source**, **List date**, **Year**, **Month**, **Sequence** and **Random**. The **Preview** shows a sample SKU. Empty variables are left out, so you won't get dangling separators. Leave the template blank to keep typing SKUs yourself. A SKU you type always takes priority over the template.
+Next to the **SKU** field in the listing form, open the **SKU presets** menu. Pick a saved preset to generate a SKU, or choose **New preset…** to build one: click a variable to add it, then put any separators you like between variables, name it and save it. Mark one preset as the store's default (**Default for new listings**) and Crossly fills in a SKU for every new listing in that store that doesn't already have one. The variables are **Item name**, **Brand**, **Category**, **Condition**, **Color**, **Size**, **Price**, **Source**, **List date**, **Year**, **Month**, **Sequence** and **Random**. The **Preview** shows a sample SKU. Empty variables are left out, so you won't get dangling separators. With no default preset, you keep typing SKUs yourself. A template you set before presets existed is now your store's **Default** preset. A SKU you type always takes priority over the template.
 
 ## Finding items
 
@@ -132,7 +134,7 @@ Crossly compares your items against its product catalog. When an item looks like
   - **Delete, keep listings live** removes the items from Crossly only. The listings stay up, but Crossly stops syncing their stock, restock prompts and cross-marketplace delists.
   - **Delete and end N listings** also ends those listings. Crossly then asks you to confirm, naming each marketplace and how many listings will end there.
 
-By default, **Delete, keep listings live** is the first choice. To make ending listings the first choice instead, turn on **Settings → Listings & inventory → Delete listings with their inventory item**. Crossly still asks every time.
+By default, **Delete, keep listings live** is the first choice. To make ending listings the first choice instead, turn on **Settings → Detected events → Delete listings with their inventory item**. Crossly still asks every time.
 
 :::hint{style="warning" title="Ending listings can't be undone from Crossly"}
 Once a listing is ended on a marketplace, Crossly can't bring it back. To clean up duplicates, **Merge** is usually the safer choice.

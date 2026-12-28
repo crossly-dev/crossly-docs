@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/vault-markets/holdings`** — Everything you own in the Crossly vault, newest activity first: each unit with its status (inbound, stored, listed, withdraw_requested…) and situation (lent, pledged, in_grading…), what it is worth (`valueCents` with `valueSource` mark | last_sale | declared | none), declared and insured value, storage owed, its open ask, the deposit toggles when you sent it in, and what you may do with it now (`actions`). Units sold or shipped home in the last 90 days have `past: true`. `meta` carries the totals (units, value, declared, insured, storage owed), your recent boxes and their labels, the ship-home prices and the lending gate.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -29,7 +31,7 @@
 | `data.bookKey` | string | no |  |
 | `data.location` | string | no |  |
 | `data.valueCents` | number | no |  |
-| `data.valueSource` | string | yes |  |
+| `data.valueSource` | string | yes | One of: `none` \| `last_sale` \| `mark` \| `declared`. |
 | `data.markCents` | number | no |  |
 | `data.lastSaleCents` | number | no |  |
 | `data.declaredValueCents` | number | no |  |
@@ -50,6 +52,7 @@
 | `data.deposit.batchId` | string | no |  |
 | `data.deposit.setupNote` | string | no |  |
 | `data.deposit.inventoryItemId` | string | no |  |
+| `data.inventoryItemId` | string | no | The seller's inventory item for this unit (p5-13: a holding opens its item page): the one it was sent in from, else the one it got when it was bought on the book (migration 1496). 1496 backfilled older units. |
 | `data.actions` | object | yes |  |
 | `data.actions.canList` | boolean | yes |  |
 | `data.actions.canUnlist` | boolean | yes |  |
@@ -102,6 +105,7 @@
         "setupNote": "string",
         "inventoryItemId": "string"
       },
+      "inventoryItemId": "string",
       "actions": {
         "canList": true,
         "canUnlist": true,
@@ -130,6 +134,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -145,6 +151,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -160,6 +168,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -175,6 +185,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -190,6 +202,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -205,6 +219,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

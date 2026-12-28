@@ -7,11 +7,25 @@
 
 **`PUT https://crossly.net/api/v1/vault-markets/entities/{id}/usd-election`** — Admin: elect USD for the entity (`usdOnly`). Its sub-accounts then post collateral in USD only and pay every fee in USD, and any CBX reward paid to one of them is converted to USD by the custodian in that account. Audited; it can be turned off again.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Parameters
 
 | Name | In | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | `id` | path | string | yes |  |
+
+### Request body (`application/json`)
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `usdOnly` | boolean | yes |  |
+
+```json
+{
+  "usdOnly": true
+}
+```
 
 ### Responses
 
@@ -31,7 +45,7 @@
 | `entity.capsRaised` | boolean | yes |  |
 | `entity.usdOnly` | boolean | yes |  |
 | `entity.usdElectedAt` | object | no |  |
-| `myRole` | string | yes |  |
+| `myRole` | string | yes | One of: `viewer` \| `trader` \| `admin` \| `ops` \| `risk`. |
 | `can` | object | yes |  |
 | `can.trade` | boolean | yes |  |
 | `can.manage` | boolean | yes |  |
@@ -145,6 +159,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -160,6 +176,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -175,6 +193,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -190,6 +210,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -205,6 +227,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -220,6 +244,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -232,7 +258,9 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
 
 ```curl
 curl -X PUT "https://crossly.net/api/v1/vault-markets/entities/{id}/usd-election" \
-  -H "Authorization: Bearer $CROSSLY_API_KEY"
+  -H "Authorization: Bearer $CROSSLY_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"usdOnly":true}'
 ```
 
 **TypeScript**
@@ -242,7 +270,9 @@ const res = await fetch('https://crossly.net/api/v1/vault-markets/entities/{id}/
   method: 'PUT',
   headers: {
     'Authorization': 'Bearer $CROSSLY_API_KEY',
+    'Content-Type': 'application/json',
   },
+  body: JSON.stringify({"usdOnly":true}),
 });
 const data = await res.json();
 ```
@@ -257,7 +287,9 @@ res = requests.request(
     "https://crossly.net/api/v1/vault-markets/entities/{id}/usd-election",
     headers={
     "Authorization": "Bearer $CROSSLY_API_KEY",
+    "Content-Type": "application/json",
     },
+    json={"usdOnly": True},
 )
 data = res.json()
 ```
@@ -271,11 +303,13 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"strings"
 )
 
 func main() {
-	req, _ := http.NewRequest("PUT", "https://crossly.net/api/v1/vault-markets/entities/{id}/usd-election", nil)
+	req, _ := http.NewRequest("PUT", "https://crossly.net/api/v1/vault-markets/entities/{id}/usd-election", strings.NewReader(`{"usdOnly":true}`))
 	req.Header.Set("Authorization", "Bearer $CROSSLY_API_KEY")
+	req.Header.Set("Content-Type", "application/json")
 	res, _ := http.DefaultClient.Do(req)
 	defer res.Body.Close()
 	body, _ := io.ReadAll(res.Body)
@@ -291,7 +325,8 @@ $ch = curl_init();
 curl_setopt($ch, CURLOPT_URL, 'https://crossly.net/api/v1/vault-markets/entities/{id}/usd-election');
 curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'PUT');
 curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-curl_setopt($ch, CURLOPT_HTTPHEADER, ['Authorization: Bearer $CROSSLY_API_KEY']);
+curl_setopt($ch, CURLOPT_HTTPHEADER, ['Authorization: Bearer $CROSSLY_API_KEY', 'Content-Type: application/json']);
+curl_setopt($ch, CURLOPT_POSTFIELDS, '{"usdOnly":true}');
 $response = curl_exec($ch);
 curl_close($ch);
 echo $response;
@@ -306,6 +341,8 @@ require 'uri'
 uri = URI('https://crossly.net/api/v1/vault-markets/entities/{id}/usd-election')
 req = Net::HTTP::Put.new(uri)
 req['Authorization'] = 'Bearer $CROSSLY_API_KEY'
+req['Content-Type'] = 'application/json'
+req.body = '{"usdOnly":true}'
 res = Net::HTTP.start(uri.hostname, uri.port, use_ssl: uri.scheme == 'https') do |http|
   http.request(req)
 end
@@ -323,7 +360,8 @@ HttpClient client = HttpClient.newHttpClient();
 HttpRequest request = HttpRequest.newBuilder()
     .uri(URI.create("https://crossly.net/api/v1/vault-markets/entities/{id}/usd-election"))
     .header("Authorization", "Bearer $CROSSLY_API_KEY")
-    .method("PUT", BodyPublishers.noBody())
+    .header("Content-Type", "application/json")
+    .method("PUT", BodyPublishers.ofString("{\"usdOnly\":true}"))
     .build();
 HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
 System.out.println(response.body());

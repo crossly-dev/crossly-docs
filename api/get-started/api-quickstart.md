@@ -3,15 +3,17 @@
 
 > Read this page on crossly.net: **[crossly.net/docs/api-quickstart](https://crossly.net/docs/api-quickstart)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 The public API lives at `https://crossly.net/api/v1`. Everything the dashboard does, your code can do: list inventory, crosspost, submit tracking, manage automation rules, subscribe to webhooks. Auth is a token in a `Bearer` header. That's the whole shape.
 
 :::hint{style="info" title="Build against the sandbox first"}
-Mint a **test** token in the [sandbox](https://crossly.net/docs/api-sandbox) and nothing you do can touch a real store, a real buyer or a real card. Test tokens only work there; live tokens only work on crossly.net.
+Create a [sandbox seller](https://crossly.net/docs/api-app-sandbox) and mint a **test** token for it, and nothing you do can touch a real store, a real buyer or a real card. A test token acts on that sandbox seller only; the base URL is the same `https://crossly.net/api`.
 :::
 
 ## 1. Mint a token
 
-Go to **Settings → API & webhooks** in the dashboard and click **Create token**.
+Go to **Settings → API & developers** in the dashboard and click **Create token**.
 
 - Give it a name (e.g. `local dev`)
 - Pick the scopes you need — start with `inventory:read` for this quickstart
@@ -49,7 +51,6 @@ Response (truncated):
     {
       "id": "3f4a7d9c-2b8e-4a1f-9c6d-1e2f3a4b5c6d",
       "defaultTitle": "Vintage Levi's 501 Selvedge — 32x32",
-      "defaultPrice": "84.00",
       "brand": "Levi's",
       "condition": "good_used",
       "status": "active",
@@ -91,7 +92,7 @@ try {
   const { data, pagination } = await crossly.inventory.list({ limit: 25 });
   console.log(`Loaded page ${pagination.page} of ${pagination.pages} (${pagination.total} items)`);
   for (const item of data) {
-    console.log(item.id, item.defaultTitle, item.defaultPrice);
+    console.log(item.id, item.defaultTitle, item.quantity);
   }
 } catch (err) {
   if (err instanceof CrosslyAPIError) {
@@ -156,14 +157,14 @@ One token model, one set of scopes and one set of SDKs covers all of it:
 
 | Surface | Count |
 | --- | --- |
-| Seller API operations (`/v1`) | 2,304 |
-| Buyer API operations (`/v1/buyer`) | 295 |
-| Scopes | 102 (72 seller, 27 buyer, 3 first-party) |
-| Webhook events | 68, with verifiers in 12 languages |
-| MCP tools (`@crossly/mcp` / `@crossly/buyer-mcp`) | 2,346 / 59 |
-| CLI commands (`crossly` / `crossly-buyer`) | 2,346 in 226 groups / 59 |
+| Seller API operations (`/v1`) | 3,381 |
+| Buyer API operations (`/v1/buyer`) | 364 |
+| Scopes | 119 (85 seller, 30 buyer, 4 first-party) |
+| Webhook events | 269, with verifiers in 12 languages |
+| MCP tools (`@crossly/mcp` / `@crossly/buyer-mcp`) | 3,356 / 206 |
+| CLI commands (`crossly` / `crossly-buyer`) | 3,356 in 324 groups / 206 |
 | Generated SDK languages | 12 |
-| Marketplaces | 43 |
+| Marketplaces | 44 |
 
 ## Discoverability
 

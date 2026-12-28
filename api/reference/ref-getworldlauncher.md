@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/worlds/launcher`** — The Carnival Plaza launcher: portals for Classic games, Crossly's own card games and the Commons card tables, each with players right now, your friends inside, its ranking score (published weights, retention-weighted, first-play bounce negative) and where Play goes. Twelve ring slots: friends' pick, new & rising (guaranteed test impressions), then the top, first-party capped at 25%.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -21,13 +23,13 @@
 | `data.firstPartyShare` | number | yes | First-party share of the portal ring (capped at FIRST_PARTY_PRIME_SHARE). |
 | `data.portals` | GetWorldLauncherResponseDataPortals[] | yes |  |
 | `data.portals.key` | string | yes |  |
-| `data.portals.kind` | string | yes |  |
-| `data.portals.row` | string | yes |  |
+| `data.portals.kind` | string | yes | One of: `worlds` \| `classic` \| `first_party` \| `tcg_table`. |
+| `data.portals.row` | string | yes | One of: `new` \| `top` \| `friends` \| `more`. |
 | `data.portals.slot` | number | yes | Position in the layout: 0..11 the portal ring, then the rest. |
 | `data.portals.title` | string | yes |  |
 | `data.portals.subtitle` | string | yes | ASCII, short: the creator, or what it is. |
 | `data.portals.thumbnail` | string | no |  |
-| `data.portals.rating` | string | yes |  |
+| `data.portals.rating` | string | yes | One of: `everyone` \| `teen` \| `mature`. |
 | `data.portals.descriptors` | string[] | no | Content descriptors from the rating questionnaire (IARC style), shown with the badge on every surface. |
 | `data.portals.stars` | object | no |  |
 | `data.portals.ccu` | number | yes | Players in it now (every api container, refreshed every few seconds). |
@@ -47,8 +49,8 @@
     "portals": [
       {
         "key": "string",
-        "kind": "classic",
-        "row": "top",
+        "kind": "worlds",
+        "row": "new",
         "slot": 0,
         "title": "string",
         "subtitle": "string",
@@ -88,6 +90,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -103,6 +107,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -118,6 +124,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -133,6 +141,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -148,6 +158,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -163,6 +175,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

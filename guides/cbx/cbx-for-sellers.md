@@ -3,12 +3,14 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/cbx-for-sellers](https://crossly.net/guides/cbx-for-sellers)**, the always-current version.
 
-**CBX** is Crossly's cashback token. Buyers earn it on purchases, and it can be spent on Crossly, held, or withdrawn to a wallet the owner controls. As a seller you'll meet it in four places: buyers paying with it, Sponsored Listings (paid in CBX), the Crossly Funding stake bonus, and your own cashback when you buy on Crossly.
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
+**CBX** is Crossly's cashback token. Buyers earn it on purchases, and it can be spent on Crossly, held, or withdrawn to a wallet the owner controls. As a seller you'll meet it in four places: buyers paying with it, Sponsored Listings (paid from your ad balance, or in CBX once it is live), the Crossly Funding stake bonus, and your own cashback when you buy on Crossly.
 
 Your CBX lives in **Crossly Hub → Web3**.
 
 :::hint{style="warning" title="CBX isn't live yet"}
-CBX is built but not launched: no token has been minted yet. Until it is, the Web3 page says **CBX is not live yet** or **CBX not minted yet**. Staking says _Staking is not available yet_. Sponsored Listings campaigns wait without charging. Everything below describes how it works once CBX is live, so you can plan for it.
+CBX is built but not launched: no token has been minted yet. Until it is, the Web3 page says **CBX is not live yet** or **CBX not minted yet**. Staking says _Staking is not available yet_. Sponsored Listings run on your ad balance (card or bank top-ups) instead. Everything below describes how it works once CBX is live, so you can plan for it.
 :::
 
 ## Your three balances
@@ -40,7 +42,7 @@ Nothing about accepting CBX needs setting up. See [Selling on Crossly](https://c
 
 ## Paying for ads
 
-Sponsored Listings are paid **only in CBX**. Clicks are paid from your Granted balance first, then Earned. Ad credit Crossly grants you can't be withdrawn. See [Sponsored Listings and Boost](https://crossly.net/guides/ads-and-boost). Boost is different: it's taken from the sale and doesn't use CBX.
+Sponsored Listings are paid from your ad balance (topped up by card or bank) and, once CBX is live and Crossly turns it on for ads, from CBX too. On the CBX side, clicks are paid from your Granted balance first, then Earned. Ad credit Crossly grants you can't be withdrawn. See [Sponsored Listings and Boost](https://crossly.net/guides/ads-and-boost). Boost is different: it's taken from the sale and doesn't use CBX.
 
 ## Staking
 

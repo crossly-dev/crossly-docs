@@ -7,11 +7,27 @@
 
 **`PUT https://crossly.net/api/v1/world/homes/{slug}/layout`** — Rearrange a home you co-build (never adding the owner bought pieces).
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Parameters
 
 | Name | In | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | `slug` | path | string | yes |  |
+
+### Request body (`application/json`)
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `layout` | object[] | yes |  |
+
+```json
+{
+  "layout": [
+    {}
+  ]
+}
+```
 
 ### Responses
 
@@ -59,7 +75,7 @@ Fields: as for `200` of `PATCH /v1/world/home`.
         "kind": "display",
         "model": "string",
         "ref": {
-          "kind": "token",
+          "kind": "vault",
           "id": "string"
         },
         "position": [
@@ -180,6 +196,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -195,6 +213,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -210,6 +230,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -225,6 +247,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -240,6 +264,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -255,6 +281,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -267,7 +295,9 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
 
 ```curl
 curl -X PUT "https://crossly.net/api/v1/world/homes/{slug}/layout" \
-  -H "Authorization: Bearer $CROSSLY_API_KEY"
+  -H "Authorization: Bearer $CROSSLY_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"layout":[{}]}'
 ```
 
 **TypeScript**
@@ -277,7 +307,9 @@ const res = await fetch('https://crossly.net/api/v1/world/homes/{slug}/layout', 
   method: 'PUT',
   headers: {
     'Authorization': 'Bearer $CROSSLY_API_KEY',
+    'Content-Type': 'application/json',
   },
+  body: JSON.stringify({"layout":[{}]}),
 });
 const data = await res.json();
 ```
@@ -292,7 +324,9 @@ res = requests.request(
     "https://crossly.net/api/v1/world/homes/{slug}/layout",
     headers={
     "Authorization": "Bearer $CROSSLY_API_KEY",
+    "Content-Type": "application/json",
     },
+    json={"layout": [{}]},
 )
 data = res.json()
 ```
@@ -306,11 +340,13 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"strings"
 )
 
 func main() {
-	req, _ := http.NewRequest("PUT", "https://crossly.net/api/v1/world/homes/{slug}/layout", nil)
+	req, _ := http.NewRequest("PUT", "https://crossly.net/api/v1/world/homes/{slug}/layout", strings.NewReader(`{"layout":[{}]}`))
 	req.Header.Set("Authorization", "Bearer $CROSSLY_API_KEY")
+	req.Header.Set("Content-Type", "application/json")
 	res, _ := http.DefaultClient.Do(req)
 	defer res.Body.Close()
 	body, _ := io.ReadAll(res.Body)
@@ -326,7 +362,8 @@ $ch = curl_init();
 curl_setopt($ch, CURLOPT_URL, 'https://crossly.net/api/v1/world/homes/{slug}/layout');
 curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'PUT');
 curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-curl_setopt($ch, CURLOPT_HTTPHEADER, ['Authorization: Bearer $CROSSLY_API_KEY']);
+curl_setopt($ch, CURLOPT_HTTPHEADER, ['Authorization: Bearer $CROSSLY_API_KEY', 'Content-Type: application/json']);
+curl_setopt($ch, CURLOPT_POSTFIELDS, '{"layout":[{}]}');
 $response = curl_exec($ch);
 curl_close($ch);
 echo $response;
@@ -341,6 +378,8 @@ require 'uri'
 uri = URI('https://crossly.net/api/v1/world/homes/{slug}/layout')
 req = Net::HTTP::Put.new(uri)
 req['Authorization'] = 'Bearer $CROSSLY_API_KEY'
+req['Content-Type'] = 'application/json'
+req.body = '{"layout":[{}]}'
 res = Net::HTTP.start(uri.hostname, uri.port, use_ssl: uri.scheme == 'https') do |http|
   http.request(req)
 end
@@ -358,7 +397,8 @@ HttpClient client = HttpClient.newHttpClient();
 HttpRequest request = HttpRequest.newBuilder()
     .uri(URI.create("https://crossly.net/api/v1/world/homes/{slug}/layout"))
     .header("Authorization", "Bearer $CROSSLY_API_KEY")
-    .method("PUT", BodyPublishers.noBody())
+    .header("Content-Type", "application/json")
+    .method("PUT", BodyPublishers.ofString("{\"layout\":[{}]}"))
     .build();
 HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
 System.out.println(response.body());

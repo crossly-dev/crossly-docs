@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/vault-markets/statements/{month}`** — A monthly statement (`month` like 2026-10): units held at month end, loans, pledges, positions, fills, fees, storage, and cash quoted from the custodian and labelled as its record. Issued (frozen) once the month ends.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Parameters
 
 | Name | In | Type | Required | Description |
@@ -26,7 +28,7 @@
 | `generatedAt` | string | yes |  |
 | `account` | object | no |  |
 | `account.accountId` | string | yes |  |
-| `account.kind` | string | yes |  |
+| `account.kind` | string | yes | One of: `individual` \| `subaccount`. |
 | `account.label` | string | yes |  |
 | `account.subaccountId` | string | no |  |
 | `account.entityId` | string | no |  |
@@ -51,7 +53,7 @@
 | `holdings.bookKey` | string | yes |  |
 | `holdings.title` | string | yes |  |
 | `holdings.markCents` | number | no |  |
-| `holdings.markQuality` | string | yes |  |
+| `holdings.markQuality` | string | yes | One of: `none` \| `C` \| `A` \| `B`. |
 | `holdings.markDay` | string | no |  |
 | `holdings.pledged` | boolean | yes |  |
 | `holdings.insuredValueCents` | number | no |  |
@@ -64,7 +66,7 @@
 | `activity.at` | string | yes |  |
 | `activity.bookKey` | string | yes |  |
 | `activity.title` | string | yes |  |
-| `activity.side` | string | yes |  |
+| `activity.side` | string | yes | One of: `buy` \| `sell`. |
 | `activity.priceCents` | number | yes |  |
 | `activity.feeCents` | number | yes |  |
 | `activity.netCents` | number | yes |  |
@@ -80,6 +82,7 @@
 | `fees.lendingFeesEarnedCents` | number | yes |  |
 | `fees.storageAccruedOnHeldCents` | number | yes |  |
 | `fees.notes` | string[] | yes |  |
+| `cash` |  | no |  |
 | `notes` | string[] | no |  |
 
 ```json
@@ -162,6 +165,7 @@
       "string"
     ]
   },
+  "cash": {},
   "notes": [
     "string"
   ]
@@ -177,6 +181,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -192,6 +198,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -207,6 +215,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -222,6 +232,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -237,6 +249,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -252,6 +266,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

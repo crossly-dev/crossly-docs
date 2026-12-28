@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/vault-markets/dcm/options-inputs/{slug}`** — Options inputs for an index (indexes only, never a single item): Crossly realised volatility (raw and Geltner-desmoothed, from weekly returns), the forward (the partner future mark, else the Crossly close), Black-76 greeks on a strike x expiry grid and on every option the partner lists on the index. Model inputs, not quotes.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Parameters
 
 | Name | In | Type | Required | Description |
@@ -27,7 +29,7 @@
 | `dcm` | string | no |  |
 | `vol` | object | yes |  |
 | `vol.volBps` | number | no |  |
-| `vol.basis` | string | no |  |
+| `vol.basis` | string | no | One of: `raw` \| `desmoothed`. |
 | `vol.annualisedVolBps` | number | no |  |
 | `vol.desmoothedVolBps` | number | no |  |
 | `vol.desmoothingPhi` | number | no |  |
@@ -38,7 +40,7 @@
 | `vol.lastWeek` | string | no |  |
 | `forward` | object | yes |  |
 | `forward.value` | number | no |  |
-| `forward.source` | string | yes |  |
+| `forward.source` | string | yes | One of: `none` \| `partner_mark` \| `crossly_close`. |
 | `forward.symbol` | string | no |  |
 | `rateBps` | number | yes |  |
 | `grid` | GetVaultMarketDcmOptionsInputResponseGrid[] | yes |  |
@@ -60,7 +62,7 @@
 | `grid.put.theta` | number | yes | Per calendar day. |
 | `listed` | GetVaultMarketDcmOptionsInputResponseListed[] | yes |  |
 | `listed.symbol` | string | yes |  |
-| `listed.optionType` | string | no |  |
+| `listed.optionType` | string | no | One of: `put` \| `call`. |
 | `listed.strike` | number | no |  |
 | `listed.expiry` | string | no |  |
 | `listed.underlying` | string | no |  |
@@ -147,6 +149,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -162,6 +166,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -177,6 +183,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -192,6 +200,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -207,6 +217,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -222,6 +234,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

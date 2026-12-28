@@ -3,9 +3,11 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/curtsy](https://crossly.net/guides/curtsy)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 Curtsy is a US fashion resale app aimed at women's clothing, with a young, mobile-first audience and prepaid shipping provided by Curtsy.
 
-Curtsy is **live** in Crossly and connects through the Crossly browser extension with your own Curtsy login. Once connected, Crossly reads your Curtsy listings, watches for sales, delists sold items and syncs messages, all on its servers.
+Curtsy is **coming soon** in Crossly: Curtsy changed how listings are created and Crossly is verifying the new format, so the Curtsy card has no connect button for now. An account you already connected keeps working through the Crossly browser extension: Crossly reads your Curtsy listings, watches for sales, delists sold items and syncs messages, all on its servers.
 
 :::hint{style="warning" title="Creating and editing Curtsy listings is limited right now"}
 Curtsy changed the format it uses for new listings, and Crossly's support for creating and editing Curtsy listings is being re-verified against it. You can still select Curtsy on the listing form, but treat a Curtsy publish as "check it went live": open the listing afterwards, and if it failed, list it in the Curtsy app. Everything else on this page works normally.

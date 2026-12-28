@@ -7,6 +7,8 @@
 
 **`POST https://crossly.net/api/v1/world/jobs/shifts/{id}/claim`** — Claim an open shift. You work it by being in the place while it runs.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Parameters
 
 | Name | In | Type | Required | Description |
@@ -23,7 +25,7 @@
 | --- | --- | --- | --- |
 | `data` | object | yes |  |
 | `data.id` | string | yes |  |
-| `data.role` | string | yes |  |
+| `data.role` | string | yes | One of: `shop_staff` \| `hub_helper`. |
 | `data.title` | string | yes |  |
 | `data.place` | object | yes |  |
 | `data.place.name` | string | yes |  |
@@ -31,8 +33,8 @@
 | `data.startsAt` | string | yes |  |
 | `data.endsAt` | string | yes |  |
 | `data.payCents` | number | yes |  |
-| `data.rail` | string | yes |  |
-| `data.status` | string | yes |  |
+| `data.rail` | string | yes | One of: `cbx` \| `bucks`. |
+| `data.status` | string | yes | One of: `open` \| `cancelled` \| `paid` \| `claimed` \| `worked` \| `missed`. |
 | `data.presentSeconds` | number | yes | Seconds the server has seen the worker in the place, and how many count it as worked. |
 | `data.requiredSeconds` | number | yes |  |
 | `data.claimedByYou` | boolean | yes |  |
@@ -74,6 +76,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -89,6 +93,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -104,6 +110,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -119,6 +127,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -134,6 +144,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -149,6 +161,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

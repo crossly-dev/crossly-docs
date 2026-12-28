@@ -3,17 +3,19 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/tiktok-shop](https://crossly.net/guides/tiktok-shop)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 TikTok Shop lets buyers purchase straight from TikTok videos, lives and your shop tab. It's a strong channel for sellers who already make content.
 
-TikTok Shop is **by request** in Crossly. TikTok's partner programme vets integrations, so the card in **Settings → Platforms** shows **By request** with a **Request** button.
+TikTok Shop connects with **your own TikTok Shop app** in Crossly. TikTok's partner programme vets integrations and Crossly's own app is not approved yet, so the card in **Settings → Platforms** shows **Connect with your own app**. Your app gets the full integration.
 
 ## At a glance
 
 |  | TikTok Shop in Crossly |
 | --- | --- |
-| How it connects | Sign in with TikTok Shop (official authorization) through Crossly's app, once access is open |
-| Status | By request |
-| Listings | Not yet available from the listing form (see below) |
+| How it connects | Your own Partner Center app (App key, App secret, Service ID), then TikTok Shop's sign-in |
+| Status | Connect with your own app |
+| Listings | Create from the TikTok Shop tab (category, required attributes; photos upload automatically), edit, end |
 | Sale detection | Crossly checks TikTok Shop for new orders about every 5 minutes once connected |
 | Orders | Add tracking, cancel and refund (through TikTok's return and refund process) |
 | Shipping | TikTok Shop's own label |
@@ -21,10 +23,11 @@ TikTok Shop is **by request** in Crossly. TikTok's partner programme vets integr
 
 ## Ways to connect
 
-- **Request**: click **Request**, then **Request access**. The team gets back to you within one business day.
-- **Connect**: once access is open for you, click **Connect**, sign in to TikTok Shop Seller Center and authorize Crossly. You're sent back to **Settings → Platforms**.
+1. In TikTok Shop **Partner Center**, create an app and add the **redirect URI** shown in Crossly's dialog.
+2. On the TikTok Shop card, click **Connect with your own app** and paste the app's **App key**, **App secret** and **Service ID**. Secrets are stored encrypted.
+3. Click **Save and connect**, sign in to TikTok Shop Seller Center and authorize. You're sent back to **Settings → Platforms**.
 
-The card may also show a **Use my own app** link. For TikTok Shop, connecting always runs through Crossly's own TikTok app, so saving a Partner Center app of your own doesn't open access by itself. Use **Request**.
+When Crossly's own TikTok app is approved, the card switches to a plain **Connect**.
 
 :::hint{style="info" title="Want your products on TikTok today?"}
 Use a **TikTok catalog** product feed: in **Settings → Platforms → Product feeds**, create a TikTok catalog feed and paste its URL into TikTok. It lists everything live on your Crossly storefront and keeps prices and stock current. See [Product feeds](https://crossly.net/guides/product-feeds).
@@ -32,7 +35,7 @@ Use a **TikTok catalog** product feed: in **Settings → Platforms → Product f
 
 ## Listing on TikTok Shop
 
-TikTok Shop products need a TikTok category and images uploaded to TikTok. There's no TikTok Shop tab on the listing form yet to supply those, so publishing a product to TikTok Shop from Crossly isn't available. Orders placed on TikTok Shop for products you've listed there yourself are still recorded once you're connected.
+Open the **TikTok Shop** tab on the listing form and pick a category from TikTok's own tree (drill down to the last level). If the category requires attributes, they appear under it. When you list, Crossly uploads the listing's photos to TikTok (up to 9, 5 MB each) and creates the product.
 
 ## Orders
 

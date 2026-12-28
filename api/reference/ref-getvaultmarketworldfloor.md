@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/vault-markets/world/floor`** — The Trading Floor in Crossly World: trades (the newest trades on every vault book in the last day, at most 40, newest first: bookKey, name, priceCents, priceText, side -- buy when a buyer took an ask, sell when a seller hit a bid, cross for an auction -- and ageS), tickers (the big board: the most-traded markets, each with its last trade price, the change from the last trade before today in basis points, trades today and the display mark with its quality), bell (Market Open: ringing for ten minutes after a new key opens, with the key and its market link, and what opens next) and trades24h. Every price is a trade on the Crossly order book; it never shows who traded. Nothing can be traded in the room.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -21,7 +23,7 @@
 | `trades.name` | string | yes | The piece, its variant and grade (ASCII). |
 | `trades.priceCents` | number | yes |  |
 | `trades.priceText` | string | yes | "$1,234" (ASCII). |
-| `trades.side` | string | yes |  |
+| `trades.side` | string | yes | One of: `buy` \| `sell` \| `cross`. |
 | `trades.ageS` | number | yes | Seconds since the match, at the read. |
 | `tickers` | GetVaultMarketWorldFloorResponseTickers[] | yes |  |
 | `tickers.bookKey` | string | yes |  |
@@ -33,7 +35,7 @@
 | `tickers.changeText` | string | yes | "+3.2%", "-1.5%", "0.0%" or "--". |
 | `tickers.trades24h` | number | yes |  |
 | `tickers.markCents` | number | no | The book's display mark, when its quality is A, B or C. |
-| `tickers.markQuality` | string | yes |  |
+| `tickers.markQuality` | string | yes | One of: `none` \| `C` \| `A` \| `B`. |
 | `tickers.href` | string | yes |  |
 | `bell` | object | yes |  |
 | `bell.ringing` | boolean | yes | A key went live in the last VM_FLOOR.bellRingS. |
@@ -95,6 +97,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -110,6 +114,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -125,6 +131,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -140,6 +148,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -155,6 +165,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -170,6 +182,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

@@ -3,9 +3,11 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/returns](https://crossly.net/guides/returns)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 Some sales come back. When they do there are two separate things to look after: the **money** (a refund to the buyer) and the **item** (getting it back, checking it and putting it back on sale). Crossly tracks both, and keeps disputes and chargebacks in the same place.
 
-Open **Returns** in the sidebar. The page is called **Returns & disputes** and has two tabs: **Returns** (physical returns from buyers) and **Disputes** (chargebacks and cases opened on Crossly marketplace orders).
+Open **Orders** in the sidebar and click the **Returns** tab (/orders/returns; old links to /returns land here). It has two views: **Returns** (physical returns from buyers) and **Disputes** (chargebacks and cases opened on Crossly marketplace orders, at /orders/returns/disputes).
 
 ## Refunds and returns are separate
 

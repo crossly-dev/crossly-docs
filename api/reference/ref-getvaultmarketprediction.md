@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/vault-markets/predictions`** — The prediction markets home: the busiest and soonest-expiring "Will it hit?" markets with their probability (each market's own price, display only), the underlyings with markets, which venue is live, and how many positions you hold.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -16,7 +18,7 @@
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
 | `venue` | object | yes |  |
-| `venue.mode` | string | yes |  |
+| `venue.mode` | string | yes | One of: `self` \| `partner` \| `paper`. |
 | `venue.live` | boolean | yes |  |
 | `venue.venueName` | string | yes |  |
 | `venue.bookRunBy` | string | yes |  |
@@ -32,7 +34,7 @@
 | `busiest.ticker` | string | yes |  |
 | `busiest.title` | string | yes |  |
 | `busiest.shape` | string | yes |  |
-| `busiest.underlyingKind` | string | yes |  |
+| `busiest.underlyingKind` | string | yes | One of: `index` \| `book_key` \| `category_pair`. |
 | `busiest.bookKey` | string | no |  |
 | `busiest.indexId` | string | no |  |
 | `busiest.indexBId` | string | no |  |
@@ -41,7 +43,7 @@
 | `busiest.strike` | number | no |  |
 | `busiest.strikeLow` | number | no |  |
 | `busiest.strikeHigh` | number | no |  |
-| `busiest.unit` | string | yes |  |
+| `busiest.unit` | string | yes | One of: `points` \| `cents`. |
 | `busiest.strikeLabel` | string | no |  |
 | `busiest.eventId` | string | yes |  |
 | `busiest.seriesId` | string | yes |  |
@@ -60,14 +62,14 @@
 | `busiest.probability.label` | string | yes |  |
 | `busiest.probability.practice` | boolean | yes |  |
 | `busiest.probability.bps` | number | no |  |
-| `busiest.probability.basis` | string | yes |  |
+| `busiest.probability.basis` | string | yes | One of: `none` \| `mid` \| `last`. |
 | `busiest.probability.quality` | string | yes |  |
 | `expiringSoon` | ListVaultMarketPredictionMarketsItem[] | yes |  |
 | `expiringSoon.id` | string | yes |  |
 | `expiringSoon.ticker` | string | yes |  |
 | `expiringSoon.title` | string | yes |  |
 | `expiringSoon.shape` | string | yes |  |
-| `expiringSoon.underlyingKind` | string | yes |  |
+| `expiringSoon.underlyingKind` | string | yes | One of: `index` \| `book_key` \| `category_pair`. |
 | `expiringSoon.bookKey` | string | no |  |
 | `expiringSoon.indexId` | string | no |  |
 | `expiringSoon.indexBId` | string | no |  |
@@ -76,7 +78,7 @@
 | `expiringSoon.strike` | number | no |  |
 | `expiringSoon.strikeLow` | number | no |  |
 | `expiringSoon.strikeHigh` | number | no |  |
-| `expiringSoon.unit` | string | yes |  |
+| `expiringSoon.unit` | string | yes | One of: `points` \| `cents`. |
 | `expiringSoon.strikeLabel` | string | no |  |
 | `expiringSoon.eventId` | string | yes |  |
 | `expiringSoon.seriesId` | string | yes |  |
@@ -95,7 +97,7 @@
 | `expiringSoon.probability.label` | string | yes |  |
 | `expiringSoon.probability.practice` | boolean | yes |  |
 | `expiringSoon.probability.bps` | number | no |  |
-| `expiringSoon.probability.basis` | string | yes |  |
+| `expiringSoon.probability.basis` | string | yes | One of: `none` \| `mid` \| `last`. |
 | `expiringSoon.probability.quality` | string | yes |  |
 | `underlyings` | GetVaultMarketPredictionResponseUnderlyings[] | yes |  |
 | `underlyings.kind` | string | yes |  |
@@ -229,6 +231,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -244,6 +248,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -259,6 +265,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -274,6 +282,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -289,6 +299,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -304,6 +316,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

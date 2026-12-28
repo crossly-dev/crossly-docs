@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/world/capabilities/wear`** — What you wear from your NFTs and COSM copies: your pick per avatar slot (head, body, legs, feet, back) and what the room sees.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -20,8 +22,8 @@
 | `data.picks.body` | string | no |  |
 | `data.picks.head` | string | no |  |
 | `data.picks.legs` | string | no |  |
-| `data.picks.feet` | string | no |  |
 | `data.picks.back` | string | no |  |
+| `data.picks.feet` | string | no |  |
 | `data.worn` | GetWorldCapabilityWearResponseDataWorn[] | yes |  |
 | `data.worn.model` | string | yes | Model key — `item-tee`, `item-hoodie`. Never a URL, never an item id. |
 | `data.worn.slot` | string | yes |  |
@@ -40,8 +42,8 @@
       "body": "string",
       "head": "string",
       "legs": "string",
-      "feet": "string",
-      "back": "string"
+      "back": "string",
+      "feet": "string"
     },
     "worn": [
       {
@@ -69,6 +71,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -84,6 +88,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -99,6 +105,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -114,6 +122,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -129,6 +139,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -144,6 +156,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

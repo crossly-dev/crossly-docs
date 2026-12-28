@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/cookie-platforms](https://crossly.net/guides/cookie-platforms)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 Ten of the marketplaces Crossly supports have no API for sellers: Poshmark, Mercari, Facebook Marketplace, Depop, Grailed, Vinted, Whatnot, Vestiaire Collective, OfferUp and Curtsy. Crossly connects to them through your own logged-in session, which the Crossly browser extension hands over when you connect. After that, everything runs on Crossly's servers: you don't need a tab open, and your computer can be off.
 
 ## How it works
@@ -62,7 +64,7 @@ Details, fields and quirks are in each marketplace's own guide.
 Marketplaces sign sessions out: after a password change, a security check, a new-device prompt, or simply time. Crossly keeps sessions alive where the marketplace allows it, and tells you when one stops working.
 
 - **On the card.** An account whose session has ended shows as disconnected with a **Reconnect** button ("Reconnect this account"). Reconnecting signs you back in on the same account slot and the same connection address, so nothing changes from the marketplace's point of view.
-- **Extension health.** Under the cards, **Extension health** answers "does it still work?", not just "is it set up?". Accounts are grouped as **Needs your attention**, **Crossly is looking at these**, **Working** or **Not measured**, with **Re-check** to test again. A closed browser looks the same as a stopped extension, so that alone isn't a fault. **Copy diagnostics** on an account copies details to send to support.
+- **Connection health.** Each browser-connected card shows a status dot and one line when an account needs you, such as **Signed out in your browser · Fix**. **Fix** opens the detail: which sign-in cookies Crossly looked for (names only, never their values), what to do, and **Copy diagnostics** to send to support. Crossly also tells you in **Activity** and with a notification when an account is signed out in your browser, hasn't synced for a week, keeps refusing its sign-in, or when the extension goes quiet. A closed laptop alone is not a fault. Turn these off under **Marketplace connection needs attention** in your notification settings.
 - **Restrictions.** Sometimes the session is fine but the marketplace is refusing an action (Vinted blocking new listings, for example). Crossly shows the restriction on the card so you know before you publish.
 
 :::hint{style="success" kind="tip" title="Disconnect means disconnect"}

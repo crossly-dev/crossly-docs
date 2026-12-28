@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/managing-listings](https://crossly.net/guides/managing-listings)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 The **Listings** page (left rail → **Listings**) is where you see and act on everything you've listed: what's live where, what's a draft, what's sold, and what needs attention. This guide covers finding listings, acting on one, acting on many, and the tools for keeping your catalogue tidy.
 
 ## The page at a glance

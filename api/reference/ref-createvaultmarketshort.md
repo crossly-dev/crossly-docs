@@ -7,6 +7,8 @@
 
 **`POST https://crossly.net/api/v1/vault-markets/shorts`** — Short a book key: borrow `units` lent units (default 1; at most 25/10/3/1 by liquidity tier A/B/C/D) and sell each at `limitCents` or better, posting collateral for all of them (50% of the mark each; CBX counts at half, up to 30%). All units are borrowed or none unless `allowPartial`. A partial sale opens with the units sold. Returns `{ positionId, matched, units }`.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -19,7 +21,7 @@
 | `matched` | boolean | yes |  |
 | `pending` | boolean | yes |  |
 | `waitsForCall` | object | no | On a call-mode key (tier B / C, or an A key mid-call) the opening order rests for the next call and can only fill at its uncross: which call, and a plain-words note for the position view. Null on a continuous key. |
-| `waitsForCall.kind` | string | yes |  |
+| `waitsForCall.kind` | string | yes | One of: `daily` \| `open` \| `buy_in` \| `sell_off` \| `reopen` \| `periodic`. |
 | `waitsForCall.closesAt` | string | yes | The call's published close (the real one is up to a few seconds either side). |
 | `waitsForCall.note` | string | yes |  |
 | `units` | object | no | A multi-unit opening: the units asked for and, once it opened, the units that filled (the rest were cancelled). |
@@ -32,7 +34,7 @@
   "matched": true,
   "pending": true,
   "waitsForCall": {
-    "kind": "open",
+    "kind": "daily",
     "closesAt": "string",
     "note": "string"
   },
@@ -52,6 +54,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -67,6 +71,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -82,6 +88,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -97,6 +105,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -112,6 +122,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -127,6 +139,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

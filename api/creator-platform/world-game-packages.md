@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/docs/world-game-packages](https://crossly.net/docs/world-game-packages)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 How anyone builds a mini-game that runs in Crossly World, on the web and in the native app, from 3D files and a little logic in a shape we define.
 
 Machine-readable source of truth: `packages/shared/src/world-kit/game-package.ts` (`validateGameManifest`) and `packages/shared/src/world-kit/budgets.ts` (`GAME_BUDGETS`, `checkGlbBudget`). When this page and the code disagree, the code is right. Plan: WORLD-ECOSYSTEM-PLAN.md Waves E2–E4.
@@ -139,6 +141,10 @@ At intake every GLB also gets a **wire copy** with its geometry encoded as EXT_m
 4. On approval it is in the Game Directory (`GET /v1/world/games`) and the Carnival Plaza launcher (`GET /v1/worlds/launcher`), its store goes on sale, and people place the piece where its `places` allow.
 
    The lifecycle after that (docs/creator/02-CREATOR-STUDIO.md, CLI `crossly worlds classic <verb>`, MCP `worlds_classic_*`, SDK `worldGames.*`): upload with `submit: false` to keep a checked **draft**, then `POST /v1/world/games/packages/:id/versions/:semver/submit`; `GET .../versions` (states, which is live); `POST .../publish { version }` to make any approved version the live one (rollback, roll-forward -- running copies restart on it); `POST .../unpublish` (off the Directory and the launcher, store off sale, placed copies keep running); `GET .../stats`. Writes need the Starter seller plan or higher.
+
+   **On the web** a Classic game is in the same list as your 3D games: Carnival Studio (`/studio/carnival?engine=classic`) → the game's page shows its review state and reviewer note (Overview), every version (Versions), its store and rewards, and Settings → Danger zone (Delete game: a tombstone you can restore for 30 days; `DELETE /v1/world/games/packages/:id { confirmName }`, MCP `carnival_delete_game`). There is no separate Classic games page any more (`/studio/carnival/classic` redirects to the filtered list). Its numbers are in Analytics → Personal → Carnival games; its earnings in Personal → Creator payouts.
+
+   The token `world-kit publish` reads (`CROSSLY_TOKEN`) is a personal access token with `world:create` from Settings → Personal access tokens.
 5. `world-kit dev` -- the game in Crossly's own runtime on your machine (mml-runner's SandboxRunner, bundled): a 3D viewer per tab, each tab a player, keys to `on('input')`, hot reload with the store kept, and the score / reward / end stream in the terminal.
 
 ## 7. Never allowed

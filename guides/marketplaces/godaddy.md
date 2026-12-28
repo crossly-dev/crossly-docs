@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/godaddy](https://crossly.net/guides/godaddy)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 GoDaddy's Websites + Marketing plans include an online store. Connecting it to Crossly lets that store share your inventory with every marketplace you sell on.
 
 GoDaddy is in **beta** in Crossly: you can connect and use it today, but it's newer than the other store connections, so check your first few products and orders on GoDaddy itself.

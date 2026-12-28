@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/vault-markets/pop-reports`** — Grading population report for one market (`bookKey`): focus (on a graded market: its grade, pop = copies graded at exactly that grade, higher = copies graded better by the same grader, total, asOf and source), graders (each grader ladder for the card, best grade first, from one report: the newest, the population feed over a hand entry on the same date), provider.connected, and status (ok, not_synced, no_report or no_source) with explain, which says in plain words what is missing. source is provider (the population feed) or ops (entered by Crossly from the grader published report). Counts only, never a price.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Parameters
 
 | Name | In | Type | Required | Description |
@@ -33,18 +35,18 @@
 | `focus.higher` | number | yes | Copies at a better grade from the same grader. |
 | `focus.total` | number | yes | Every copy the grader has graded of this card. |
 | `focus.asOf` | string | yes |  |
-| `focus.source` | string | yes |  |
+| `focus.source` | string | yes | One of: `provider` \| `ops`. |
 | `graders` | GetVaultMarketPopReportResponseGraders[] | yes |  |
 | `graders.graderSlug` | string | yes |  |
 | `graders.graderName` | string | yes |  |
-| `graders.source` | string | yes |  |
+| `graders.source` | string | yes | One of: `provider` \| `ops`. |
 | `graders.asOf` | string | yes | The report's own date, YYYY-MM-DD. |
 | `graders.updatedAt` | string | no | When Crossly last wrote it (ISO), or null. |
 | `graders.total` | number | yes |  |
 | `graders.grades` | object[] | yes |  |
 | `provider` | object | yes |  |
 | `provider.connected` | boolean | yes |  |
-| `status` | string | yes |  |
+| `status` | string | yes | One of: `ok` \| `not_synced` \| `no_report` \| `no_source`. |
 | `explain` | string | no | What is missing, in plain words; null when status is ok. |
 
 ```json
@@ -93,6 +95,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -108,6 +112,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -123,6 +129,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -138,6 +146,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -153,6 +163,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -168,6 +180,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

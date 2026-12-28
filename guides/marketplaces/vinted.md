@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/vinted](https://crossly.net/guides/vinted)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 Vinted is Europe's largest second-hand fashion marketplace, now also in the US and UK. Sellers pay no selling fee (buyers pay a protection fee instead), and Vinted provides the shipping label. That makes it one of the most profitable places to crosspost clothing.
 
 Vinted is **live** in Crossly. It connects through the Crossly browser extension with your Vinted login, and runs on Crossly's servers from then on: publishing, edits, delisting, sale checks and messages.

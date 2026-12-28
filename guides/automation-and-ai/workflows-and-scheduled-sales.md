@@ -3,114 +3,176 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/workflows-and-scheduled-sales](https://crossly.net/guides/workflows-and-scheduled-sales)**, the always-current version.
 
-A [rule](https://crossly.net/guides/automation-rules) does one thing when something happens. Some jobs need a sequence: thank the buyer, wait a week, then send a repeat-buyer discount. Others need a start and an end: 20% off everything this weekend, then back to normal. This guide covers the three other tabs of **Automation**: **Workflows**, **Sales** and **History**.
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
+A workflow does the work for you. It starts with a **trigger** (a sale comes in, a listing turns 30 days old, every Monday at 9am) and then runs **steps**: drop a price, send an offer, thank the buyer, wait a week, ask you first. One step or twenty, it is the same tool. Everything lives under **Automation**, in four tabs: **Workflows**, **Templates**, **Runs** and **Approvals** (shown while something waits for you).
 
 ## Workflows
 
-A workflow is a trigger followed by an ordered list of steps. Each step is an action, a wait, or a check. For example:
+The **Workflows** tab lists every workflow you have. Each card shows the steps as a strip of icons, an on/off switch, how the last run went and a small chart of the last 7 days of runs. Search finds a workflow by its name, tags or the steps in it, and the filters narrow the list to **On**, **Off**, **Last run failed**, or one tag or trigger.
 
-> When a sale comes in → wait 1 day → send a thank-you message → wait 7 days → send a 15% offer to past buyers.
+To start one:
 
-Workflows use the same triggers and actions as rules, so anything in the [Automation rules](https://crossly.net/guides/automation-rules) guide can be a step.
+- **New workflow** opens an empty canvas.
+- **Quick automation** builds a simple one in a single sheet: pick **When** (the trigger), then **Then** (one action) and its settings. You can open it in the editor afterwards.
+- **Templates** has ready-made workflows by category: sales and markdowns, offers, pricing, shipping, inventory, messaging, marketplace growth, alerts and AI listing. **Use template** asks the few things it needs and creates the workflow.
 
-### Building a workflow
+:::hint{style="warning" title="Converted automations that need review"}
+Rules and chains you made before workflows were converted into workflows for you. A converted automation that could not be made valid carries the **needs-review** tag and does nothing until you fix it. When you have any, the Workflows tab shows a banner: click **Show them**, open each one, fix what the editor flags, then turn it on.
+:::
+
+## Building a workflow
 
 :::stepper
-::step{title="Open Automation → Workflows"}
-Click **New Workflow** (or **Create your first workflow**).
-::
-::step{title="Name it and make it active"}
-Enter a **Name**, for example "Post-sale thank-you + repeat-buyer offer". Leave **Active — runs when the trigger fires** ticked to switch it on when you save.
-::
-::step{title="Choose the trigger"}
-Under **Trigger** ("When this happens…"), pick the event that starts the workflow and fill in its settings.
+::step{title="Add the trigger"}
+On a new canvas, click **Add first step** and pick what starts the workflow. Search by name, or browse the groups. Each entry shows which of your marketplaces support it.
 ::
 ::step{title="Add steps"}
-Under **Steps**, click **Add step** and choose its type:
-
-- **Action**: pick an action and fill in its settings.
-- **Wait**: a **Wait amount** and a **Unit** (**Minutes**, **Hours** or **Days**). The wait must be more than zero.
-- **If…**: pick a condition (**If this is true**). Under **If false, skip ahead**, enter how many steps to skip when it isn't true: 0 carries on as normal, 1 skips the next step, a large number ends the workflow.
+Click the **+** on the right of any step to add the next one; it is connected for you. The **+** in the middle of a line inserts a step between two others, and dragging a line into empty space also opens the step picker. The picker suggests steps that fit what the previous step produces.
 ::
-::step{title="Order the steps"}
-Use **Move up** and **Move down** to reorder, and **Remove step** to delete one. Then save.
+::step{title="Set up each step"}
+Double-click a step (or select it and press Enter) to open its details and fill in its settings. See [Step details](#step-details).
+::
+::step{title="Test it"}
+Click **Test workflow**, or use its arrow for **Safe test** (nothing changes) or **Test with sample data**. See [Testing](#testing).
+::
+::step{title="Save and turn it on"}
+Save with Ctrl/Cmd+S, then turn on the **Active** switch in the top bar. Crossly checks the workflow first and lists anything to fix: a missing setting, a step that is not connected, an expression with an error.
 ::
 :::
 
-Crossly checks the workflow before saving and tells you what's missing: no name, no trigger, no steps, a step without an action or condition, or a wait of zero.
+### On the canvas
 
-### Running and stopping workflows
+- Drag steps to move them; Shift-drag to select several. Delete or Backspace removes the selection, Ctrl/Cmd+D duplicates it, and Ctrl/Cmd+C / Ctrl/Cmd+V copy and paste steps, even into another workflow.
+- **D** turns a step off without deleting it; **F2** renames it. Renaming updates every expression that names the step.
+- Ctrl/Cmd+Z undoes and Ctrl/Cmd+Shift+Z redoes. **Shift+L** tidies the layout and **1** fits the whole workflow on screen. Press **?** for every shortcut.
+- Sticky notes hold your own notes on the canvas.
+- Steps that cannot be undone or that spend money wear a badge, so the risky ones stand out.
 
-Every workflow on the **Workflows** tab shows its trigger and when it last ran (or **never run**). From there you can:
+If you leave with unsaved changes, Crossly asks first. Your draft is also kept in this browser: open the workflow again and the editor offers to restore it.
 
-- **Run now** to start it immediately;
-- **Cancel pending/waiting/running runs**, for example if a workflow is part-way through a long wait and you've changed your mind;
-- edit or delete it. Deleting a workflow also cancels any runs still in progress.
+### Step details
 
-Each time the trigger fires, a new run of the workflow starts, with its own waits.
+A step's details have three columns:
 
-### Workflow ideas
+- **Input**, on the left: the items that reached this step in the last run (or its pinned data). View them as **Schema**, **Table** or **JSON**, and choose which earlier step's data to show.
+- **Parameters**, in the middle: the step's settings. Its **Settings** tab holds **Retry on error**, **Timeout (seconds)**, **When a step fails** (**Stop the workflow**, **Continue**, or **Send to an error output**), **Execute once** and notes.
+- **Output**, on the right: what the step produced, one tab per output (for example **True** and **False** after an **If**).
 
-- **Post-sale follow-up**: When a listing sells → wait 1 day → send a post-sale thank-you → wait 14 days → send a templated message inviting them back.
-- **Late-shipment alert**: When an order is due to ship within 24h → send a Telegram message → email yourself.
-- **Stale stock ladder**: When a listing crosses an age threshold (30 days) → lower the price 10% → wait 14 days → lower the price 10% again → wait 14 days → cross-post to more platforms.
+The header shows the step's status in the run you are looking at: **Succeeded**, **Failed**, **Running**, **Pinned data**, **Safe test**, **Waiting** (the run paused here and carries on from this step) or **Skipped** (the run was stopped before this step finished; it did not fail). The book icon opens this guide.
+
+### Expressions
+
+Every setting has a **Fixed** / **Expression** switch. A fixed value is typed as usual. An expression is written between `{{ }}` and is worked out for each item when the step runs:
+
+- `{{ $json.title }}`: a field of the item this step received. Drag a field from the Input column into a setting to insert it.
+- `{{ $node("Get listing").json.priceCents }}`: a field from an earlier step, by its name.
+- `{{ $trigger.platform }}`: a field of the item that started the run.
+- `{{ $vars.floorCents }}`: a workflow variable (set them in the workflow's **Settings**).
+- Helpers such as `$money(cents)`, `$applyPercent(cents, -15)`, `$roundPrice(cents)`, `$daysSince(date)`, `$addDuration(date, 2, "days")` and `$coalesce(a, b)`.
+
+The editor suggests fields, step names and helpers as you type, and shows the result for the current input item right under the setting, or the error if there is one.
+
+### Pinned data
+
+**Pin** on the Output column keeps the output a step produced. Later tests reuse the pinned items instead of running that step again, which is handy for a slow lookup or a step that sends something. **Set test data** or **Edit pinned data** lets you type the items yourself. Pinned data is only used while testing: a live run always runs the step.
+
+### Testing
+
+- **Test step** (in a step's details, or Shift+Enter) runs just that step, using the data that reached it.
+- **Test workflow** runs the whole canvas now, unsaved edits included. Steps run for real, except pinned ones.
+- **Safe test** changes nothing: steps that write, cannot be undone or spend money only say what they would have done. A new workflow is worth a safe test first.
+- **Test with sample data** starts from the trigger's example item, for when you have no real event to hand.
+
+While a test runs, each step shows a spinner, then a green check with how many items it produced, or the error in red. Lines between steps show item counts. Click a step to see its data from that run.
+
+### Workflow settings
+
+The menu in the top bar has **Settings**, **Import steps…**, **Export JSON**, **Duplicate** and **Delete workflow**. **Settings** covers the **Time zone** schedules use, **Runs at once**, an **Error workflow** to run when this one fails, **Keep data of successful runs**, **Variables ($vars)** and **Tell me when a run fails** (on by default). **Version history** lists every saved version, and you can restore any of them.
+
+### Workflow files
+
+**Export JSON** downloads the workflow as `<name>.crossly-workflow.json`. Passwords, API keys and other credentials are blanked, connected integrations are cleared (they belong to your account), and pinned test data is left out. Keep the `.crossly-workflow.json` ending when you save or share a file: VS Code, JetBrains IDEs and other editors recognise it and check the file against the published schema, [crossly.net/schemas/workflow-v1.json](https://crossly.net/schemas/workflow-v1.json), underlining a misspelled field or a value out of range as you type. Each export also names that schema in its `$schema` field, so editors check it even under another name.
+
+**Import steps…** takes a file or pasted JSON: an exported workflow (any `.json` works, including older `.workflow.json` exports), or steps copied from another canvas. The steps are added to the canvas beside what is there. An exported file has its integrations cleared, so pick them again before you turn the workflow on.
+
+## Step reference
+
+### Triggers
+
+A trigger starts the workflow. They come in a few kinds:
+
+- **Events**: something happened, such as a sale, an offer, a new message, a listing ended on a marketplace, a tracking update or a return.
+- **Schedules**: every few hours, daily at a time, weekly on chosen days, monthly, or a custom cron, in the workflow's time zone.
+- **Scans**: Crossly checks regularly and starts a run for each new match, such as listings older than 30 days, an order unshipped after 24 hours or an offer about to expire.
+- **Manual**: a test, **Run now**, or the API.
+- **Webhook**: another service calls the workflow's private URL.
+- **From another workflow**: started by **Run a workflow** in another workflow, or when another workflow fails.
+
+Most event triggers take filters, for example only certain marketplaces or a minimum amount.
+
+### Logic steps
+
+These steps decide where items go and when:
+
+- **If** and **Switch** send items down different outputs; **Filter** drops the items that do not match.
+- **Wait** pauses for a time, until a date, or until something happens. **During hours** holds items until a time window opens.
+- **Ask for approval** pauses until you approve or reject, from the **Approvals** tab, a notification, Telegram or email. It can time out and take its own path.
+- **Loop in batches**, **Limit**, **Throttle**, **A/B split** and **Merge** shape how many items move and how paths join.
+- **Run a workflow** starts another workflow; **Stop this path** and **Fail the run** end things on purpose.
+- Data steps reshape items: **Edit fields**, **Split into items**, **Combine into one item**, **Summarize**, **Sort**, **Remove duplicates**, **Compare datasets**, **Calculate**, **Date & time**, **Text**, **CSV**, **JSON** and more.
+
+### Action steps
+
+Everything else does or looks up something in your business, grouped in the step picker: listings, pricing, sales, inventory, orders, shipping, offers, inbox, social, account, money, AI, notifications and integrations. A step only offers the marketplaces that support it.
 
 ## Sales (timed markdowns)
 
-The **Sales** tab runs a percentage off across the marketplaces you choose, for a set window. When the window ends, every price goes back to exactly what it was before.
+A sale is a workflow step. **Start a sale** puts a percent off, or one sale price, on the listings you choose (**The listings from the previous step**, **All my listings** or a product set) across the marketplaces you pick. It starts **Now** or at a date and time, and ends after a while or at a date and time. When it ends, every price goes back to exactly what it was. **Extend a sale** and **End a sale now** change one that is running. The sales and markdowns templates are the quickest start.
 
-:::stepper
-::step{title="Schedule a sale"}
-On **Automation → Sales**, fill in **Name** (for example "Spring clearance"), **% off**, **Starts** and **Ends**.
-::
-::step{title="Pick the marketplaces"}
-Under **Marketplaces**, tick where the sale should run. Crossly is ticked by default; the list shows every marketplace you're connected to.
-::
-::step{title="Save"}
-The sale appears in the list with its window. While it runs it's marked **Live**; afterwards **ended · prices restored**.
-::
-:::
-
-To stop a sale early, end it from the list. Crossly asks you to confirm and then puts the prices back.
+Live and upcoming sales show at the top of the **Workflows** tab with their discount, marketplaces and when they end or start. **End now** ends a sale and puts the prices back; on an upcoming sale, **Cancel** stops it before it starts.
 
 ### How each marketplace handles a sale
 
 - **Crossly**: the discount is applied as buyers view your shop. Your saved price never changes.
 - **eBay, Etsy, Shopify, Poshmark, Mercari, Depop, Vinted, Facebook Marketplace, OfferUp and Whatnot**: the lower price is really sent to the marketplace and really put back when the sale ends.
-- **Grailed** can't be included. On Grailed, a price drop can never be raised again on the same listing, so a sale would mark those listings down for good. The marketplace is shown but can't be ticked, with the reason.
-- **Any other marketplace** is unavailable until Crossly has confirmed that prices there can be put back up. Better to leave it out than to strand your prices.
+- **Grailed** can't be included. On Grailed, a price drop can never be raised again on the same listing, so a sale would mark those listings down for good.
+- **Any other marketplace** is left out until Crossly has confirmed that prices there can be put back up. Better to leave it out than to strand your prices.
 
-:::hint{style="warning" title="Grailed and price-drop rules"}
-The same Grailed limit applies to any price-lowering automation. A price drop on Grailed is permanent for that listing, so think twice before including Grailed in a **Lower the listing price** or repricing rule.
+:::hint{style="warning" title="Grailed and price drops"}
+The same Grailed limit applies to any step that lowers a price. A price drop on Grailed is permanent for that listing, so think twice before including Grailed in a price drop or repricing step.
 :::
 
-## History
+## Runs
 
-**Automation → History** shows **Recent runs**: one line for every time a rule or workflow fired, the 100 most recent first. Click **Refresh** to update it. Each run shows its result:
+**Automation → Runs** lists every run, newest first: which workflow, its status (**Queued**, **Running**, **Waiting**, **Succeeded**, **Failed** or **Cancelled**), when it started, how long it took and whether it was live, a test or a safe test. Filter by workflow, status or mode. Open a run to see the canvas with that run's data on every step. From there:
 
-| Result | Meaning |
-| --- | --- |
-| **Success** | Everything the run tried worked. |
-| **Partial** | Some of it worked: for example, 40 of 50 shares went through. |
-| **Failure** | It didn't work. The summary and error say why. |
-| **Skipped** | The run had nothing to do, or was deliberately held back. |
+- **Retry** runs it again from the step that failed.
+- **Copy to editor** pins the run's data into the editor, so you can rework the workflow against what really happened.
+- **Stop the run** cancels one that is still going or waiting.
 
-### The reprice log
+A run's item data is kept for a limited time. After that the run and its step statuses stay, and a step's details say its data is no longer kept rather than showing zero items.
 
-The history page also shows every price a repricing rule changed, held, or is asking you about. If a rule is set to **Require approval**, its proposals wait here as **Waiting for you** with **Apply** and **Skip** buttons. Each entry ends up **Applied**, **Skipped**, **Expired**, **Held** or **Not applied**. You also get a **Price change to approve** notification on your phone, and you can answer from Telegram.
+## Approvals
+
+When a workflow reaches **Ask for approval**, it waits for you. The **Approvals** tab shows what it is about, the items it holds and when it times out. **Approve** or **Reject**, with an optional note, and the workflow carries on down that path. You also get a notification, and you can answer from the Crossly app or Telegram.
 
 ## FAQ
 
 :::expandablegroup
 :::expandable{title="Does a scheduled sale change my price in Crossly?"}
-No. Your inventory and listing prices stay as they are. The marketplace prices are lowered for the window and restored afterwards.
+No. Your inventory and listing prices stay as they are. The marketplace prices are lowered for the sale and restored afterwards.
+:::
+
+:::expandable{title="Can I edit workflows on my phone?"}
+Yes. The Crossly seller app shows each workflow as a top-to-bottom list of steps. You can add, change, turn off and test steps (a safe test by default), answer approvals and end sales.
 :::
 :::
 
 ## Related
 
 - [Automation rules](https://crossly.net/guides/automation-rules)
-- [Vacation mode](https://crossly.net/guides/vacation-mode): pauses rules and workflows' scheduled work while you're away
+- [Vacation mode](https://crossly.net/guides/vacation-mode): pauses workflows' scheduled work while you're away
 - [Notifications](https://crossly.net/guides/notifications)
 
 ---

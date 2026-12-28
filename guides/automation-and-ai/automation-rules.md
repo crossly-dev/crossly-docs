@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/automation-rules](https://crossly.net/guides/automation-rules)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 Automation rules do the chores you would otherwise do by hand every day: sharing your Poshmark closet, dropping the price of stale listings, sending offers to people who liked an item, thanking buyers, answering lowball offers, alerting you when an order is about to ship late. You set a rule up once and Crossly runs it for you, on every marketplace you choose.
 
 Open **Automation** in the sidebar. The page has four tabs:
@@ -52,7 +54,7 @@ Each rule on the **Rules** tab shows when it last ran, when it runs next (for sc
 - click **Run Now** to fire it immediately;
 - open it to edit it, **Export** it as a file, or **Delete** it.
 
-**Export all** downloads every rule as one file. **Import** brings rules in from a file or pasted text, for example a recipe shared by another seller. Imported rules arrive paused unless you tick **Activate immediately**, so you can review them first. If some recipes in a file are invalid, the rest still import and the dialog tells you which failed and why.
+**Export all** downloads every rule as one file. **Import** brings rules in from a file or pasted text, for example a recipe shared by another seller. Imported rules arrive paused unless you tick **Activate immediately**, so you can review them first. If some recipes in a file are invalid, the rest still import and the dialog tells you which failed and why. Exported files end in `.crossly-recipe.json` (one rule) or `.crossly-recipes.json` (several); keep that ending when you share a recipe, and code editors will check the file for you.
 
 ## Triggers
 

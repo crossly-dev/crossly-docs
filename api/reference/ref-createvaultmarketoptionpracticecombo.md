@@ -7,6 +7,8 @@
 
 **`POST https://crossly.net/api/v1/vault-markets/options/practice/combos`** — A practice strategy (play money): the same ticket as a real one, filled at the practice maker's quotes when the net is inside the limit.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -17,21 +19,21 @@
 | --- | --- | --- | --- |
 | `combo` | object | yes |  |
 | `combo.id` | string | yes |  |
-| `combo.venue` | string | yes |  |
+| `combo.venue` | string | yes | One of: `self` \| `partner` \| `paper`. |
 | `combo.strategy` | string | yes |  |
 | `combo.comboKey` | string | yes |  |
-| `combo.side` | string | yes |  |
+| `combo.side` | string | yes | One of: `buy` \| `sell`. |
 | `combo.legs` | ListVaultMarketOptionCombosItemLegs[] | yes | The legs as you hold them. |
 | `combo.legs.contractId` | string | yes |  |
-| `combo.legs.side` | string | yes |  |
+| `combo.legs.side` | string | yes | One of: `buy` \| `sell`. |
 | `combo.legs.ratio` | number | yes |  |
 | `combo.netCents` | number | yes | Per combo unit, in your terms: + you pay (a debit), - you receive (a credit). |
 | `combo.canonicalPriceCents` | number | yes |  |
 | `combo.qtyMilli` | number | yes |  |
 | `combo.filledMilli` | number | yes |  |
-| `combo.tif` | string | yes |  |
+| `combo.tif` | string | yes | One of: `gtc` \| `gtd` \| `ioc`. |
 | `combo.expiresAt` | string | no |  |
-| `combo.status` | string | yes |  |
+| `combo.status` | string | yes | One of: `cancelled` \| `rejected` \| `filled` \| `working` \| `partially_filled`. |
 | `combo.cancelReason` | string | no |  |
 | `combo.rollOfPositionId` | string | no |  |
 | `combo.clientOrderId` | string | no |  |
@@ -88,6 +90,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -103,6 +107,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -118,6 +124,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -133,6 +141,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -148,6 +158,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -163,6 +175,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

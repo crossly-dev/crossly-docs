@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/buyer/rentals`** — Your rentals: dates, status (reserved, out, returned, claimed, closed, cancelled), the return label, and what happened to the deposit.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/shop/docs/llms.txt](https://crossly.net/shop/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -22,6 +24,10 @@
 | `data.createdAt` | string | yes |  |
 | `data.shipTo` | object | no |  |
 | `data.platformListingId` | string | no |  |
+| `data.payoutTiming` | string | no |  |
+| `data.payoutReleasedAt` | string | no |  |
+| `data.orderId` | string | no |  |
+| `data.crosslyFeeCents` | number | no |  |
 | `data.id` | string | yes |  |
 | `data.status` | string | yes |  |
 | `data.slug` | string | no |  |
@@ -44,6 +50,21 @@
 | `data.conditionPhotosIn` | string[] | yes |  |
 | `data.approvalDueAt` | string | no |  |
 | `data.depositRefundedCents` | number | yes |  |
+| `data.unit` | number | yes |  |
+| `data.fulfilment` | string | yes |  |
+| `data.cleaningFeeCents` | number | yes |  |
+| `data.damageWaiver` | boolean | yes |  |
+| `data.damageWaiverCents` | number | yes |  |
+| `data.lateFeeCents` | number | yes |  |
+| `data.rentRefundedCents` | number | yes |  |
+| `data.buyoutCents` | number | no |  |
+| `data.charges` | object | yes |  |
+| `data.conditionPhotosReturn` | string[] | yes |  |
+| `data.approvedAt` | string | no |  |
+| `data.deliveredAt` | string | no |  |
+| `data.returnShippedAt` | string | no |  |
+| `data.inspectedAt` | string | no |  |
+| `data.boughtOutAt` | string | no |  |
 | `pagination` | object | no | Present only when the endpoint pages. Absent — not null — when it returns everything. |
 | `pagination.page` | integer | yes | 1-indexed page number. |
 | `pagination.limit` | integer | yes | Rows per page. |
@@ -62,6 +83,10 @@
       "createdAt": "string",
       "shipTo": {},
       "platformListingId": "string",
+      "payoutTiming": "string",
+      "payoutReleasedAt": "string",
+      "orderId": "string",
+      "crosslyFeeCents": 0,
       "id": "string",
       "status": "string",
       "slug": "string",
@@ -89,7 +114,24 @@
         "string"
       ],
       "approvalDueAt": "string",
-      "depositRefundedCents": 0
+      "depositRefundedCents": 0,
+      "unit": 0,
+      "fulfilment": "string",
+      "cleaningFeeCents": 0,
+      "damageWaiver": true,
+      "damageWaiverCents": 0,
+      "lateFeeCents": 0,
+      "rentRefundedCents": 0,
+      "buyoutCents": 0,
+      "charges": {},
+      "conditionPhotosReturn": [
+        "string"
+      ],
+      "approvedAt": "string",
+      "deliveredAt": "string",
+      "returnShippedAt": "string",
+      "inspectedAt": "string",
+      "boughtOutAt": "string"
     }
   ],
   "pagination": {
@@ -112,6 +154,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -127,6 +171,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -142,6 +188,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -157,6 +205,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -172,6 +222,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -187,6 +239,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

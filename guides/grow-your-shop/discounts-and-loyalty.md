@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/discounts-and-loyalty](https://crossly.net/guides/discounts-and-loyalty)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 **Crossly Hub → Discounts** holds every shop-wide price incentive on Crossly's own marketplace, in four tabs: **Discount codes**, **Buy more, save more**, **Group buys** and **Loyalty**.
 
 They apply to your **Crossly listings only**. A code you make here does nothing on eBay or Poshmark. Those marketplaces have their own promotions, covered in [Crossposting](https://crossly.net/guides/crossposting).
@@ -34,7 +36,7 @@ A code only discounts _your_ items. In a cart with items from other sellers, it 
 
 ## Buy more, save more
 
-Volume discounts that apply automatically at checkout, with no code. There are two kinds, and they stack.
+Volume discounts that apply automatically at checkout, with no code. There are two kinds. When a cart line reaches more than one rule, the biggest discount applies; rules never add together.
 
 ### Multiples of the same item
 
@@ -45,6 +47,14 @@ For listings where you have more than one of something. Set a tier with **Buy N+
 Rewards buyers for stacking different items from your shop. Give the group a **Group name** (for example "Winter set") and set **Buy N+** and **Save %**. Leave the name blank and the rule counts any N items.
 
 Delete a rule with its bin icon.
+
+### Which quantity break wins
+
+Quantity breaks can also belong to one listing: its own prices per unit, set on the listing's **Crossly** tab (**Wholesale & bulk pricing**) or in a wholesale catalog's **Quantity breaks** section. Both places edit the same breaks.
+
+- A listing with its own breaks is priced by those alone. Buy more, save more rules don't apply to it.
+- Every other listing gets the best Buy more, save more rule its cart line reaches.
+- The two never stack. At checkout each line says which one applied, for example "Buy 3, save 10%: store rule".
 
 ## Group buys
 

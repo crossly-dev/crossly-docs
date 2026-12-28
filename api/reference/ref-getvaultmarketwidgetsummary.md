@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/vault-markets/widget/summary`** — The home-screen widget summary: portfolio value at the mark with its move since the previous marks (cents and bps) and the share resting on reliable A/B marks, the three biggest movers among what you hold (the market movers when you hold nothing; `movers.source` says which), and one watchlist key (`?key=` a book key on your watchlist; else your newest watch) with a 14-day sparkline. Every price is from the Crossly order book and carries its mark quality (A, B, C or none). Cached for five minutes.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -26,13 +28,13 @@
 | `portfolio.change24hBps` | number | no |  |
 | `portfolio.reliableShareBps` | number | no | Share of the value resting on reliable (A/B) marks, in bps; null when nothing is marked. |
 | `movers` | object | yes |  |
-| `movers.source` | string | yes |  |
+| `movers.source` | string | yes | One of: `market` \| `holdings`. |
 | `movers.items` | GetVaultMarketWidgetSummaryResponseMoversItems[] | yes |  |
 | `movers.items.bookKey` | string | yes |  |
 | `movers.items.name` | string | no |  |
 | `movers.items.label` | string | no |  |
 | `movers.items.markCents` | number | no |  |
-| `movers.items.markQuality` | string | yes |  |
+| `movers.items.markQuality` | string | yes | One of: `none` \| `C` \| `A` \| `B`. |
 | `movers.items.change24hBps` | number | no |  |
 | `movers.items.units` | number | yes | Units you hold of it; 0 on the market board. |
 | `movers.items.appPath` | string | yes | The buyer app's screen for it (the widget opens `crosslyshop:/` + this). |
@@ -42,7 +44,7 @@
 | `watch.name` | string | no |  |
 | `watch.label` | string | no |  |
 | `watch.markCents` | number | no |  |
-| `watch.markQuality` | string | yes |  |
+| `watch.markQuality` | string | yes | One of: `none` \| `C` \| `A` \| `B`. |
 | `watch.change24hBps` | number | no |  |
 | `watch.change7dBps` | number | no |  |
 | `watch.sparkline` | number[] | yes | The last daily marks, oldest first, in cents. |
@@ -119,6 +121,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -134,6 +138,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -149,6 +155,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -164,6 +172,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -179,6 +189,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -194,6 +206,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

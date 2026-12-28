@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/product-feeds](https://crossly.net/guides/product-feeds)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 Some channels don't take listings one by one. They read a **catalogue feed**: a file listing all your products, which they fetch again on their own schedule. Crossly can host that feed for you. You paste a private feed URL into the channel once, and from then on it re-reads your catalogue with prices and stock kept current. No app approval is needed on either side.
 
 Product feeds cover three channels:
@@ -65,7 +67,7 @@ The feed's report (**Feed contents**) lists items with problems a channel would 
 
 |  | Product feed | Direct connection |
 | --- | --- | --- |
-| Approval needed | None | Some channels are by request ([Instagram Shop](https://crossly.net/guides/instagram-shop), [TikTok Shop](https://crossly.net/guides/tiktok-shop)) or beta ([Google Shopping](https://crossly.net/guides/google-shopping)) |
+| Approval needed | None | Some channels connect with your own app ([Instagram Shop](https://crossly.net/guides/instagram-shop), [TikTok Shop](https://crossly.net/guides/tiktok-shop), [Google Shopping](https://crossly.net/guides/google-shopping)) |
 | What it sends | Everything live on your storefront, filtered | Each listing you choose |
 | Where buyers check out | Your Crossly storefront | Depends on the channel |
 | Update speed | When the channel next fetches | When you save |

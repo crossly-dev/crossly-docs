@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/world/collections/{chain}/{contract}/capabilities`** — The live capability declaration of a collection (404 when it has none).
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Parameters
 
 | Name | In | Type | Required | Description |
@@ -26,9 +28,9 @@
 | `data.id` | string | yes |  |
 | `data.chain` | string | yes |  |
 | `data.contract` | string | yes |  |
-| `data.declarer` | string | yes |  |
+| `data.declarer` | string | yes | One of: `creator` \| `crossly` \| `community`. |
 | `data.declaredBy` | string | yes | Who declared it (a seller's own perks apply in that seller's shop). |
-| `data.reviewState` | string | yes |  |
+| `data.reviewState` | string | yes | One of: `live` \| `pending` \| `rejected`. |
 | `data.reviewNote` | string | no |  |
 | `data.declaration` | object | yes |  |
 | `data.declaration.spec` | string | yes |  |
@@ -37,7 +39,7 @@
 | `data.declaration.capabilities` | ListWorldCapabilityDeclarationsItemDeclarationCapabilities[] | yes |  |
 | `data.createdAt` | string | yes |  |
 | `data.capabilities` | ListWorldCapabilityDeclarationsItemCapabilities[] | yes | Each capability with its one-line meaning, for the collection page. |
-| `data.capabilities.kind` | string | yes |  |
+| `data.capabilities.kind` | string | yes | One of: `portal` \| `interactive` \| `place` \| `display` \| `badge` \| `perk` \| `wear` \| `emote` \| `room_theme` \| `pet` \| `gate` \| `quest` \| `game_pass`. |
 | `data.capabilities.params` | object | yes |  |
 | `data.capabilities.summary` | string | yes |  |
 
@@ -47,14 +49,14 @@
     "id": "string",
     "chain": "string",
     "contract": "string",
-    "declarer": "crossly",
+    "declarer": "creator",
     "declaredBy": "string",
-    "reviewState": "pending",
+    "reviewState": "live",
     "reviewNote": "string",
     "declaration": {
       "spec": "string",
       "collection": {
-        "chain": "cosm",
+        "chain": "ethereum",
         "address": "string"
       },
       "name": "string",
@@ -86,6 +88,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -101,6 +105,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -116,6 +122,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -131,6 +139,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -146,6 +156,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -161,6 +173,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

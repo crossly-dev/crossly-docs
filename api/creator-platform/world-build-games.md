@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/docs/world-build-games](https://crossly.net/docs/world-build-games)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 A Crossly World game is a small folder: a `game.json`, one MML document with a script, and your models, sounds and images. People place it in their home, a Space or the Commons and play it together. It can have a store, give rewards and host skill contests.
 
 ## Start

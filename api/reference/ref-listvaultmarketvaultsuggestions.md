@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/vault-markets/vault-suggestions`** — What to send to the vault: your inventory items whose book key has a liquid vault market (tier A, B or C), best first. Each has a score (0 to 100) and its reasons, the market (tier, mark and its quality, best bid, best vault ask, spread), Instant Exit now, your list price, days listed without selling, and the vault fee. `meta.summary` counts what was left out and why. Inform only; send with POST /api/v1/vault-markets/supply/send.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -25,7 +27,7 @@
 | `data.condition` | string | yes | The condition it would go into the vault as (the seller can change it when sending). |
 | `data.gradeKey` | string | no |  |
 | `data.market` | object | yes |  |
-| `data.market.tier` | string | yes |  |
+| `data.market.tier` | string | yes | One of: `C` \| `A` \| `B` \| `D`. |
 | `data.market.tierLabel` | string | yes |  |
 | `data.market.markCents` | number | no |  |
 | `data.market.markQuality` | string | yes |  |
@@ -40,7 +42,7 @@
 | `data.instantExit.line` | string | yes |  |
 | `data.listPriceCents` | number | no |  |
 | `data.exitVsListBps` | number | no |  |
-| `data.exitBasis` | string | no |  |
+| `data.exitBasis` | string | no | One of: `mark` \| `list_price`. |
 | `data.daysListed` | number | no |  |
 | `data.vaultFee` | object | yes |  |
 | `data.vaultFee.sellNowFeeBps` | number | yes |  |
@@ -50,7 +52,7 @@
 | `data.vaultFee.netNowCents` | number | no | The best bid less the sell-now fee, null without a bid. |
 | `data.vaultFee.line` | string | yes |  |
 | `data.score` | number | yes |  |
-| `data.strength` | string | yes |  |
+| `data.strength` | string | yes | One of: `strong` \| `good` \| `worth_a_look`. |
 | `data.parts` | object | yes |  |
 | `data.parts.tier` | number | yes |  |
 | `data.parts.exitVsList` | number | yes |  |
@@ -153,6 +155,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -168,6 +172,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -183,6 +189,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -198,6 +206,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -213,6 +223,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -228,6 +240,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

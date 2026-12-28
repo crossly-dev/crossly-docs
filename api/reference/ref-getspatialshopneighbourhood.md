@@ -1,11 +1,13 @@
 <!-- Synced from https://crossly.net/docs/ref-getspatialshopneighbourhood.md by scripts/sync.mjs. Do not edit here: open an issue instead. -->
-# Your shop's neighbourhood, and whether and where it may move.
+# Where your shop stands, and the district theme your stock fits.
 
 > Read this page on crossly.net: **[crossly.net/docs/ref-getspatialshopneighbourhood](https://crossly.net/docs/ref-getspatialshopneighbourhood)**, the always-current version.
 
-## Your shop's neighbourhood, and whether and where it may move.
+## Where your shop stands, and the district theme your stock fits.
 
-**`GET https://crossly.net/api/v1/spatial/shop/neighbourhood`** — Your shop's neighbourhood, and whether and where it may move.
+**`GET https://crossly.net/api/v1/spatial/shop/neighbourhood`** — Where your shop stands, and the district theme your stock fits.
+
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
 
 ### Responses
 
@@ -18,11 +20,9 @@
 | `data` | object | yes |  |
 | `data.shop` |  | yes |  |
 | `data.home` |  | no |  |
-| `data.suggested` | string | no |  |
-| `data.canMove` | boolean | yes |  |
-| `data.move` |  | no |  |
+| `data.suggested` | string | no | One of: `sneaker-row` \| `card-district` \| `vintage-alley` \| `vinyl-lane`. |
 | `data.options` | ListNeighbourhoodsItem[] | yes |  |
-| `data.options.slug` | string | yes |  |
+| `data.options.slug` | string | yes | One of: `sneaker-row` \| `card-district` \| `vintage-alley` \| `vinyl-lane`. |
 | `data.options.name` | string | yes |  |
 | `data.options.tagline` | string | yes |  |
 | `data.options.who` | string | yes |  |
@@ -43,8 +43,6 @@
     "shop": {},
     "home": {},
     "suggested": "sneaker-row",
-    "canMove": true,
-    "move": {},
     "options": [
       {
         "slug": "sneaker-row",
@@ -64,10 +62,10 @@
         "minShops": 0,
         "nextEvent": {
           "id": "string",
-          "title": "string",
-          "live": true,
-          "endsAt": "string",
           "kind": "night_market",
+          "live": true,
+          "title": "string",
+          "endsAt": "string",
           "startsAt": "string"
         },
         "url": "string"
@@ -86,6 +84,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -101,6 +101,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -116,6 +118,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -131,6 +135,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -146,6 +152,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -161,6 +169,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

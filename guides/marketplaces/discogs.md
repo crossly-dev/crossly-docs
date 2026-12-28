@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/discogs](https://crossly.net/guides/discogs)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 Discogs is the record collector's database and marketplace. Every listing points at a specific **release** (an exact pressing) already in the Discogs database, which is why buyers trust it and why listing there works differently from anywhere else: you don't describe the item, you pick the pressing and grade your copy.
 
 Discogs is **live** in Crossly and connects through Discogs' official API.

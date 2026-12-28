@@ -7,6 +7,8 @@
 
 **`POST https://crossly.net/api/v1/vault-markets/dealer/pools/preview`** — The bids and asks a set of curve settings would show, and why each side stops where it does. Places nothing.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -18,17 +20,17 @@
 | `buyerFeeBps` | number | yes |  |
 | `valueCents` | number | yes |  |
 | `bids` | ListVaultMarketDealerPoolsItemLadderBids[] | yes |  |
-| `bids.side` | string | yes |  |
+| `bids.side` | string | yes | One of: `ask` \| `bid`. |
 | `bids.level` | number | yes | 0 = nearest the spot. |
 | `bids.priceCents` | number | yes |  |
 | `bids.spotAfterCents` | number | yes | Spot once this level fills. |
 | `asks` | ListVaultMarketDealerPoolsItemLadderBids[] | yes |  |
-| `asks.side` | string | yes |  |
+| `asks.side` | string | yes | One of: `ask` \| `bid`. |
 | `asks.level` | number | yes | 0 = nearest the spot. |
 | `asks.priceCents` | number | yes |  |
 | `asks.spotAfterCents` | number | yes | Spot once this level fills. |
-| `bidLimit` | string | no | Why a side has fewer levels than the depth (null = full). |
-| `askLimit` | string | no |  |
+| `bidLimit` | string | no | Why a side has fewer levels than the depth (null = full). One of: `floor` \| `ceiling` \| `no_units` \| `no_cash` \| `curve_end`. |
+| `askLimit` | string | no | One of: `floor` \| `ceiling` \| `no_units` \| `no_cash` \| `curve_end`. |
 
 ```json
 {
@@ -64,6 +66,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -79,6 +83,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -94,6 +100,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -109,6 +117,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -124,6 +134,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -139,6 +151,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

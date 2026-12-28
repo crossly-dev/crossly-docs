@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/square](https://crossly.net/guides/square)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 Square runs card payments, an online store (Square Online) and point-of-sale for physical shops. Because both run off one Square catalog, connecting Square to Crossly ties your shop counter and your website to your marketplaces: an item sold at the counter can be delisted everywhere else automatically.
 
 Square is **live** in Crossly. You connect with a Production access token from Square's developer dashboard; if the dialog offers **Connect with Square**, you can authorize that way instead.

@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/squarespace](https://crossly.net/guides/squarespace)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 Squarespace Commerce is the store built into Squarespace websites. Connecting it to Crossly puts your website on the same inventory as your marketplaces.
 
 Squarespace is **live** in Crossly. You connect by pasting a Developer API key from your site's settings; if the dialog offers **Connect with Squarespace**, you can authorize that way instead.

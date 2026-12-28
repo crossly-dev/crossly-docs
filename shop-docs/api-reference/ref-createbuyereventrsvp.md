@@ -1,11 +1,13 @@
 <!-- Synced from https://crossly.net/shop/docs/ref-createbuyereventrsvp.md by scripts/sync.mjs. Do not edit here: open an issue instead. -->
-# RSVP to an event: going (counts against its capacity) or interested.
+# RSVP to an event: going (counts against its capacity) or interested. A repeating event takes RSVPs per date: pass occurrence (one of the occurrences[].startsAt); default the next date.
 
 > Read this page on crossly.net: **[crossly.net/shop/docs/ref-createbuyereventrsvp](https://crossly.net/shop/docs/ref-createbuyereventrsvp)**, the always-current version.
 
-## RSVP to an event: going (counts against its capacity) or interested.
+## RSVP to an event: going (counts against its capacity) or interested. A repeating event takes RSVPs per date: pass occurrence (one of the occurrences[].startsAt); default the next date.
 
-**`POST https://crossly.net/api/v1/buyer/events/{slug}/rsvp`** — RSVP to an event: going (counts against its capacity) or interested.
+**`POST https://crossly.net/api/v1/buyer/events/{slug}/rsvp`** — RSVP to an event: going (counts against its capacity) or interested. A repeating event takes RSVPs per date: pass occurrence (one of the occurrences[].startsAt); default the next date.
+
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/shop/docs/llms.txt](https://crossly.net/shop/docs/llms.txt).
 
 ### Parameters
 
@@ -13,16 +15,37 @@
 | --- | --- | --- | --- | --- |
 | `slug` | path | string | yes |  |
 
+### Request body (`application/json`)
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `status` | string | no | One of: `going` \| `interested`. |
+| `occurrence` | string | no |  |
+
+```json
+{
+  "status": "going",
+  "occurrence": "string"
+}
+```
+
 ### Responses
 
 **200** — OK
 
-Fields: as for `200` of `POST /v1/buyer/orders/{id}/tip`.
+#### Fields
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `data` | object | yes |  |
+| `data.status` | string | yes | One of: `going` \| `interested`. |
+| `data.occurrenceAt` | string | yes |  |
 
 ```json
 {
   "data": {
-    "status": "going"
+    "status": "going",
+    "occurrenceAt": "string"
   }
 }
 ```
@@ -36,6 +59,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -51,6 +76,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -66,6 +93,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -81,6 +110,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -96,6 +127,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -111,6 +144,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -123,7 +158,9 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
 
 ```curl
 curl -X POST "https://crossly.net/api/v1/buyer/events/{slug}/rsvp" \
-  -H "Authorization: Bearer $CROSSLY_API_KEY"
+  -H "Authorization: Bearer $CROSSLY_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"status":"going","occurrence":"string"}'
 ```
 
 **TypeScript**
@@ -133,7 +170,9 @@ const res = await fetch('https://crossly.net/api/v1/buyer/events/{slug}/rsvp', {
   method: 'POST',
   headers: {
     'Authorization': 'Bearer $CROSSLY_API_KEY',
+    'Content-Type': 'application/json',
   },
+  body: JSON.stringify({"status":"going","occurrence":"string"}),
 });
 const data = await res.json();
 ```
@@ -148,7 +187,9 @@ res = requests.request(
     "https://crossly.net/api/v1/buyer/events/{slug}/rsvp",
     headers={
     "Authorization": "Bearer $CROSSLY_API_KEY",
+    "Content-Type": "application/json",
     },
+    json={"status": "going", "occurrence": "string"},
 )
 data = res.json()
 ```
@@ -162,11 +203,13 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"strings"
 )
 
 func main() {
-	req, _ := http.NewRequest("POST", "https://crossly.net/api/v1/buyer/events/{slug}/rsvp", nil)
+	req, _ := http.NewRequest("POST", "https://crossly.net/api/v1/buyer/events/{slug}/rsvp", strings.NewReader(`{"status":"going","occurrence":"string"}`))
 	req.Header.Set("Authorization", "Bearer $CROSSLY_API_KEY")
+	req.Header.Set("Content-Type", "application/json")
 	res, _ := http.DefaultClient.Do(req)
 	defer res.Body.Close()
 	body, _ := io.ReadAll(res.Body)
@@ -182,7 +225,8 @@ $ch = curl_init();
 curl_setopt($ch, CURLOPT_URL, 'https://crossly.net/api/v1/buyer/events/{slug}/rsvp');
 curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'POST');
 curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-curl_setopt($ch, CURLOPT_HTTPHEADER, ['Authorization: Bearer $CROSSLY_API_KEY']);
+curl_setopt($ch, CURLOPT_HTTPHEADER, ['Authorization: Bearer $CROSSLY_API_KEY', 'Content-Type: application/json']);
+curl_setopt($ch, CURLOPT_POSTFIELDS, '{"status":"going","occurrence":"string"}');
 $response = curl_exec($ch);
 curl_close($ch);
 echo $response;
@@ -197,6 +241,8 @@ require 'uri'
 uri = URI('https://crossly.net/api/v1/buyer/events/{slug}/rsvp')
 req = Net::HTTP::Post.new(uri)
 req['Authorization'] = 'Bearer $CROSSLY_API_KEY'
+req['Content-Type'] = 'application/json'
+req.body = '{"status":"going","occurrence":"string"}'
 res = Net::HTTP.start(uri.hostname, uri.port, use_ssl: uri.scheme == 'https') do |http|
   http.request(req)
 end
@@ -214,7 +260,8 @@ HttpClient client = HttpClient.newHttpClient();
 HttpRequest request = HttpRequest.newBuilder()
     .uri(URI.create("https://crossly.net/api/v1/buyer/events/{slug}/rsvp"))
     .header("Authorization", "Bearer $CROSSLY_API_KEY")
-    .method("POST", BodyPublishers.noBody())
+    .header("Content-Type", "application/json")
+    .method("POST", BodyPublishers.ofString("{\"status\":\"going\",\"occurrence\":\"string\"}"))
     .build();
 HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
 System.out.println(response.body());

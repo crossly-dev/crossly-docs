@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/bulk-edits](https://crossly.net/guides/bulk-edits)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 When you need to change dozens or hundreds of listings (knock 10% off everything over 60 days old, add "Free shipping" to every title, fix a brand spelling), editing one by one isn't realistic. **Bulk edit** lets you change titles, descriptions and prices across a selection, preview the result on every row, and push the changes to every marketplace each listing is live on.
 
 ## Open bulk edit
@@ -49,6 +51,18 @@ When you save:
 :::hint{style="warning" title="Marketplace price rules still apply"}
 Bulk price changes follow each marketplace's rules: Poshmark rounds to whole dollars (minimum $3), and Grailed won't accept a price increase on a listing that's had a price drop. Those marketplaces may need a relist for the change to stick. See [Pricing tools](https://crossly.net/guides/pricing-tools).
 :::
+
+## Grid: a different value on every listing
+
+The **Ops** tab applies one change to the whole selection. The **Grid** tab is a spreadsheet for when every listing needs its own value: one row per listing, with columns for **Title**, **Price**, **Qty**, **SKU**, **COGS**, **Condition**, **Brand**, **Size**, a price column for each marketplace the selection is on, and **Tags**.
+
+- Click a cell and type (or press **Enter**) to edit it; **Enter** moves down, **Tab** moves right, **Escape** cancels.
+- Copy a column (or a block) from Google Sheets or Excel and paste it with **Ctrl+V** at the first cell. One copied value pasted over a selected range fills every selected row.
+- **Ctrl+D** (**Cmd+D** on a Mac) copies the top cell of a selection down to the rows below. **Shift+click** or **Shift+arrow** extends the selection; drag a column edge to resize it.
+- Edited cells turn amber. A red marker means the value can't be saved yet (a price that isn't a number, an unknown condition); an amber marker means a marketplace the listing is on would refuse it (a title over eBay's 80 characters, a $0 price). Hover the marker for the reason.
+- Leave a marketplace's price empty to drop its own price, so your price rule (or your main price) prices it again.
+
+**Save** sends every edited listing in one go. Each listing's change is logged in its Activity and pushed only to its marketplaces, and the toast's **Undo** reverts the whole save. A listing that couldn't be saved keeps its edits and shows why.
 
 ## Plans
 

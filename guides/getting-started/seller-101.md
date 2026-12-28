@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/seller-101](https://crossly.net/guides/seller-101)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 This guide takes you from a brand-new account to a shop that's ready to sell. It's written for resellers who are new to Crossly, especially those coming from eBay. Work through it top to bottom. Most sellers finish setup in under an hour, and most of that time goes on Stripe and importing.
 
 ## What Crossly is
@@ -33,7 +35,7 @@ Most of what you know carries over. Here's where to find it.
 | Time away | Vacation mode | **Settings → Policies → Vacation mode** |
 | Terapeak | Sourcing and comparable sales | **Sourcing** in the sidebar; **Comparable sales** on the listing form |
 | Messages | Inbox | **Inbox**, with buyer messages from your connected marketplaces in one place |
-| Returns and cases | Returns & disputes | **Returns** in the sidebar |
+| Returns and cases | Returns & disputes | **Orders → Returns** |
 | eBay Store subscription | No store fee | A Crossly shop has no monthly fee. A Crossly plan pays for crossposting and automation (see **Getting paid** below) |
 
 Your eBay account keeps working exactly as before. Crossly connects to it, so eBay sales, fees and messages also show up in Crossly.
@@ -57,7 +59,7 @@ Do these in order. Each step says exactly where to click.
 Your Crossly account controls your marketplaces and your money, so protect it.
 
 1. Go to **Settings → Security**.
-2. Under **Two-factor authentication**, choose one:
+2. On **Settings → Security**, choose one of the **Authenticator app** or **Passkeys** cards:
 
    - **Authenticator app:** click **Set up TOTP**, scan the QR code with Google Authenticator, 1Password, Authy or similar, enter the 6-digit code and click **Verify**.
    - **Passkey:** name it (for example "MacBook Touch ID") and click **Add**. Your device will ask for Touch ID, Windows Hello or your security key.
@@ -65,7 +67,7 @@ Your Crossly account controls your marketplaces and your money, so protect it.
 
 Crossly may ask you to **Confirm it's you** (your password, a code or a passkey) before a change like this. At sign-in, tick **Trust this device for 30 days** on your own computer to skip the second step there.
 
-On the same page, **Active sessions** shows every device that's signed in, so you can sign out any you don't recognise. More in [Account security](https://crossly.net/guides/account-security).
+On the same page, **Sessions** shows every device that's signed in, so you can sign out any you don't recognise. More in [Account security](https://crossly.net/guides/account-security).
 
 ### Step 3: Set up your shop profile
 
@@ -257,14 +259,14 @@ Each marketplace also has its own tab for anything that should differ there, suc
 
 - **When an item sells anywhere, Crossly takes it down everywhere else** once none are left. This is always on.
 - **If you have more than one,** Crossly lowers the quantity on marketplaces that support quantities (eBay, Etsy, Shopify, Poshmark, Whatnot, Depop and Crossly). On single-item marketplaces (Mercari, Grailed, Vinted, Facebook and others), it ends the sold listing and posts a fresh one while stock remains.
-- **Per-marketplace control:** in **Settings → Channels**, set for each account whether to **Sync quantity to this channel**, a **Quantity cap**, a **Buffer (hold back)**, and what happens **When it sells out here**.
+- **Per-marketplace control:** in each account's settings on **Settings → Platforms** (the cog), set whether to **Sync quantity to this account**, a **Quantity cap**, a **Buffer (hold back)**, and what happens **When it sells out here**.
 - **Speed:** eBay tells Crossly about a sale straight away. Extension marketplaces are checked about every 30 minutes, so a sale there can take up to roughly half an hour to clear elsewhere.
 
 More in [Auto-delist](https://crossly.net/guides/auto-delist) and [Multi-quantity and channels](https://crossly.net/guides/multi-quantity-and-channels).
 
 ## Orders and shipping
 
-Every order, from Crossly and from your connected marketplaces, is in **Orders**. Use the tabs to filter: **Needs to ship**, **Label ready**, **Shipped**, **In Transit**, **Delivered** and more. Click an order to open it.
+Every order, from Crossly and from your connected marketplaces, is in **Orders**. The pills along the top pick the view: **All**, **To ship**, **In transit** and **Delivered**. Every other status (label ready, shipped, completed, disputed, cancelled, late, refunded) is in **Filters**, where you can pick several at once. Click an order to open it.
 
 You can ship each order in one of three ways from its **Shipping** card:
 
@@ -339,7 +341,7 @@ From that, you pay for your label. A $7.50 Crossly label, for example, costs abo
 | App share: 3% of $47.20 | −$1.42 |
 | **Left before shipping** | **$45.78** |
 
-The share is worked out when the item sells, from the item price less Crossly's fee; a refund gives back the matching part of it. Listings you create yourself never pay an app share, and pressing **Unlink** on a listing ends the app's share on its future sales. You can see which apps take a share in **Settings → API & webhooks** (Connected apps), on the listing itself ("Managed by …" or "Created by …"), and as an **App share** line on the order.
+The share is worked out when the item sells, from the item price less Crossly's fee; a refund gives back the matching part of it. Listings you create yourself never pay an app share, and pressing **Unlink** on a listing ends the app's share on its future sales. You can see which apps take a share in **Settings → API & developers** (Connected apps), on the listing itself ("Managed by …" or "Created by …"), and as an **App share** line on the order.
 
 Sales on eBay, Poshmark and other marketplaces pay those marketplaces' own fees. **Crossly takes nothing from them.** Crossly records each marketplace's fee on the order so your profit is accurate.
 
@@ -369,7 +371,7 @@ Start on Free and upgrade when you outgrow it. Manage your plan in **Settings �
 
 - **Browser extension:** needed only for Poshmark, Mercari, Depop and the other marketplaces listed under **Connect your marketplaces**. Install it once on the computer you use, keep it signed in, and leave it installed. You don't need it for eBay, Shopify or selling on Crossly.
 - **Mobile app:** the Crossly seller app is coming soon, and it isn't in the App Store or Google Play yet. Until then, crossly.net works in your phone's browser for orders, messages and listings. Connecting extension marketplaces needs a computer, and the **Connect on desktop** button explains this.
-- **Notifications:** turn on browser notifications in **Settings → Account**, and choose which events alert you (sales, ship-by reminders, disputes, offers, messages) in **Settings → Add-ons**.
+- **Notifications:** turn on browser notifications in **Settings → Account & notifications → Where alerts reach you** (under **This browser**), and choose which events alert you (sales, ship-by reminders, disputes, offers, messages) in **Settings → Account & notifications → Alerts**.
 
 ## Troubleshooting
 
@@ -386,7 +388,7 @@ Start on Free and upgrade when you outgrow it. Manage your plan in **Settings �
 - you need to **Verify identity** on **Crossly Hub → Payouts**;
 - your payout account isn't **Active**.
 
-**"An item sold on two channels."** The second order shows a red **Oversold** badge. Cancel or refund that order: **Cancel order** for marketplace orders, or ask the buyer to cancel a Crossly order before you buy a label. Then message the buyer. To make this less likely, keep connections healthy (an expired connection can't delist). For your last few units, consider a **Buffer (hold back)** in **Settings → Channels**.
+**"An item sold on two channels."** The second order shows a red **Oversold** badge. Cancel or refund that order: **Cancel order** for marketplace orders, or ask the buyer to cancel a Crossly order before you buy a label. Then message the buyer. To make this less likely, keep connections healthy (an expired connection can't delist). For your last few units, consider a **Buffer (hold back)** in the account's settings on **Settings → Platforms**.
 
 **"An item is still live after it sold."** The listing shows **Still live on {Marketplace}** with the reason. If it says **reconnect**, reconnect that marketplace and Crossly retries for you. Otherwise click **Retry delist**.
 
@@ -399,7 +401,7 @@ Start on Free and upgrade when you outgrow it. Manage your plan in **Settings �
 - **Community:** [crossly.net/community](https://crossly.net/community). Resellers and the Crossly team answer questions every day.
 - **FAQ:** [crossly.net/faq](https://crossly.net/faq).
 - **Status:** [crossly.net/status](https://crossly.net/status). Check here first if something stops working for everyone.
-- **Email:** [hello@crossly.net](mailto:hello@crossly.net) for account and billing problems.
+- **Email:** [support@crossly.net](mailto:support@crossly.net) for account and billing problems.
 
 ---
 

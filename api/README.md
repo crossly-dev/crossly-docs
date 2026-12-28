@@ -7,8 +7,7 @@ Live at **[crossly.net/docs](https://crossly.net/docs)**. Every page below links
 ## Get started
 
 - [API quickstart](get-started/api-quickstart.md): Your first authenticated call to the Crossly REST API in under a minute.
-- [Sandbox](get-started/api-sandbox.md): A second, fully isolated Crossly for building and testing: test keys, Stripe in test mode and seeded data. Nothing you do there reaches a real store, buyer or card.
-- [Testing your app in the sandbox](get-started/api-app-sandbox.md): Sandbox credentials for your app, sandbox sellers seeded with real-shaped data, simulated marketplaces, and simulated orders, cancellations, refunds and stock changes that fire real webhooks. Nothing reaches a real seller, marketplace or card.
+- [Sandbox](get-started/api-app-sandbox.md): Test against sandbox sellers on crossly.net/api: test tokens, sandbox app credentials, seeded stores, simulated marketplaces, and simulated orders, cancellations, refunds and stock changes that fire real webhooks. Nothing reaches a real seller, buyer, marketplace or card.
 
 ## Authentication
 
@@ -50,13 +49,14 @@ Live at **[crossly.net/docs](https://crossly.net/docs)**. Every page below links
 - [Returns](resources/api-returns.md): Initiate, update, and close a physical-return workflow — including restocking back into inventory.
 - [Automation](resources/api-automation.md): CRUD on automation rules — the trigger / condition / action schema, the live catalog, and config examples.
 - [Customers](resources/api-customers.md): Aggregated buyer records — total orders, total spend, platforms, recent order history — plus private notes, profile refresh, blocklist and CSV export.
-- [Analytics](resources/api-analytics.md): Headline KPIs, per-platform breakdowns, time series, mileage totals, and the Schedule C export.
+- [Analytics](resources/api-analytics.md): Headline KPIs, per-platform breakdowns, time series, the analytics pages, goals and experiments, mileage, and the Schedule C export.
 - [Inbox](resources/api-inbox.md): List conversations, read messages, reply, and respond to buyer offers across every connected marketplace.
 - [Accounts and connections](resources/api-accounts.md): Add, list, and remove cookie-platform accounts and OAuth API connections, plus the Stripe overage flow.
 - [Imports](resources/api-imports.md): Bulk-pull every existing listing from a connected marketplace into Crossly's inventory in one job.
-- [Description templates](resources/api-templates.md): CRUD on the seller's saved description templates plus the {token} substitution syntax.
-- [AI helpers](resources/api-ai.md): Rewrite listing copy, generate a listing from photos, read a sourcing receipt, categorize from a photo, and bring your own AI key.
+- [Description templates](resources/api-templates.md): CRUD on the seller's saved listing and description templates, bulk apply, sharing, plus the {token} substitution syntax.
+- [AI helpers](resources/api-ai.md): Rewrite listing copy, generate a listing from photos, read a sourcing receipt, categorize from a photo, draft store copy, and bring your own AI key.
 - [Crossly World](resources/api-world.md): Find items on shelves across the world, read your rooms' numbers, run your crew and message friends — /v1/world/* with the SDK and MCP.
+- [Vault price widgets](resources/api-vault-price-widgets.md): Embed live vault prices or a Crossly index level on your own site: make, preview, change and delete widgets with /v1/vault-markets/price-widgets, the SDK and MCP.
 
 ## Creator platform
 
@@ -69,7 +69,21 @@ Live at **[crossly.net/docs](https://crossly.net/docs)**. Every page below links
 - [Creator Rewards](creator-platform/creator-rewards.md): The Creator Rewards formula, changes scheduled 90 days ahead, and every month reconciled to the cent against the creator ledger.
 - [Make your NFTs and COSM items do things](creator-platform/world-nft-capabilities.md): Declare what a collection's tokens (or a COSM design's copies) do in Crossly World: wearables, displays, furniture, themes, emotes, pets, portals, gates, quests, game passes and shop perks.
 - [Skill contests](creator-platform/world-contests.md): Run a skill contest on a game in your place: free, sponsored or paid entry, prizes by place in CBX, COSM, design editions, items or pins.
+- [Carnival game API keys](creator-platform/carnival-game-api-keys.md): Keys scoped to one Crossly Carnival game: read its stats, publish versions from CI, manage its badges and message its live servers. Shown once, hashed at rest, revocable.
+- [Creator Studio from code](creator-platform/creator-studio.md): Make and sell items, decor, interactive objects and card sets from your own tools: a token with creator scopes, the world-kit CLI, template uploads, the SDK, the v1 API, MCP and webhooks.
+
+## Partner platform
+
+- [Partner platform overview](partner-platform/partner-overview.md): Run Crossly's crosslisting under your own brand: managed sellers, proxied marketplace connections from your app, signed webhooks and per-seller tokens.
+- [Partner quickstart](partner-platform/partner-quickstart.md): From a partner key to a connected marketplace account: create a managed seller, open a connect session, hand it to the Connect SDK, then act for the seller.
+- [Connect sessions](partner-platform/partner-connect-sessions.md): How a managed seller signs in to a marketplace through their own proxy: the ConnectSession object, upload tokens, relay renewal, statuses and failures.
+- [Partner webhooks](partner-platform/partner-webhooks.md): The events Crossly posts about your managed sellers, the payload, retries, and how to verify the Crossly-Signature header.
+- [Seller tokens](partner-platform/partner-seller-tokens.md): Act for one managed seller on the Crossly seller API with a 15-minute, scoped token minted from your partner key.
+- [Connect SDKs](partner-platform/partner-connect-sdks.md): Headless marketplace sign-in for React Native, iOS (Swift Package), Android (net.crossly.connect) and Flutter (crossly_connect), all through the seller's own proxy.
+- [White-label extension](partner-platform/partner-extension.md): Your branded build of the Crossly browser extension: the brand config, publishing under your own store listing, linking it with seller tokens, and the minimum version.
+- [Partner limits](partner-platform/partner-limits.md): The caps on a partner (proxied sellers, account slots, connect sessions, relay traffic and call rate), the errors they raise, and how to raise them.
+- [Partner billing](partner-platform/partner-billing.md): How partner billing works: monthly active sellers (MAS) and the metered extras, how each is counted, the monthly minimum, invoices and the past-due grace.
 
 ## API reference
 
-1010 pages: see **[API reference](reference/README.md)**.
+3497 pages: see **[API reference](reference/README.md)**.

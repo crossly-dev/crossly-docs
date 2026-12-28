@@ -7,6 +7,8 @@
 
 **`POST https://crossly.net/api/v1/vault-markets/predictions/combos/rfqs/{id}/accept`** — Take one live, firm answer to your combo request (`quoteId`): both stakes are locked and the combo opens. Returns the combo.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Parameters
 
 | Name | In | Type | Required | Description |
@@ -22,7 +24,7 @@
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
 | `id` | string | yes |  |
-| `venue` | string | yes |  |
+| `venue` | string | yes | One of: `self` \| `partner` \| `paper`. |
 | `playMoney` | boolean | yes |  |
 | `role` | string | no |  |
 | `contracts` | number | yes |  |
@@ -35,13 +37,13 @@
 | `yourStakeCents` | number | no |  |
 | `legs` | ListVaultMarketPredictionCombosItemLegs[] | yes |  |
 | `legs.marketId` | string | yes |  |
-| `legs.side` | string | yes |  |
+| `legs.side` | string | yes | One of: `no` \| `yes`. |
 | `legs.ticker` | string | no |  |
 | `legs.title` | string | no |  |
 | `legs.probBps` | number | no |  |
-| `legs.outcome` | string | no |  |
+| `legs.outcome` | string | no | One of: `void` \| `no` \| `yes`. |
 | `adjustments` | object[] | yes |  |
-| `status` | string | yes |  |
+| `status` | string | yes | One of: `void` \| `open` \| `won` \| `lost`. |
 | `payoutCents` | number | no |  |
 | `youWon` | boolean | no |  |
 | `settledAt` | string | no |  |
@@ -75,7 +77,7 @@
   "adjustments": [
     {}
   ],
-  "status": "open",
+  "status": "void",
   "payoutCents": 0,
   "youWon": true,
   "settledAt": "string",
@@ -93,6 +95,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -108,6 +112,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -123,6 +129,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -138,6 +146,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -153,6 +163,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -168,6 +180,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

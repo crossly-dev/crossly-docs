@@ -7,6 +7,8 @@
 
 **`POST https://crossly.net/api/v1/vault-markets/predictions/conversions`** — Split ($1 a set buys one Yes in every bucket of an expiry), merge (one Yes in every bucket gives back $1 a set before settlement) or convert (No in one bucket becomes Yes in every other) on a full bucket set. `venue` paper or live. Returns the conversion and the event after it.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -18,9 +20,9 @@
 | `conversion` | object | yes |  |
 | `conversion.id` | string | yes |  |
 | `conversion.eventId` | string | yes |  |
-| `conversion.venue` | string | yes |  |
+| `conversion.venue` | string | yes | One of: `self` \| `partner` \| `paper`. |
 | `conversion.playMoney` | boolean | yes |  |
-| `conversion.kind` | string | yes |  |
+| `conversion.kind` | string | yes | One of: `split` \| `merge` \| `convert`. |
 | `conversion.sets` | number | yes |  |
 | `conversion.fromMarketId` | string | no |  |
 | `conversion.cashCents` | number | yes |  |
@@ -34,15 +36,15 @@
 | `event.eventId` | string | yes |  |
 | `event.expiryDay` | string | yes |  |
 | `event.seriesCode` | string | yes |  |
-| `event.unit` | string | yes |  |
-| `event.venue` | string | yes |  |
+| `event.unit` | string | yes | One of: `points` \| `cents`. |
+| `event.venue` | string | yes | One of: `self` \| `partner` \| `paper`. |
 | `event.playMoney` | boolean | yes |  |
 | `event.bucketSet` | boolean | yes |  |
 | `event.markets` | GetVaultMarketPredictionEventResponseMarkets[] | yes |  |
 | `event.markets.id` | string | yes |  |
 | `event.markets.ticker` | string | yes |  |
 | `event.markets.title` | string | yes |  |
-| `event.markets.shape` | string | yes |  |
+| `event.markets.shape` | string | yes | One of: `range` \| `bucket` \| `close_above` \| `close_below` \| `touch` \| `outperform`. |
 | `event.markets.strike` | number | no |  |
 | `event.markets.strikeLow` | number | no |  |
 | `event.markets.strikeHigh` | number | no |  |
@@ -135,6 +137,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -150,6 +154,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -165,6 +171,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -180,6 +188,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -195,6 +205,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -210,6 +222,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

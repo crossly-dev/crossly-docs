@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/net-profit-and-cogs](https://crossly.net/guides/net-profit-and-cogs)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 Revenue is easy to see on any marketplace. What you actually made is not: a $40 sale can leave you $15 after the marketplace's cut, the label and what you paid for the item. Crossly works out net profit for every sale, on every marketplace, the same way, so you can compare marketplaces fairly and know which items are worth buying again.
 
 ## The formula

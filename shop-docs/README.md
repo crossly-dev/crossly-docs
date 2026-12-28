@@ -38,4 +38,4 @@ Live at **[crossly.net/shop/docs](https://crossly.net/shop/docs)**. Every page b
 
 ## API reference
 
-263 pages: see **[API reference](api-reference/README.md)**.
+371 pages: see **[API reference](api-reference/README.md)**.

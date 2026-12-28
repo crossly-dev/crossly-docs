@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/docs/creator-items](https://crossly.net/docs/creator-items)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 You can build two kinds of things for Crossly World and sell them through ops review: **interactive objects** (an MML document of markup and script that runs in a sandbox and stands in homes and boutiques like furniture), and **decor designs** (procedural meshes that unlock a decor slot). Both can be built on crossly.net, or from your own tools through the creator API described here.
 
 ## Access

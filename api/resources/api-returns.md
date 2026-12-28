@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/docs/api-returns](https://crossly.net/docs/api-returns)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 `/v1/returns` is the physical-goods return workflow: a buyer wants to send something back, you track it through the stages, and when it lands you decide whether to restock, write off, or resell. It's not a financial-refund endpoint — that lives on the order (see [Orders → refund](https://crossly.net/docs/api-orders#issue-a-refund)).
 
 Required scope: `orders:read` for reads, `orders:write` for create / update.

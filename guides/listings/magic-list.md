@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/magic-list](https://crossly.net/guides/magic-list)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 **Magic List** turns a photo into a listing draft. You take a picture of the item (plus a close-up of the tag if it has one), Crossly searches for matching listings on eBay and your connected marketplaces, you confirm which matches are really your item, and Crossly builds the listing form from them, with a price suggestion based on what those matches sell for.
 
 It suits one-off items you don't want to type up from scratch: clothing, shoes, collectibles, homeware. If the item is already in Crossly's catalogue, [Market listing](https://crossly.net/guides/market-listing) is faster. If you have a pile of items, use [Bulk market listing](https://crossly.net/guides/bulk-market-listing).
@@ -23,6 +25,9 @@ Click **Upload Photo** or **Take Photo** (on a phone). You can add up to 4 photo
 ::step{title="Add a hint (optional)"}
 Under **Add a hint (optional)**, type anything that helps tell your exact version apart, such as a year, edition, colourway or "graded PSA 9". A photo alone can't always tell a rare or chase variant from the base version.
 ::
+::step{title="Choose how matches are picked"}
+Next to **Scan**, **Matching** sets how Crossly treats this scan's matches: **Suggest, I confirm** (Crossly pre-marks the matches it would pick and you confirm each one), **Automatic** (Crossly picks the matches it is sure of and saves a draft, never published and always undoable) or **Off** (you swipe every match yourself). Your last choice is remembered for the next scan.
+::
 ::step{title="Scan"}
 Click **Scan**. Crossly searches eBay by image and your connected marketplaces by text, then shows what it found. If you already have something similar in Crossly, you'll see **You may already have this listed**, with **View listing**, **View inventory** or **Continue with Magic List anyway**.
 ::
@@ -36,6 +41,10 @@ Crossly fills **Your listing price** with the median price of the matches it sho
 In **How should we fill this draft?**, tick the marketplaces under **List this on** (pick at least one), then choose **Use AI** or **Basic fill**. Crossly opens the regular listing form with everything filled in. Review it, then publish as normal. See [Crossposting](https://crossly.net/guides/crossposting).
 ::
 :::
+
+## Start from a store link
+
+Bought something new from a store? Instead of photographing it, paste the product's link from the retailer (Target, Walmart, Amazon, Best Buy, LEGO, Sephora, any Shopify brand store and hundreds more). Crossly drafts a ready-to-crosslist listing from the store's photos and details, which you review, add your own photos to and post to every connected marketplace. See [Reverse sourcing](https://crossly.net/guides/reverse-sourcing), which also shows how to check the resale price before you buy.
 
 ## The results form, field by field
 
@@ -62,7 +71,7 @@ In **How should we fill this draft?**, tick the marketplaces under **List this o
 | Brand, colour, size, condition, category | Worked out for each marketplace | Taken from the matches |
 | Per-marketplace tailoring | Hashtags, keywords, item specifics | None |
 
-**Use AI** needs an AI provider in **Settings → AI**. Crossly's AI features run on your own AI provider key, so the cost of each call goes to your provider account. Without a key you'll see "No AI provider configured — set one up to enable the AI option," and **Basic fill** still works. See [AI listing tools](https://crossly.net/guides/ai-listing-tools) for setup.
+**Use AI** needs an AI provider: click **Connect AI provider** in **Settings → Integrations**. Crossly's AI features run on your own AI provider key, so the cost of each call goes to your provider account. Without a key you'll see "No AI provider configured — set one up to enable the AI option," and **Basic fill** still works. See [AI listing tools](https://crossly.net/guides/ai-listing-tools) for setup.
 
 Only tick the marketplaces you'll really list on. Each one adds a category lookup and, with AI on, more AI usage.
 
@@ -108,7 +117,7 @@ Your last scans appear under **Recent scans** on the Magic List page. Opening on
 
 :::expandablegroup
 :::expandable{title="Do I need an AI key to use Magic List?"}
-No. The scan, matches, price suggestion and **Basic fill** work without one. **Use AI**, photo reading and **Search again with AI vision** need an AI provider in **Settings → AI**.
+No. The scan, matches, price suggestion and **Basic fill** work without one. **Use AI**, photo reading and **Search again with AI vision** need an AI provider under **AI providers** in **Settings → Integrations**.
 :::
 
 :::expandable{title="Does Magic List publish anything automatically?"}

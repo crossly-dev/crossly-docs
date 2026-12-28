@@ -3,11 +3,13 @@
 
 > Read this page on crossly.net: **[crossly.net/docs/api-imports](https://crossly.net/docs/api-imports)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 `/v1/imports` is how you backfill. Pointed at a newly-connected platform, it walks every active listing on that account, dedupes against what you already have, and inserts matching `inventory_items`, `listings`, and `platform_listings` rows. Backs the [bulk-import flow](https://crossly.net/guides/inventory-bulk-import) in the dashboard.
 
 The endpoint is **asynchronous**. `POST /v1/imports` returns `202 Accepted` with an import job ID. The actual fetch runs in the background on Crossly's servers. Poll `GET /v1/imports/{id}` until `status: 'completed'` (or `'failed'`).
 
-Required scope: `inventory:write` for start, `inventory:read` for the list and get endpoints.
+Required scope: `inventory:write` to start an import (and for the competitor CSV import), `inventory:read` for the list, get and sites endpoints.
 
 ## Import job resource
 
@@ -25,6 +27,11 @@ Required scope: `inventory:write` for start, `inventory:read` for the list and g
 | `startedAt` | ISO 8601 \| null | When the worker picked up the job. |
 | `finishedAt` | ISO 8601 \| null | Set on terminal state. |
 | `createdAt` | ISO 8601 | When the job was enqueued. |
+| `filters` | object \| null | What the job was narrowed to, e.g. `{ marketplaces: ["EBAY_GB"] }`. |
+| `listOnCrossly` | boolean | The job also lists what it imports on Crossly's own marketplace. |
+| `crosslyListedAt` | ISO 8601 \| null | When that listing step ran. |
+
+Rows also carry `userId`, `batchId` and the dashboard-only options `includeInactive`, `mergeIntoExistingListing` and `mergeIntoExistingInventory` (always `false` for a `/v1` import).
 
 ## Start an import
 
@@ -62,7 +69,7 @@ curl -X POST https://crossly.net/api/v1/imports \
 }
 ```
 
-A `400 import_failed` lands when the import can't be started — most commonly for unknown platform IDs. Problems found once the job is running (for example an expired cookie-platform session) surface as a `failed` status with `lastError` explaining the next step.
+An unknown platform ID answers `400 import_failed`; any other failure to start answers `500 import_failed` (try again in a minute). Problems found once the job is running (for example an expired cookie-platform session) surface as a `failed` status with `lastError` explaining the next step.
 
 ## Poll for completion
 
@@ -130,10 +137,11 @@ curl -sS https://crossly.net/api/v1/imports \
 
 ```json
 {
-  "jobs": [
+  "data": [
     {
       "id": "f7e8d9c0-b1a2-3456-7890-1234567890ab",
       "platform": "poshmark",
+      "importMode": "both",
       "status": "completed",
       "totalCount": 248,
       "importedCount": 243,
@@ -146,11 +154,41 @@ curl -sS https://crossly.net/api/v1/imports \
 }
 ```
 
+Each row is a full [import job](#import-job-resource) (trimmed here).
+
+## eBay sites
+
+```
+GET /api/v1/imports/sites?platform=ebay
+```
+
+Which sites the account's listings are on, with counts, so you can choose what to pass as `marketplaces`. `platform` defaults to `ebay`. Answers `{ "data": … }`.
+
+## Switch from another crosslister
+
+```
+POST /api/v1/imports/competitor
+Content-Type: application/json
+Idempotency-Key: <uuid>
+```
+
+Imports a CSV exported from Vendoo, List Perfectly, Crosslist, Nifty or PrimeLister. Body:
+
+| Field | Required | Notes |
+| --- | --- | --- |
+| `csv` | yes | The export file's text, header row included (up to 8 MB). |
+| `tool` | no | `vendoo`, `list_perfectly`, `crosslist`, `nifty` or `primelister`. Omit to read it from the header; a file that names no tool answers `400 tool_unknown`. |
+| `dryRun` | no | `true` previews without writing anything. |
+
+Each row comes back as `will_create`, `will_merge` (its SKU is already on file), `already_in` (its marketplace link is already one of your listings), `over_limit` or `problem`. Marketplace links in the file become already-listed records, never relists. The response carries `tool`, `toolName`, `detected`, `dryRun`, `totalRows`, `rowsNotRead` (rows past `maxRows` — split the file), `counts` per row state, `linksRegistered`, `listingsCreated`, `capacity`, `columns` (`mapped`, `linkHeaders`, `unmapped`), `rows` and `maxRows`. Unlike `POST /v1/imports`, it runs synchronously and answers `200`.
+
 ## How completion gets signaled
 
 **Poll** `GET /v1/imports/{id}` every 5–10 seconds until `status` is `completed` or `failed`. Cheap and reliable; the dashboard does the same. There is no import-completed webhook event: the dashboard's live updates (`JOB_UPDATE` over its WebSocket) are not part of the v1 surface.
 
 ## SDK
+
+`crossly.imports` has `start`, `get`, `list`, `sites` and `competitor` (a `mode` passed to `start` is ignored, as above). In MCP: `start_import`, `get_import`, `list_imports`, `list_import_sites` and `import_competitor_csv`.
 
 ```ts
 import { createClient } from '@crossly/sdk';

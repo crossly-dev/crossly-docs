@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/vault-markets/profiles/{handle}`** — Someone's public vault: each market's weight (bps of the marked value), followers, whether you follow, their recent buys (no prices).
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Parameters
 
 | Name | In | Type | Required | Description |
@@ -31,11 +33,11 @@
 | `holdings.label` | string | no |  |
 | `holdings.imageUrl` | string | no |  |
 | `holdings.weightBps` | number | no |  |
-| `holdings.quality` | string | yes |  |
+| `holdings.quality` | string | yes | One of: `none` \| `C` \| `A` \| `B`. |
 | `followers` | number | yes |  |
 | `following` | boolean | yes |  |
 | `isMe` | boolean | yes |  |
-| `recentBuys` | ListVaultMarketFeedItem[] | yes |  |
+| `recentBuys` | GetVaultMarketProfileByHandleResponseOneOfRecentBuys[] | yes |  |
 | `recentBuys.id` | string | yes |  |
 | `recentBuys.at` | string | yes |  |
 | `recentBuys.bookKey` | string | yes |  |
@@ -44,7 +46,7 @@
 | `recentBuys.imageUrl` | string | no |  |
 | `recentBuys.mark` | object | yes |  |
 | `recentBuys.mark.cents` | number | no |  |
-| `recentBuys.mark.quality` | string | yes |  |
+| `recentBuys.mark.quality` | string | yes | One of: `none` \| `C` \| `A` \| `B`. |
 | `recentBuys.mark.asOf` | string | no |  |
 | `recentBuys.buyHref` | string | yes |  |
 | `displayName` | string | yes |  |
@@ -101,6 +103,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -116,6 +120,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -131,6 +137,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -146,6 +154,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -161,6 +171,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -176,6 +188,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

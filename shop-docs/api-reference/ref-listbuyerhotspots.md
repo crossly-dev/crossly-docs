@@ -7,6 +7,15 @@
 
 **`GET https://crossly.net/api/v1/buyer/hotspots`** — Shop-the-look tags on a story or lookbook photo: each tagged listing and where it sits on the image (x, y as fractions).
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/shop/docs/llms.txt](https://crossly.net/shop/docs/llms.txt).
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| `targetType` | query | string | yes |  |
+| `targetId` | query | string | yes |  |
+
 ### Responses
 
 **200** — OK
@@ -68,6 +77,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -83,6 +94,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -98,6 +111,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -113,6 +128,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -128,6 +145,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -143,6 +162,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -154,14 +175,14 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
 **cURL**
 
 ```curl
-curl -X GET "https://crossly.net/api/v1/buyer/hotspots" \
+curl -X GET "https://crossly.net/api/v1/buyer/hotspots?targetType=story&targetId=<targetId>" \
   -H "Authorization: Bearer $CROSSLY_API_KEY"
 ```
 
 **TypeScript**
 
 ```typescript
-const res = await fetch('https://crossly.net/api/v1/buyer/hotspots', {
+const res = await fetch('https://crossly.net/api/v1/buyer/hotspots?targetType=story&targetId=<targetId>', {
   method: 'GET',
   headers: {
     'Authorization': 'Bearer $CROSSLY_API_KEY',
@@ -177,7 +198,7 @@ import requests
 
 res = requests.request(
     "GET",
-    "https://crossly.net/api/v1/buyer/hotspots",
+    "https://crossly.net/api/v1/buyer/hotspots?targetType=story&targetId=<targetId>",
     headers={
     "Authorization": "Bearer $CROSSLY_API_KEY",
     },
@@ -197,7 +218,7 @@ import (
 )
 
 func main() {
-	req, _ := http.NewRequest("GET", "https://crossly.net/api/v1/buyer/hotspots", nil)
+	req, _ := http.NewRequest("GET", "https://crossly.net/api/v1/buyer/hotspots?targetType=story&targetId=<targetId>", nil)
 	req.Header.Set("Authorization", "Bearer $CROSSLY_API_KEY")
 	res, _ := http.DefaultClient.Do(req)
 	defer res.Body.Close()
@@ -211,7 +232,7 @@ func main() {
 ```php
 <?php
 $ch = curl_init();
-curl_setopt($ch, CURLOPT_URL, 'https://crossly.net/api/v1/buyer/hotspots');
+curl_setopt($ch, CURLOPT_URL, 'https://crossly.net/api/v1/buyer/hotspots?targetType=story&targetId=<targetId>');
 curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'GET');
 curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
 curl_setopt($ch, CURLOPT_HTTPHEADER, ['Authorization: Bearer $CROSSLY_API_KEY']);
@@ -226,7 +247,7 @@ echo $response;
 require 'net/http'
 require 'uri'
 
-uri = URI('https://crossly.net/api/v1/buyer/hotspots')
+uri = URI('https://crossly.net/api/v1/buyer/hotspots?targetType=story&targetId=<targetId>')
 req = Net::HTTP::Get.new(uri)
 req['Authorization'] = 'Bearer $CROSSLY_API_KEY'
 res = Net::HTTP.start(uri.hostname, uri.port, use_ssl: uri.scheme == 'https') do |http|
@@ -244,7 +265,7 @@ import java.net.http.HttpRequest.BodyPublishers;
 
 HttpClient client = HttpClient.newHttpClient();
 HttpRequest request = HttpRequest.newBuilder()
-    .uri(URI.create("https://crossly.net/api/v1/buyer/hotspots"))
+    .uri(URI.create("https://crossly.net/api/v1/buyer/hotspots?targetType=story&targetId=<targetId>"))
     .header("Authorization", "Bearer $CROSSLY_API_KEY")
     .GET()
     .build();

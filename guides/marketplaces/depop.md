@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/depop](https://crossly.net/guides/depop)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 Depop is a fashion resale app popular with younger buyers, strong for vintage, streetwear and Y2K. Listings are photo-led, buyers message a lot, and Depop runs separate sites by country.
 
 Depop is **live** in Crossly and connects through the Crossly browser extension with your own Depop login. Once connected, publishing, edits, delisting and sale checks run on Crossly's servers.

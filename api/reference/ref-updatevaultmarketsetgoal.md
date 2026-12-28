@@ -7,6 +7,8 @@
 
 **`PATCH https://crossly.net/api/v1/vault-markets/set-goals/{id}`** — Change what a piece must be to count (condition, grade mode, grade). Refused while a basket bid works: cancel it first.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Parameters
 
 | Name | In | Type | Required | Description |
@@ -21,13 +23,6 @@ Fields: as for `200` of `POST /v1/vault-markets/set-goals`.
 
 ```json
 {
-  "id": "string",
-  "createdAt": "string",
-  "status": "active",
-  "category": "string",
-  "total": 0,
-  "title": "string",
-  "completedAt": "string",
   "options": {
     "conditions": [
       "string"
@@ -36,16 +31,24 @@ Fields: as for `200` of `POST /v1/vault-markets/set-goals`.
       "string"
     ]
   },
-  "href": "string",
-  "brandSlug": "string",
+  "status": "active",
+  "id": "string",
+  "createdAt": "string",
+  "category": "string",
+  "title": "string",
   "target": {
     "text": "string",
     "condition": "string",
     "gradeMode": "any",
     "gradeKey": "string"
   },
-  "held": 0,
+  "completedAt": "string",
+  "total": 0,
+  "href": "string",
+  "brandSlug": "string",
   "progress": "string",
+  "missing": 0,
+  "held": 0,
   "modelSlug": "string",
   "basket": {
     "id": "string",
@@ -101,7 +104,6 @@ Fields: as for `200` of `POST /v1/vault-markets/set-goals`.
       "imageUrl": "string"
     }
   ],
-  "missing": 0,
   "complete": true,
   "setFound": true,
   "priced": 0,
@@ -120,6 +122,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -135,6 +139,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -150,6 +156,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -165,6 +173,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -180,6 +190,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -195,6 +207,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

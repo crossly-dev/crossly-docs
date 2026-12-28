@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/buyer/size-memory/sizes`** — The sizes learned from what you bought and kept, by kind of item (shoes, tops, bottoms, dresses, outerwear) and department.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/shop/docs/llms.txt](https://crossly.net/shop/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -16,8 +18,8 @@
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
 | `data` | ListBuyerSizeMemorySizesItem[] | yes | The rows. |
-| `data.domain` | string | yes |  |
-| `data.department` | string | no |  |
+| `data.domain` | string | yes | One of: `outerwear` \| `shoes` \| `dresses` \| `bottoms` \| `tops`. |
+| `data.department` | string | no | One of: `unisex` \| `men` \| `women` \| `kids`. |
 | `data.size` | string | yes |  |
 | `data.basis` | number | yes |  |
 | `pagination` | object | no | Present only when the endpoint pages. Absent — not null — when it returns everything. |
@@ -58,6 +60,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -73,6 +77,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -88,6 +94,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -103,6 +111,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -118,6 +128,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -133,6 +145,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

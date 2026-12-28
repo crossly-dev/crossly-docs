@@ -3,19 +3,22 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/api-platforms](https://crossly.net/guides/api-platforms)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 Most marketplaces Crossly supports publish an official API for sellers' tools. Crossly connects to those directly from its servers, so there's no browser extension involved, and Crossly never sees your marketplace password. This page explains how those connections work and what's worth knowing about each one. The marketplaces without a seller API (Poshmark, Mercari, Depop and the rest) are covered in [Browser-connected marketplaces](https://crossly.net/guides/cookie-platforms).
 
 ## Connecting
 
 Everything starts in **Settings → Platforms**. Depending on the marketplace, the card offers one of these:
 
-- **Connect** (sign in with the marketplace). You're sent to the marketplace's own sign-in and consent page, approve Crossly, and come back to Crossly with the card showing **Connected**. eBay, Shopify, Bonanza, Discogs, Allegro, Trade Me, eBid and Google Shopping work this way, as do Etsy, Amazon, TikTok Shop, Instagram Shop, Wix Stores and StockX once they're open to you.
-- **Connect** (paste a key). A dialog asks for an API key, token or store address you create in the marketplace's own seller settings: Reverb, BigCommerce, WooCommerce, Squarespace, Square, GoDaddy, TCGplayer, Mana Pool, Cardmarket, BrickLink, Brick Owl, OnBuy, Kaufland, Alias, POIZON, Walmart, CardNexus and Lightspeed X-Series. Some of these dialogs also show a sign-in button once the marketplace has approved Crossly's app; either way works.
-- **Request** (the card says **By request**). The marketplace hasn't opened self-serve access for Crossly yet. Click **Request**, then **Request access**, and the team gets back to you within one business day. For Etsy you can skip the wait with **Use my own app**: register an app on Etsy for your own shop, paste its **App ID / client ID** and **App secret**, then click **Connect**. The same link shows on TikTok Shop, Instagram Shop, Wix Stores and Amazon but doesn't open access there for now; request it and click **Connect** once the card offers it.
+- **Connect** (sign in with the marketplace). You're sent to the marketplace's own sign-in and consent page, approve Crossly, and come back to Crossly with the card showing **Connected**. eBay, Shopify, Bonanza, Discogs and Wix Stores work this way.
+- **Connect** (paste a key). A dialog asks for an API key, token or store address you create in the marketplace's own seller settings: Reverb, BigCommerce, WooCommerce, Squarespace, Square, GoDaddy, Mana Pool, Cardmarket, BrickLink, Brick Owl, OnBuy, Kaufland, Alias, POIZON, CardNexus and Lightspeed X-Series. Some of these dialogs also show a sign-in button once the marketplace has approved Crossly's app; either way works.
+- **Connect with your own app**. The marketplace needs a developer app Crossly isn't approved for yet: Etsy, StockX, TikTok Shop, Instagram Shop, Amazon, Google Shopping, Allegro, Trade Me, eBid and Lightspeed R-Series take your own developer app (its id and secret, plus StockX's API key or TikTok's Service ID), TCGplayer and Walmart your own seller API keys. You get the full integration on your app. When Crossly's app is approved, the card switches to **Connect**.
+- **Coming soon**. Crossly can't connect the marketplace yet (only Curtsy today), so there is no connect button.
 
 After the first connection Crossly asks **How far back should we import?** (**None**, **30 days**, **90 days**, **1 year** or **All time**) and brings in your active listings too, so it knows what to delist when something sells elsewhere.
 
-**More than one account or store?** Once a marketplace is connected, its card shows **Add Account**. On eBay, Crossly forces eBay's login screen so you can sign in as the other account rather than being waved through as the first.
+**More than one account or store?** Once a marketplace is connected, its card shows **Add account**. On eBay, Crossly forces eBay's login screen so you can sign in as the other account rather than being waved through as the first.
 
 :::hint{style="warning" title="One marketplace account, one Crossly account"}
 The same marketplace account can be linked to only one Crossly account at a time. To give staff access, use [Teams and VAs](https://crossly.net/guides/teams-and-vas) instead of connecting the account twice.

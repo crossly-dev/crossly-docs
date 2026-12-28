@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/auto-delist](https://crossly.net/guides/auto-delist)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 If the same item is listed on five marketplaces, the moment it sells on one of them the other four are a problem: another buyer can pay for something you no longer have. Auto-delist is Crossly's answer. As soon as a sale is recorded, Crossly ends the item's other listings for you, on every marketplace, without you opening any of them.
 
 Auto-delist is always on. There is no switch to turn it off, because an item that has sold should never stay buyable.
@@ -72,12 +74,12 @@ If a sale arrives for a listing Crossly didn't recognise, Crossly records it as 
 
 ## When stock comes back
 
-If you restock an item that sold out (for example a return goes back on the shelf, or you add quantity), eBay, Etsy, Shopify and Whatnot listings come back in place automatically. Other marketplaces need a new listing. With **Settings → Channels → Republish automatically** on (the default), Crossly relists it on the marketplaces it sold out on by itself. Turn it off and Crossly asks first: a **Back in stock** card on the item's page offers **Republish**; tick the marketplaces you want (**Select all** is there too) and confirm, or **Dismiss** it. Listings you ended yourself are never republished automatically; they show on that card instead.
+If you restock an item that sold out (for example a return goes back on the shelf, or you add quantity), eBay, Etsy, Shopify and Whatnot listings come back in place automatically. Other marketplaces need a new listing. With **Republish automatically when stock returns** on for an account (the default; it's in the account's settings on **Settings → Platforms**), Crossly relists it there by itself. Turn it off and Crossly asks first: **Inventory** shows **Waiting for you (N)** with **Review**, and a **Back in stock** card on the item's page offers **Republish**; tick the marketplaces you want (**Select all** is there too) and confirm, or **Dismiss** it. Listings you ended yourself are never republished automatically; they show on that card instead.
 
 ## Related settings
 
-- **Settings → Listings & inventory → Delete listings with their inventory item**: when you delete an inventory item, Crossly offers to end its live listings on every marketplace first. Off by default; the delete always asks you to confirm and shows how many listings will end on each marketplace.
-- **Settings → Listings & inventory → Auto-bump after sales**: see [Smart actions](https://crossly.net/guides/smart-actions).
+- **Settings → Detected events → Delete listings with their inventory item**: when you delete an inventory item, Crossly offers to end its live listings on every marketplace first. Off by default; the delete always asks you to confirm and shows how many listings will end on each marketplace.
+- **Automations → Templates → After a sale, bump similar brand+category listings**: see [Smart actions](https://crossly.net/guides/smart-actions).
 
 ## FAQ
 

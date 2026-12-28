@@ -7,11 +7,29 @@
 
 **`POST https://crossly.net/api/v1/vault-markets/grade-to-vault/{id}/list`** — Confirm the price for the grade the unit came back with (`confirm: true`, `gradeKey` must match the unit). Pre-trade risk, the price band and the ID line apply, then one shelf ask is placed on the Crossly order book.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Parameters
 
 | Name | In | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | `id` | path | string | yes |  |
+
+### Request body (`application/json`)
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `priceCents` | number | yes |  |
+| `gradeKey` | string | yes |  |
+| `confirm` | boolean | yes |  |
+
+```json
+{
+  "priceCents": 0,
+  "gradeKey": "string",
+  "confirm": true
+}
+```
 
 ### Responses
 
@@ -97,6 +115,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -112,6 +132,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -127,6 +149,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -142,6 +166,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -157,6 +183,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -172,6 +200,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -184,7 +214,9 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
 
 ```curl
 curl -X POST "https://crossly.net/api/v1/vault-markets/grade-to-vault/{id}/list" \
-  -H "Authorization: Bearer $CROSSLY_API_KEY"
+  -H "Authorization: Bearer $CROSSLY_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"priceCents":0,"gradeKey":"string","confirm":true}'
 ```
 
 **TypeScript**
@@ -194,7 +226,9 @@ const res = await fetch('https://crossly.net/api/v1/vault-markets/grade-to-vault
   method: 'POST',
   headers: {
     'Authorization': 'Bearer $CROSSLY_API_KEY',
+    'Content-Type': 'application/json',
   },
+  body: JSON.stringify({"priceCents":0,"gradeKey":"string","confirm":true}),
 });
 const data = await res.json();
 ```
@@ -209,7 +243,9 @@ res = requests.request(
     "https://crossly.net/api/v1/vault-markets/grade-to-vault/{id}/list",
     headers={
     "Authorization": "Bearer $CROSSLY_API_KEY",
+    "Content-Type": "application/json",
     },
+    json={"priceCents": 0, "gradeKey": "string", "confirm": True},
 )
 data = res.json()
 ```
@@ -223,11 +259,13 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"strings"
 )
 
 func main() {
-	req, _ := http.NewRequest("POST", "https://crossly.net/api/v1/vault-markets/grade-to-vault/{id}/list", nil)
+	req, _ := http.NewRequest("POST", "https://crossly.net/api/v1/vault-markets/grade-to-vault/{id}/list", strings.NewReader(`{"priceCents":0,"gradeKey":"string","confirm":true}`))
 	req.Header.Set("Authorization", "Bearer $CROSSLY_API_KEY")
+	req.Header.Set("Content-Type", "application/json")
 	res, _ := http.DefaultClient.Do(req)
 	defer res.Body.Close()
 	body, _ := io.ReadAll(res.Body)
@@ -243,7 +281,8 @@ $ch = curl_init();
 curl_setopt($ch, CURLOPT_URL, 'https://crossly.net/api/v1/vault-markets/grade-to-vault/{id}/list');
 curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'POST');
 curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-curl_setopt($ch, CURLOPT_HTTPHEADER, ['Authorization: Bearer $CROSSLY_API_KEY']);
+curl_setopt($ch, CURLOPT_HTTPHEADER, ['Authorization: Bearer $CROSSLY_API_KEY', 'Content-Type: application/json']);
+curl_setopt($ch, CURLOPT_POSTFIELDS, '{"priceCents":0,"gradeKey":"string","confirm":true}');
 $response = curl_exec($ch);
 curl_close($ch);
 echo $response;
@@ -258,6 +297,8 @@ require 'uri'
 uri = URI('https://crossly.net/api/v1/vault-markets/grade-to-vault/{id}/list')
 req = Net::HTTP::Post.new(uri)
 req['Authorization'] = 'Bearer $CROSSLY_API_KEY'
+req['Content-Type'] = 'application/json'
+req.body = '{"priceCents":0,"gradeKey":"string","confirm":true}'
 res = Net::HTTP.start(uri.hostname, uri.port, use_ssl: uri.scheme == 'https') do |http|
   http.request(req)
 end
@@ -275,7 +316,8 @@ HttpClient client = HttpClient.newHttpClient();
 HttpRequest request = HttpRequest.newBuilder()
     .uri(URI.create("https://crossly.net/api/v1/vault-markets/grade-to-vault/{id}/list"))
     .header("Authorization", "Bearer $CROSSLY_API_KEY")
-    .method("POST", BodyPublishers.noBody())
+    .header("Content-Type", "application/json")
+    .method("POST", BodyPublishers.ofString("{\"priceCents\":0,\"gradeKey\":\"string\",\"confirm\":true}"))
     .build();
 HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
 System.out.println(response.body());

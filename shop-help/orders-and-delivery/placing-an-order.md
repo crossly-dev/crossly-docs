@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/shop/help/placing-an-order](https://crossly.net/shop/help/placing-an-order)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/shop/help/llms.txt](https://crossly.net/shop/help/llms.txt).
+
 Crossly Shop is a marketplace: every item is sold by an independent seller. You can fill one cart from as many sellers as you like and pay once.
 
 ## Your cart

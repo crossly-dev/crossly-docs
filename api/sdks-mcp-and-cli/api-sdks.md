@@ -3,18 +3,20 @@
 
 > Read this page on crossly.net: **[crossly.net/docs/api-sdks](https://crossly.net/docs/api-sdks)**, the always-current version.
 
-Every surface is generated from the same registry, so the SDK method, the MCP tool, the CLI command and the REST operation for one action can never disagree. A `crossly_pat_test_…` token sends every tool below to the [sandbox](https://crossly.net/docs/api-sandbox) automatically; a `live` one to crossly.net.
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
+Every surface is generated from the same registry, so the SDK method, the MCP tool, the CLI command and the REST operation for one action can never disagree. Live and test tokens both go to `https://crossly.net/api`; a `crossly_pat_test_…` token acts on its [sandbox seller](https://crossly.net/docs/api-app-sandbox) only.
 
 | Surface | Count |
 | --- | --- |
-| Seller API operations (`/v1`) | 2,304 |
-| Buyer API operations (`/v1/buyer`) | 295 |
-| Scopes | 102 (72 seller, 27 buyer, 3 first-party) |
-| Webhook events | 68, with verifiers in 12 languages |
-| MCP tools (`@crossly/mcp` / `@crossly/buyer-mcp`) | 2,346 / 59 |
-| CLI commands (`crossly` / `crossly-buyer`) | 2,346 in 226 groups / 59 |
+| Seller API operations (`/v1`) | 3,381 |
+| Buyer API operations (`/v1/buyer`) | 364 |
+| Scopes | 119 (85 seller, 30 buyer, 4 first-party) |
+| Webhook events | 269, with verifiers in 12 languages |
+| MCP tools (`@crossly/mcp` / `@crossly/buyer-mcp`) | 3,356 / 206 |
+| CLI commands (`crossly` / `crossly-buyer`) | 3,356 in 324 groups / 206 |
 | Generated SDK languages | 12 |
-| Marketplaces | 43 |
+| Marketplaces | 44 |
 
 ## TypeScript SDK
 
@@ -41,17 +43,17 @@ Building for shoppers instead? `@crossly/buyer-sdk` is a separate client for a s
 
 ## MCP servers
 
-`@crossly/mcp` gives Claude, Cursor or any MCP client 2,346 seller tools, and `@crossly/buyer-mcp` 59 buyer tools. The token's scopes decide what the agent can do.
+`@crossly/mcp` gives Claude, Cursor or any MCP client 3,356 seller tools, and `@crossly/buyer-mcp` 206 buyer tools. The token's scopes decide what the agent can do.
 
 ```bash
-crossly mcp install    # detects Claude / Cursor / Claude Code, mints a scoped token, writes the config
+crossly mcp install    # detects Claude / Cursor / Claude Code, gets a scoped PAT, writes the config
 ```
 
 Set-up by hand, what an agent can and cannot do, and the confirm step for destructive actions: [MCP servers](https://crossly.net/docs/mcp-agent).
 
 ## CLI
 
-`crossly` has 2,346 commands in 226 groups, one per MCP tool, plus `login` (browser PKCE or `--device`), `logs -f`, `dev --forward` for webhooks and `mcp install`. `crossly-buyer` covers the buyer API with 59 commands. See [Command line](https://crossly.net/docs/api-cli).
+`crossly` has 3,356 commands in 324 groups, one per MCP tool, plus `login` (browser PKCE or `--device`), `logs -f`, `dev --forward` for webhooks and `mcp install`. `crossly-buyer` covers the buyer API with 206 commands. See [Command line](https://crossly.net/docs/api-cli).
 
 ## Embed
 
@@ -62,7 +64,7 @@ Custom elements for any website, authenticated by a publishable key that can onl
 <crossly-catalog pk="crossly_pk_live_…" limit="24"></crossly-catalog>
 ```
 
-Mint the key with `POST /v1/embeds/keys`. Publishable keys are described with the other credentials in [Authentication](https://crossly.net/docs/api-authentication).
+Create the key in [Settings → API & developers → Embed keys](https://crossly.net/settings/api/embeds): give it a label and the domains allowed to use it (empty = any site), then copy the key or the ready-made snippet. A key belongs to the store that was selected when you created it and shows that store's listings only; revoke it there too. From a script, the same keys are `GET`/`POST /v1/embeds/keys` and `DELETE /v1/embeds/keys/{id}` (send `X-Storefront-Id` to pick a store). On EmDash, the [Crossly EmDash plugin](https://github.com/crossly-dev/crossly-emdash) takes just the key. Publishable keys are described with the other credentials in [Authentication](https://crossly.net/docs/api-authentication).
 
 ## Generated SDKs
 
@@ -87,8 +89,8 @@ Mint the key with `POST /v1/embeds/keys`. Publishable keys are described with th
 
 | Spec | Operations |
 | --- | --- |
-| [Seller OpenAPI](https://crossly.net/openapi/seller.json) (3.0.3) | 2,304 |
-| [Buyer OpenAPI](https://crossly.net/openapi/buyer.json) (3.0.3) | 295 |
+| [Seller OpenAPI](https://crossly.net/openapi/seller.json) (3.0.3) | 3,381 |
+| [Buyer OpenAPI](https://crossly.net/openapi/buyer.json) (3.0.3) | 364 |
 
 Browse them as the [Seller API reference](https://crossly.net/docs/ref-crossly-seller-api) and the [buyer API reference](https://crossly.net/shop/docs/ref-crossly-buyer-api); what changed in each release is in the [API changelog](https://crossly.net/docs/api-changelog).
 

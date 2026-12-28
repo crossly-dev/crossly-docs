@@ -3,9 +3,11 @@
 
 > Read this page on crossly.net: **[crossly.net/shop/docs/scopes](https://crossly.net/shop/docs/scopes)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/shop/docs/llms.txt](https://crossly.net/shop/docs/llms.txt).
+
 Buyer scopes are deliberately fine-grained. An app that reads what someone bought has no automatic business knowing what they earned in cashback, and an app that manages a cart has no business paying for it. Ask for the smallest set your feature needs; the consent screen lists each one, and shoppers notice. The tables below are the consent screen's own words, generated from the scope registry it reads.
 
-There are 27 of them, and every one starts with `buyer:`. That prefix is how Crossly classifies a scope as a shopping permission rather than a store permission.
+There are 30 of them, and every one starts with `buyer:`. That prefix is how Crossly classifies a scope as a shopping permission rather than a store permission.
 
 ## Reading
 
@@ -19,13 +21,17 @@ There are 27 of them, and every one starts with `buyer:`. That prefix is how Cro
 | `buyer:activity:read` | Read back what you compared, what we now have in stock that you had looked for, and the shopping profile derived from it. |
 | `buyer:catalog:read` | Search listings, read an item and check whether it is still in stock. Public information about other people’s shops — nothing about you, and nothing only you can see. |
 | `buyer:monitors:read` | List the searches you are watching and what they have matched. |
+| `buyer:home:read` | Your home: who may come in, its look and layout, your co-builders, your guestbook and what you could place. |
 | `buyer:giftcards:read` | The gift cards you bought (status and delivery — never another person’s code) and the gift card credit on your account, with when it expires. |
 | `buyer:payment-methods:read` | See the cards you saved on Crossly: brand, last 4 digits, expiry and which is your default. Never the card number. |
+| `buyer:wallet:read` | See the discounts the NFTs in your linked wallets and Crossly wallet unlock at Crossly shops: the collection, the shop and the percent off. Never your keys, and spends nothing. |
 | `buyer:offers:read` | See the offers you have made, what sellers countered, and which accepted offers are waiting for you to pay. |
 | `buyer:auctions:read` | See the auctions you are bidding in, have won or lost, your maximum bids, and an auction’s anonymised bid history. |
 | `buyer:follows:read` | List the sellers you follow and how many new listings each has put up since you last looked. |
 
 Your vault holdings and their value are part of what you bought, so they ride `buyer:orders:read`. Vault indexes are market data and need `buyer:catalog:read`.
+
+The discounts your NFTs unlock (`GET /api/v1/buyer/wallet/perks`) have their own grant, `buyer:wallet:read`: an app that reads your orders has no automatic business knowing which collections your wallets hold.
 
 ## Acting
 
@@ -37,6 +43,7 @@ Your vault holdings and their value are part of what you bought, so they ride `b
 | `buyer:cashback:write` | Start a cashback click at a store on your behalf. Pays into YOUR balance and nowhere else, and cannot spend or withdraw anything. |
 | `buyer:activity:write` | Remember the items you compare while shopping: the product identifier, the store domain and its price. Never the page address or its contents. The link to you is dropped after 180 days. |
 | `buyer:monitors:write` | Create and delete saved searches that notify you when something lists, drops in price or comes back in stock. Spends nothing. |
+| `buyer:home:write` | Change who may come in and how your home looks, arrange it with what you own, choose co-builders from your friends and hide guestbook lines. Spends nothing. |
 | `buyer:agent:write` | Start and continue conversations with your Crossly shopping agent: it finds real listings for what you describe and refines them as you critique. Anything it does for you (saving, carting, offers, buying) needs that action’s own permission too. Spends nothing by itself. |
 | `buyer:giftcards:write` | Start a gift card purchase (you still confirm the payment) and redeem gift card codes into your own Crossly balance. |
 | `buyer:payment-methods:write` | Choose which of your saved cards is the default. Cannot add a card, and spends nothing. |

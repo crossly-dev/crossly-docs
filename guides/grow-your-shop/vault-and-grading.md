@@ -3,11 +3,14 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/vault-and-grading](https://crossly.net/guides/vault-and-grading)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 Crossly Market is an order book, like a stock exchange for collectibles and sneakers. Buyers post bids, sellers post asks, and a trade happens when they meet. The **vault** is where items can sit, stored and insured by Crossly, so a trade can settle instantly without you packing anything. **Grading** runs send raw cards to a grader and bring them back into the vault.
 
 These are in two places:
 
-- **Crossly Hub → Vault**: **Holdings**, **Send in**, **Grading**, **Suggestions** and **Widgets**.
+- **Crossly Hub → Vault**: **Holdings**, **Send in** and **Grading**.
+- **Inventory**: each item's page shows **Where it is** (warehouse and vault, per location) and **Send to vault**; the list filters by **Location**.
 - **Crossly Hub → Market**: catalog products and your submissions.
 
 :::hint{style="info" title="Some parts open in stages"}
@@ -35,11 +38,18 @@ In the vault, an item can sell **instantly into a bid**, or sit on the order boo
 
 ### Send items in
 
-1. **Crossly Hub → Vault → Send in**.
-2. Pick items from **Inventory** (or start from **Suggestions**). Items must be matched to a catalog product, because the vault is keyed on one.
-3. Crossly buys a prepaid label for the box. Under **Your boxes**, **Print the label** (a PDF) and ship it. If the label failed, **Buy the label again**.
+**Crossly Hub → Vault → Send in** walks you through four steps:
 
-Everything goes in one box per send-in.
+1. **Pick items**: search your inventory and tick what to send. Each item says whether it can go. The vault keys every unit on a catalog product, so an item without a match shows **Fix the match**: confirm the product it is and it can be picked.
+2. **How to send**: **Ship one box** (Crossly buys one prepaid label for the whole shipment) or **Drop off at a partner**. The partner finder lists Vault Drop-off Partners by ZIP, with their hours, their services and a map link.
+3. **Declared values**: each item starts at your insurance rule from the Vault overview (market value, what you paid, or your listing price). Change any of them, and choose whether to **Insure the shipment** for the declared total.
+4. **Review and send**: you get the label to print (a PDF), or the drop-off code to show at the counter, and a link to the shipment.
+
+**Shipments** lists everything you sent in. A shipment's page shows the tracking and each item's received status. If a label failed, **Buy the label again** there.
+
+### Drop-off partners
+
+Card shops can become **Vault Drop-off Partners** under **Crossly Hub → Vault → Drop-off partners**: apply (after the one-time ID check on your Vault Markets account), and once approved take walk-ins, photograph them and send them to the vault under your partner code. The partner area shows your batches, your earnings and the finder profile sellers see.
 
 ### Holdings
 
@@ -60,9 +70,9 @@ For each unit:
 - **Selling from the vault** costs at most **6%** of the price, plus any storage owed, taken from your proceeds.
 - **Shipping it home** charges shipping (**Standard** or **Expedited**), the storage owed, and an **early withdrawal** charge if the unit arrived less than 90 days ago. The dialog shows every line and the **Total** before you confirm. Selling a unit never pays the early-withdrawal charge.
 
-### Round-up into the vault
+### Auto-buy with payouts
 
-Under **Send in**, **Round-up into the vault** puts a share of each payout (1–50%) toward a chosen vault item, building a budget over time. **Change** or **Stop** it any time.
+**Crossly Hub → Vault → Auto-buy with payouts** sets aside a share of each Crossly payout into a vault buying budget. When the budget covers an item on your want list at or below your max price, Crossly buys it into your vault. You can pause or stop it any time.
 
 ### Market Open invites
 
@@ -94,21 +104,19 @@ Until the run locks you can **Stop and give the slot back** at no charge.
 
 The Grading tab lists flows **In progress** and **Finished**. Grading fees depend on the grader and tier, and are shown when you book.
 
-## Suggestions
+## Where an item is
 
-**Suggestions** ranks inventory that has a liquid vault market: items that would sell faster or better in the vault. It's information only. Choose **Send to vault** to act on one. Items must be matched to a catalog product to appear.
+An item's page shows **Where it is**: how many units are in your own stock (**Warehouse**) and how many are in the vault, per vault location, with each unit's status (**In transit**, **Received**, **Authenticated**, **Graded**, **Listed**, **Shipping out**). In **Inventory**, filter by **Location** to see what is in the warehouse, in the vault or on its way there.
+
+**Send to vault** is on the item's page and on the listing form's header. When an item can't go yet, the reason shows next to it (for example "Already in the vault" or that it needs a catalog match first).
+
+### Sell from first
+
+When an item has units in your own stock **and** in the vault, choose which ships first when it sells: **Vault first**, **Warehouse first** or **Cheapest to ship**. Your marketplaces keep showing the same quantity; this only decides who ships. Set your default on the Vault Overview; change it per item on its page.
 
 ## Price widgets
 
-**Widgets** embeds live vault prices on your own website or blog.
-
-1. Under **Make a widget**, choose what to **Show**: **One vault market (its price)** or **A Crossly index (its level)**.
-2. Pick a layout (**Compact (value only)** or **With a chart**) and a theme.
-3. Optionally set a **Label** and **Link back through** one of your creator codes, so you can earn from readers who click through.
-4. Optionally limit **Sites allowed to show it**. Empty means any site.
-5. Copy the snippet: **Iframe (works almost anywhere)** or **Script tag**.
-
-Changes show on your page within a minute. Deleting a widget makes pages that still use it show that it's no longer available.
+Price widgets (live vault prices on your own website) moved to the developer docs: see [Vault price widgets](https://crossly.net/docs/api-vault-price-widgets).
 
 ## FAQ
 

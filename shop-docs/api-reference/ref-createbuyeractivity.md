@@ -9,11 +9,13 @@
 
 Records the look and returns whether Crossly has the item and at what price. Send an identifier and a store DOMAIN — a full URL is refused. Nothing about the page itself is stored.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/shop/docs/llms.txt](https://crossly.net/shop/docs/llms.txt).
+
 ### Request body (`application/json`)
 
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
-| `namespace` | string | yes |  |
+| `namespace` | string | yes | One of: `gtin` \| `style_code` \| `lego_set` \| `tcgplayer` \| `discogs` \| `asin`. |
 | `value` | string | yes |  |
 | `retailHost` | string | no |  |
 | `pagePriceCents` | integer | no |  |
@@ -40,7 +42,7 @@ Records the look and returns whether Crossly has the item and at what price. Sen
 | `data` | object | yes |  |
 | `data.observationId` | string | no |  |
 | `data.match` | object | no |  |
-| `data.match.verdict` | string | yes |  |
+| `data.match.verdict` | string | yes | One of: `cheaper` \| `not_cheaper` \| `no_page_price` \| `currency_mismatch`. |
 | `data.match.offer` | object | yes |  |
 | `data.match.savingCents` | number | no | Positive when cheaper. Null when no page price was supplied. |
 | `data.match.conditionComparable` | boolean | yes | TRUE means the offer's condition and the page's are comparable. False means we matched the item but not its state — a used Crossly copy against a retailer's new one — and the UI must say so rather than claim a saving. |
@@ -98,6 +100,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -113,6 +117,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -128,6 +134,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -143,6 +151,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -158,6 +168,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -173,6 +185,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

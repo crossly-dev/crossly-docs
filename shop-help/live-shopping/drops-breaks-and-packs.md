@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/shop/help/drops-breaks-and-packs](https://crossly.net/shop/help/drops-breaks-and-packs)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/shop/help/llms.txt](https://crossly.net/shop/help/llms.txt).
+
 ## Limited drops
 
 Some releases are too popular for first-come, first-served. Crossly runs them with **a line and a fair draw**, so being fastest doesn't decide who gets one.

@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/telegram](https://crossly.net/guides/telegram)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 The Crossly bot sends your alerts to Telegram and lets you act on the ones that are on a clock, mainly offers, which expire.
 
 It's deliberately not a second copy of Crossly. You won't edit a listing from Telegram. What you will do is accept a $42 offer while you're standing in a queue, and hear the moment a marketplace connection drops.
@@ -11,7 +13,7 @@ It's deliberately not a second copy of Crossly. You won't edit a listing from Te
 
 :::stepper
 ::step{title="Get a code"}
-In Crossly, go to **Settings → Notifications**, find **Telegram**, and choose **Connect Telegram**. Crossly shows an eight-character code under **Send this code to the bot**, with a copy button.
+In Crossly, go to **Settings → Account & notifications → Where alerts reach you**, find **Telegram**, and choose **Connect Telegram**. Crossly shows an eight-character code under **Send this code to the bot**, with a copy button.
 ::
 ::step{title="Send it to the bot"}
 On a phone, **Open Telegram** does it in one tap: it opens the bot with the code already filled in. On a computer, open the Crossly bot in Telegram and send the code.
@@ -45,7 +47,7 @@ Connecting from a different chat **replaces** the old one rather than adding a s
 
 ## What it sends you
 
-The bot sends the same alerts as phone notifications, and they share one set of switches. Find them in **Settings → Add-ons → Phone notifications**. Turning an alert off there turns it off everywhere, so you're never stuck silencing the bot and losing the offers you did want.
+The bot sends the same alerts as phone notifications, and they share one set of switches. Find them in **Settings → Account & notifications → Alerts**, in each event's **Push** switch. Turning an alert off there turns it off everywhere, so you're never stuck silencing the bot and losing the offers you did want.
 
 | Alert | On by default |
 | --- | --- |
@@ -68,13 +70,13 @@ See [Notifications](https://crossly.net/guides/notifications) for more on each.
 
 ## Disconnect
 
-**Settings → Notifications → Telegram → Disconnect** (confirm with **Disconnect**), or send `/unlink` to the bot. Either way the bot stops sending to that chat immediately, and the buttons on old messages stop working. That makes it safe to do from another device if you've lost the phone.
+**Settings → Account & notifications → Where alerts reach you → Telegram → Disconnect** (confirm with **Disconnect**), or send `/unlink` to the bot. Either way the bot stops sending to that chat immediately, and the buttons on old messages stop working. That makes it safe to do from another device if you've lost the phone.
 
 ## Troubleshooting
 
 **The settings page never updates after I send the code.** Check the code hasn't expired (10 minutes) and that you sent it to the Crossly bot, not to another chat. Get a fresh code and try again.
 
-**The bot stopped messaging me.** Check **Settings → Notifications → Telegram** still shows a connected chat. If you connected from another chat, that one replaced this one. Then check the alert is switched on under **Phone notifications**.
+**The bot stopped messaging me.** Check **Settings → Account & notifications → Where alerts reach you → Telegram** still shows **Connected**. If you connected from another chat, that one replaced this one. Then check the alert's **Push** switch is on in **Settings → Account & notifications → Alerts**.
 
 **Accept did nothing.** The bot waits for the marketplace to confirm. If the marketplace refuses (the offer expired, the item sold, or the connection needs reconnecting), the bot tells you. Run `/status` to check your connections.
 

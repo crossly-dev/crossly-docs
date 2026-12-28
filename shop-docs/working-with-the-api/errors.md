@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/shop/docs/errors](https://crossly.net/shop/docs/errors)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/shop/docs/llms.txt](https://crossly.net/shop/docs/llms.txt).
+
 Every `4xx` and `5xx` from the Buyer API has the same shape:
 
 ```json

@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/vault-markets/predictions/markets/{id}/history`** — A market's history: probability points (display only, never a mark), candles on the Yes price, volume and open interest over `range` 1d, 1w, 1m or all; `venue` live or paper.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Parameters
 
 | Name | In | Type | Required | Description |
@@ -22,9 +24,9 @@
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
 | `marketId` | string | yes |  |
-| `venue` | string | yes |  |
+| `venue` | string | yes | One of: `self` \| `partner` \| `paper`. |
 | `playMoney` | boolean | yes |  |
-| `range` | string | yes |  |
+| `range` | string | yes | One of: `all` \| `1d` \| `1w` \| `1m`. |
 | `bucketMinutes` | number | yes |  |
 | `points` | GetVaultMarketPredictionMarketHistoryResponsePoints[] | yes |  |
 | `points.t` | string | yes |  |
@@ -43,7 +45,7 @@
 | `now` | object | yes |  |
 | `now.volume24hContracts` | number | yes |  |
 | `now.probabilityBps` | number | no |  |
-| `now.basis` | string | yes |  |
+| `now.basis` | string | yes | One of: `none` \| `mid` \| `last`. |
 | `now.quality` | string | yes |  |
 | `now.yesBidCents` | number | no |  |
 | `now.yesAskCents` | number | no |  |
@@ -103,6 +105,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -118,6 +122,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -133,6 +139,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -148,6 +156,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -163,6 +173,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -178,6 +190,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

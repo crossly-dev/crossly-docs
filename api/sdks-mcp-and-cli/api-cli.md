@@ -3,11 +3,9 @@
 
 > Read this page on crossly.net: **[crossly.net/docs/api-cli](https://crossly.net/docs/api-cli)**, the always-current version.
 
-`crossly` has 2,346 commands in 226 groups: one for every tool of the [seller MCP server](https://crossly.net/docs/mcp-agent), plus login, live logs, webhook forwarding and MCP setup. Shoppers' apps have their own, `crossly-buyer`, with 59 commands over the buyer API ([buyer CLI](https://crossly.net/shop/docs/cli)).
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
 
-:::hint{style="info" title="Not on npm yet"}
-`@crossly/cli` is unreleased: the install below answers 404 until the first publish. Build it from [github.com/crossly-dev/crossly-cli](https://github.com/crossly-dev/crossly-cli) to try it now.
-:::
+`crossly` has 3,356 commands in 324 groups: one for every tool of the [seller MCP server](https://crossly.net/docs/mcp-agent), plus login, live logs, webhook forwarding and MCP setup. Shoppers' apps have their own, `crossly-buyer`, with 206 commands over the buyer API ([buyer CLI](https://crossly.net/shop/docs/cli)).
 
 ```bash
 npm i -g @crossly/cli
@@ -63,7 +61,7 @@ crossly whoami
 crossly logout
 ```
 
-The device flow is chosen automatically when there is no browser to open (`SSH_CONNECTION`, no `DISPLAY`, `CI`). `CROSSLY_PAT` takes precedence over a stored session, so CI uses a token from its own secret store and never picks up a developer's. A `test` token sends every command to the [sandbox](https://crossly.net/docs/api-sandbox).
+The device flow is chosen automatically when there is no browser to open (`SSH_CONNECTION`, no `DISPLAY`, `CI`). `CROSSLY_PAT` takes precedence over a stored session, so CI uses a token from its own secret store and never picks up a developer's. A `test` token acts on the [sandbox seller](https://crossly.net/docs/api-app-sandbox) it was minted for; both kinds go to `https://crossly.net/api`.
 
 The stored session is a mode-0600 file at `~/.crossly/auth.json`, not the OS keychain (a native keychain module is the most common reason a global `npm i -g` fails). On a shared machine, prefer `CROSSLY_PAT` from your own secret manager.
 

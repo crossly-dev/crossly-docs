@@ -15,7 +15,7 @@ Live at **[crossly.net/guides](https://crossly.net/guides)**. Every page below l
 
 - [Inventory basics](inventory/inventory-model.md): What an inventory item is, how stock, SKUs, costs and locations work, and how to find, tidy and archive items in Crossly.
 - [Bulk import](inventory/inventory-bulk-import.md): Bring your existing marketplace listings into Crossly, or move inventory in and out with a spreadsheet, without retyping anything.
-- [Photos](inventory/inventory-photos.md): Upload, reorder and edit item photos, remove or replace backgrounds, add a product video, and generate photos with AI.
+- [Photos](inventory/inventory-photos.md): Upload, reorder and edit item photos, remove or replace backgrounds, add and edit a product video, and generate photos with AI.
 - [Multi-quantity and channels](inventory/multi-quantity-and-channels.md): How Crossly shares one stock count across every marketplace, and how to cap, hold back, price and protect stock per channel.
 
 ## Listings
@@ -32,7 +32,7 @@ Live at **[crossly.net/guides](https://crossly.net/guides)**. Every page below l
 - [Relisting and refreshing](listings/relisting-and-refreshing.md): When relisting helps, which marketplaces reward fresh listings, and every way to relist in Crossly: one listing, in bulk, by set, on a schedule, or automatically.
 - [Magic List](listings/magic-list.md): Snap a photo of an item and Crossly finds matching listings, suggests a price, and drafts the listing form for you.
 - [Market listing](listings/market-listing.md): List items that are already in Crossly's catalogue in one keystroke: search, press Enter, done. No photos, no form.
-- [AI listing tools](listings/ai-listing-tools.md): Set up your AI key in Settings → AI, then use Auto-fill from photos, Fill with AI, Magic Fill, description rewrites, AI photos and translation.
+- [AI listing tools](listings/ai-listing-tools.md): Connect your AI key in Settings → Integrations, then use Fill with AI, Magic Fill, description rewrites, AI photos and translation.
 - [Fixing failed listings](listings/fixing-failed-listings.md): Why a marketplace rejects a listing or an edit, where Crossly shows the reason, and how to fix the common causes: missing fields, weight, categories, sessions and limits.
 - [Listing templates](listings/listing-templates.md): Save reusable listings and description snippets with {brand}-style placeholders, set defaults per category, test A/B title variants, and share templates.
 
@@ -41,6 +41,7 @@ Live at **[crossly.net/guides](https://crossly.net/guides)**. Every page below l
 - [Card scanners](bulk-listing/card-scanners.md): Use a sheet-fed scanner or a card-sorting machine with Crossly: the scanner settings that matter and how to turn a stack of scans into listings.
 - [Bulk market listing](bulk-listing/bulk-market-listing.md): Photograph a pile of cards, sneakers, records or LEGO, or import a card scanner's export. Crossly identifies and prices each one for you to review.
 - [Sourcing](bulk-listing/sourcing.md): Check what an item sells for before you buy it: scan a barcode or search a name, watch sold prices over time, and see what buyers want.
+- [Reverse sourcing](bulk-listing/reverse-sourcing.md): Paste a product link from a retail store and see what it resells for on each marketplace, after fees, before you buy it. Or turn the link into a listing draft with Magic List.
 
 ## Selling
 
@@ -62,37 +63,37 @@ Live at **[crossly.net/guides](https://crossly.net/guides)**. Every page below l
 
 ## Marketplaces
 
-- [Connecting marketplaces](marketplaces/platform-overview.md): Every marketplace Crossly supports, the three ways they connect, what Live, Beta and By request mean, multiple accounts, per-marketplace settings and field rules.
+- [Connecting marketplaces](marketplaces/platform-overview.md): Every marketplace Crossly supports, the three ways they connect, what Connect, Connect with your own app and Coming soon mean, multiple accounts, per-marketplace settings and field rules.
 - [Browser-connected marketplaces](marketplaces/cookie-platforms.md): How Poshmark, Mercari, Facebook Marketplace, Depop, Grailed, Vinted, Whatnot, Vestiaire, OfferUp and Curtsy connect through the Crossly extension, what Crossly can do on each, and how to keep the connection healthy.
 - [Product feeds](marketplaces/product-feeds.md): Put your Crossly storefront's products on Facebook Shops and Instagram, Google Merchant Center and TikTok with a private feed URL, plus filters and fixes.
 - [Store sync](marketplaces/store-sync.md): Make your Shopify, WooCommerce, BigCommerce, Wix or Squarespace store, or your Lightspeed register, the source of truth: new products, edits, stock and removals flow into Crossly and out to every marketplace.
 - [eBay](marketplaces/ebay.md): Connect eBay, list with the right category, item specifics and business policies, run auctions and Best Offer, and manage free-listing limits and multi-site copies.
-- [Etsy](marketplaces/etsy.md): Connect Etsy (by request or with your own Etsy app), fill Etsy's who-made-it and when-made fields, and keep listing fees under control.
+- [Etsy](marketplaces/etsy.md): Connect Etsy with your own Etsy app, fill Etsy's who-made-it and when-made fields, and keep listing fees under control.
 - [Shopify](marketplaces/shopify.md): Connect your Shopify store, publish products with variants, and keep Shopify stock in sync with every marketplace you sell on.
 - [WooCommerce](marketplaces/woocommerce.md): Connect your WordPress WooCommerce store with one click or REST API keys, and keep its products and stock in sync with your marketplaces.
-- [StockX](marketplaces/stockx.md): What Crossly's StockX connection can and can't do today, and how to request access.
-- [TikTok Shop](marketplaces/tiktok-shop.md): How to get TikTok Shop into Crossly: request access, use your own Partner Center app, or send a TikTok catalog feed today.
-- [Instagram Shop](marketplaces/instagram-shop.md): How Instagram shopping works with Crossly: the product feed that works today, and the direct Instagram Shop connection by request.
-- [Google Shopping](marketplaces/google-shopping.md): Show your products in Google's free Shopping listings (beta), via a direct Merchant Center connection or a product feed.
+- [StockX](marketplaces/stockx.md): Connect StockX with your own StockX app, list asks from the StockX tab, and sync orders.
+- [TikTok Shop](marketplaces/tiktok-shop.md): Connect TikTok Shop with your own Partner Center app, list products from the TikTok Shop tab, or send a TikTok catalog feed.
+- [Instagram Shop](marketplaces/instagram-shop.md): How Instagram shopping works with Crossly: the product feed that works today, and the direct Instagram Shop connection with your own Meta app.
+- [Google Shopping](marketplaces/google-shopping.md): Show your products in Google's free Shopping listings with a product feed, or connect Merchant Center directly with your own Google Cloud app.
 - [Reverb](marketplaces/reverb.md): Connect Reverb with a personal access token, pick a Reverb category, and sell music gear alongside your other marketplaces.
 - [Bonanza](marketplaces/bonanza.md): Connect Bonanza with one click and crosspost general merchandise with no extra fields to fill.
 - [BigCommerce](marketplaces/bigcommerce.md): Connect a BigCommerce store with a store-level API token or one-click sign-in, and sync products, stock and orders with your marketplaces.
-- [Wix Stores](marketplaces/wix.md): Connect a Wix store by request or with your own Wix app, and sync products, stock and orders with your marketplaces.
+- [Wix Stores](marketplaces/wix.md): Connect a Wix store and sync products, stock and orders with your marketplaces.
 - [Discogs](marketplaces/discogs.md): Connect Discogs and list records, CDs and tapes against the exact pressing, with separate media and sleeve grades.
 - [TCGplayer](marketplaces/tcgplayer.md): List trading cards on TCGplayer by exact printing, condition, language and finish, using your existing TCGplayer API keys.
 - [Mana Pool](marketplaces/manapool.md): Connect Mana Pool with your account email and access token and list Magic: The Gathering singles by card, condition, finish and language.
 - [Cardmarket](marketplaces/cardmarket.md): Connect Cardmarket with a Dedicated App's four keys and list trading cards in euros against Cardmarket's own product catalogue.
 - [BrickLink](marketplaces/bricklink.md): Connect BrickLink with your consumer keys and list LEGO sets and minifigures against BrickLink's catalogue.
 - [OnBuy](marketplaces/onbuy.md): Connect OnBuy (beta) with your seller keys, pick your country storefront, and list by barcode across the UK and Europe.
-- [Allegro](marketplaces/allegro.md): Connect Allegro (beta), write Polish titles, fill category details and dispatch location, and sell to Poland's biggest marketplace.
-- [Trade Me](marketplaces/trademe.md): Connect Trade Me (beta) and crosspost to New Zealand's auction-first marketplace, where fixed-price listings run as Buy Now auctions.
+- [Allegro](marketplaces/allegro.md): Allegro (connect with your own Allegro app): write Polish titles, fill category details and dispatch location, and sell to Poland's biggest marketplace.
+- [Trade Me](marketplaces/trademe.md): Trade Me (connect with your own Trade Me app): crosspost to New Zealand's auction-first marketplace, where fixed-price listings run as Buy Now auctions.
 - [Kaufland](marketplaces/kaufland.md): Connect Kaufland (beta) with your Seller Portal keys, choose your country storefront, and list by EAN across nine European countries.
 - [Brick Owl](marketplaces/brickowl.md): Connect Brick Owl with a single API key and list LEGO sets and minifigures alongside BrickLink.
 - [Square](marketplaces/square.md): Connect Square so your Square Online store and in-person POS share stock with your marketplaces, and counter sales delist items everywhere.
 - [GoDaddy](marketplaces/godaddy.md): Connect a GoDaddy online store (beta) with your store ID and a Personal Access Token, and sync products and orders with your marketplaces.
 - [Squarespace](marketplaces/squarespace.md): Connect Squarespace Commerce with a Developer API key and keep your website's products and stock in sync with your marketplaces.
-- [Amazon](marketplaces/amazon.md): Amazon Seller Central in Crossly: requesting access or using your own SP-API app, product types, ASIN matching, and merchant-fulfilled orders.
-- [Walmart Marketplace](marketplaces/walmart.md): Walmart Marketplace in Crossly: requesting access, connecting with your Seller Center API keys, product categories, GTINs and exemptions.
+- [Amazon](marketplaces/amazon.md): Amazon Seller Central in Crossly: connecting with your own SP-API app, product types, ASIN matching, and merchant-fulfilled orders.
+- [Walmart Marketplace](marketplaces/walmart.md): Walmart Marketplace in Crossly: connecting with your own Seller Center API keys, product categories, GTINs and exemptions.
 - [Poshmark](marketplaces/poshmark.md): Connect Poshmark, crosspost to your closet, and let Crossly handle sales, labels, offers and closet sharing.
 - [Mercari](marketplaces/mercari.md): Connect Mercari, choose prepaid or ship-your-own shipping per listing, and keep sales in sync across your other marketplaces.
 - [Facebook Marketplace](marketplaces/facebook.md): Connect Facebook Marketplace, choose shipping or local pickup, pick the right category, and keep Marketplace in sync with your other channels.
@@ -105,7 +106,7 @@ Live at **[crossly.net/guides](https://crossly.net/guides)**. Every page below l
 - [Curtsy](marketplaces/curtsy.md): Connect Curtsy to track your listings, catch sales, delist sold items and handle messages from Crossly, plus what's limited today.
 - [POIZON](marketplaces/poizon.md): Connect POIZON with your App Key and Secret, list sneakers by article number and size, and choose ship-to-verify, pre-sale, consignment or standard.
 - [Alias (GOAT & Stadium Goods)](marketplaces/alias.md): Connect Alias with one token to sell sneakers on GOAT and Stadium Goods, pick the exact catalog product and size, and ship on Alias's labels.
-- [eBid](marketplaces/ebid.md): Connect eBid UK or US (beta), list items as Buy Now or auctions, and keep eBid in sync with your other marketplaces.
+- [eBid](marketplaces/ebid.md): eBid UK or US (connect with your own eBid app): list items as Buy Now or auctions, and keep eBid in sync with your other marketplaces.
 
 ## Inbox
 
@@ -116,10 +117,11 @@ Live at **[crossly.net/guides](https://crossly.net/guides)**. Every page below l
 ## Automation & AI
 
 - [Automation rules](automation-and-ai/automation-rules.md): Put repetitive selling work on autopilot: how a rule works, how to build one, every trigger, condition and action, and the limits to know about.
-- [Workflows and scheduled sales](automation-and-ai/workflows-and-scheduled-sales.md): Multi-step workflows with waits and conditions, time-boxed sales across every marketplace, and the automation history and reprice log.
+- [Detected events](automation-and-ai/detected-events.md): What Crossly does when a marketplace reports a sale, an ended listing, an offer, a return or a tracking number, and how to change it, test it and undo it.
+- [Workflows and scheduled sales](automation-and-ai/workflows-and-scheduled-sales.md): Build workflows on the canvas, test each step on real data, run timed sales across every marketplace, and follow every run step by step.
 - [Vacation mode](automation-and-ai/vacation-mode.md): Going away? Pause your automations, put your marketplaces on vacation hold in one click, and auto-reply to buyers until you're back.
 - [Sharing and relisting](automation-and-ai/sharing-and-relisting.md): Keep listings in front of buyers automatically: closet sharing, Posh Parties, single shares, auto-relisting stale listings, follow-backs and the Crossly Network pool.
-- [Smart actions and selling settings](automation-and-ai/smart-actions.md): Auto-bump after sales and the other one-switch selling settings: importing outside sales, order history, price matching, deleting with listings, currency and report downloads.
+- [Smart actions and selling settings](automation-and-ai/smart-actions.md): The after-sale price bump workflow and the one-switch selling settings: importing outside sales, order history, price matching, deleting with listings, currency and report downloads.
 
 ## Analytics & bookkeeping
 
@@ -142,28 +144,37 @@ Live at **[crossly.net/guides](https://crossly.net/guides)**. Every page below l
 ## Grow your shop
 
 - [Discounts, group buys and loyalty](grow-your-shop/discounts-and-loyalty.md): Every price incentive for your Crossly shop: discount codes, buy more save more, group buys where the price drops as buyers join, and a loyalty club for repeat buyers.
-- [Sponsored Listings and Boost](grow-your-shop/ads-and-boost.md): Promote your Crossly listings two ways: Sponsored Listings, where you bid per click and pay in CBX, and Boost, where you pay a share of the sale only when it sells.
+- [Sponsored Listings and Boost](grow-your-shop/ads-and-boost.md): Promote your Crossly listings two ways: Sponsored Listings, where you bid per click and pay from your ad balance, and Boost, where you pay a share of the sale only when it sells.
 - [Selling live](grow-your-shop/live-selling.md): Run live shopping shows on Crossly: schedule a show, connect a camera or an encoder, sell with buy it now and auctions, and use giveaways, polls, drops, mystery boxes and breaks.
 - [Stories, events and lookbooks](grow-your-shop/stories-events-lookbooks.md): Keep followers coming back: short-lived stories with shoppable tags, events with RSVPs, Crossly's themed parties, and lookbooks you can email or mail in print.
 - [Drops](grow-your-shop/drops.md): Run limited releases on Crossly: line-and-draw drops with a provably fair draw instead of a click race, and the brand drops partner program for featured drop-day releases.
 - [Wholesale](grow-your-shop/wholesale.md): Sell to trade buyers on Crossly: a trade profile, private catalogs with trade prices and quantity breaks, customer groups, net terms and invoices on account.
-- [Rentals](grow-your-shop/rentals.md): Rent out items you own on Crossly: day and week rates, refundable deposits, ID-verified renters, both shipping labels bought for you, condition photos and deposit claims.
+- [Rentals](grow-your-shop/rentals.md): Rent out items you own on Crossly: rates and discounts, deposits and waivers, units and buffers, ID-verified renters, both labels bought for you, condition photos, extensions, rent-to-own and deposit claims.
 - [The vault, grading and the Market](grow-your-shop/vault-and-grading.md): Store items in Crossly's vault and sell them instantly into bids, grade raw cards straight into the vault, and list against catalog products on Crossly Market.
 - [Crossly Funding](grow-your-shop/crossly-funding.md): Inventory financing for Crossly sellers: who qualifies, how your limit and APR are set, drawing to buy wholesale or pay a supplier, automatic repayment from payouts, and what happens if you pay late.
 
 ## Integrations
 
+- [Slack](integrations/slack.md): Get Crossly alerts in a Slack channel and act on them there: installing the app, choosing the channel and events, offer and retry buttons, /crossly, the Home tab, permissions and what happens when you remove it.
+- [Discord](integrations/discord.md): Get Crossly alerts as Discord DMs and act on them there, run store commands, use the free reseller tools, post a sales feed in your server, and get Crossly Linked Roles: installing, linking, every command, permissions and privacy.
 - [Telegram](integrations/telegram.md): Get Crossly alerts in Telegram and answer offers from the chat: connecting, the bot's commands, which alerts it sends, automations, and disconnecting.
+- [Basecamp](integrations/basecamp.md): Post Crossly alerts in a Basecamp project chat: sales, offers, listings that go live or fail, low stock. Set up a chatbot, test it, use it in a workflow, and remove it.
+- [Linear](integrations/linear.md): Connect a Linear workspace to Crossly and get a Linear issue when a crosspost fails, a marketplace disconnects, a buyer asks for a return, an automation fails or stock runs low. Create issues from listings and orders, and close them in Linear.
+- [Sentry](integrations/sentry.md): Connect Sentry to your Crossly store: link Sentry issues to listings, orders and workflow runs, and let Sentry alerts notify your store or pause automations. Installing, linking issues, alert actions, the permissions Crossly asks for, and uninstalling.
+- [Supabase](integrations/supabase.md): Sync your Crossly inventory, listings, orders and sales into your own Supabase project: connecting, the tables and their columns, example queries, how live sync works, and disconnecting.
+- [Notion](integrations/notion.md): Sync your Crossly sales, inventory and listings into Notion databases: connecting, choosing the page, the databases and their columns, how live sync works, rate limits, and disconnecting.
+- [QuickBooks Online](integrations/quickbooks.md): Post your marketplace sales, fees, shipping labels, refunds and cost of goods to QuickBooks Online: connecting, the account mapping, start date and backfill, daily summaries vs every order, choosing marketplaces and what posts, the preview, pausing, sales tax, reconciling payouts, the sync history, and disconnecting.
 
 ## Account
 
 - [Profile and preferences](account/profile-and-preferences.md): Your name, username and public seller profile, what buyers can see on it, your timezone, and the currency your totals are shown in.
 - [Account and security](account/account-security.md): Sign in safely and keep your store locked down: passwords, Google and Apple sign-in, two-factor authentication with an authenticator app or passkeys, backup codes, trusted devices, active sessions, device approvals and the apps that can reach your account.
+- [How Crossly verifies profile stats](account/how-crossly-verifies-stats.md): What the Verified by Crossly mark on a seller profile means, which sales count, how timeframes, rounding and tiers work, and what is never verified.
 - [Billing and plans](account/billing-and-plans.md): What each Crossly plan includes, how monthly limits are counted, what happens at a limit, extra marketplace accounts, upgrading, cancelling, invoices and referral credit.
 - [Teams and VAs](account/teams-and-vas.md): Give a virtual assistant or partner their own login to your account, choose exactly what they can change, limit them to certain stores, and see what happened in the Activity Log.
 - [Personal access tokens](account/personal-access-tokens.md): PATs explained — scopes, rotation, expiry, and the right way to hand a token to an AI agent vs a human teammate.
 - [Notifications](account/notifications.md): Every way Crossly can tell you something happened: browser push, email, Telegram, phone push, Slack, Discord and webhooks, and how to choose what reaches you.
-- [Referrals](account/referrals.md): Invite other sellers to Crossly with your referral code and earn $5 of credit toward your Crossly subscription for each one who signs up.
+- [Referrals](account/referrals.md): Invite other sellers to Crossly with your referral code and earn 20% of what they pay for their first 3 months, as credit toward your Crossly subscription.
 - [Download your data or delete your account](account/data-export-and-deletion.md): Get a copy of everything Crossly holds about your account, and how account deletion works: the checklist, the 30-day grace period and its reminders, what blocks it, and how to keep your account.
 
 ## CBX
@@ -171,3 +182,4 @@ Live at **[crossly.net/guides](https://crossly.net/guides)**. Every page below l
 - [CBX for sellers](cbx/cbx-for-sellers.md): What CBX, Crossly's cashback token, means for you as a seller: its status today, your three balances, the lower fee when buyers pay in CBX, paying for ads, staking and withdrawals.
 - [CBX: cashback rails for physical-goods marketplaces](cbx/cbx-whitepaper.md): How CBX works, what it costs, and where it breaks. A design document, not a pitch.
 - [CBX integration](cbx/cbx-integration.md): Issue cashback from your marketplace in three calls. Idempotency, refunds, withdrawals, and the mistakes worth avoiding.
+- [Wallets and Crossly NFTs](cbx/crossly-nfts.md): Your wallets live in three places, each for one job: personal (creators and crypto), your store, and your buyer account. Which Crossly NFTs each one holds, how holder perks work, and where staking and the DAO fit.

@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/store-sync](https://crossly.net/guides/store-sync)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 If you already run your own online store, you may want that store to stay in charge: you add products there, edit them there, and expect every marketplace to follow. **Store sync** does exactly that. New products, edits, stock changes and removals in your store flow into Crossly automatically, and from Crossly out to every channel you sell on.
 
 Store sync works with these stores, once they're connected in **Settings → Platforms**:

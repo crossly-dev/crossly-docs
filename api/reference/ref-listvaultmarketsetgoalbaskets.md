@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/vault-markets/set-goals/{id}/baskets`** — A set goal basket bids, newest first, each with its budget, what it committed and spent, and every leg (piece, book key, limit, pro order id, status).
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Parameters
 
 | Name | In | Type | Required | Description |
@@ -25,12 +27,12 @@
 | `data.id` | string | yes |  |
 | `data.goalId` | string | yes |  |
 | `data.clientBasketId` | string | yes |  |
-| `data.status` | string | yes |  |
+| `data.status` | string | yes | One of: `completed` \| `cancelled` \| `ended` \| `working`. |
 | `data.endReason` | string | no |  |
 | `data.budgetCents` | number | yes |  |
 | `data.maxBpsOverMark` | number | yes |  |
 | `data.feeBoundBps` | number | yes |  |
-| `data.funding` | string | yes |  |
+| `data.funding` | string | yes | One of: `card` \| `custodian`. |
 | `data.source` | string | yes |  |
 | `data.committedCents` | number | yes |  |
 | `data.spentCents` | number | yes |  |
@@ -50,7 +52,7 @@
 | `data.legs.markCents` | number | no |  |
 | `data.legs.limitCents` | number | yes |  |
 | `data.legs.orderId` | string | no |  |
-| `data.legs.status` | string | yes |  |
+| `data.legs.status` | string | yes | One of: `pending` \| `cancelled` \| `rejected` \| `filled` \| `working`. |
 | `data.legs.error` | string | no |  |
 | `data.legs.filledCents` | number | no |  |
 | `pagination` | object | no | Present only when the endpoint pages. Absent — not null — when it returns everything. |
@@ -122,6 +124,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -137,6 +141,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -152,6 +158,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -167,6 +175,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -182,6 +192,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -197,6 +209,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

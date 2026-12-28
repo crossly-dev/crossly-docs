@@ -1,17 +1,20 @@
 <!-- Synced from https://crossly.net/shop/docs/ref-getbuyerpassport.md by scripts/sync.mjs. Do not edit here: open an issue instead. -->
-# What a product passport tag opens: the item, whether it was authenticated, how many owners on Crossly and since when — never who or for how much.
+# What a product passport tag opens: the item, the verify verdict (registered, tag bound, tag matches with ?uid=, authenticated, graded, in its owner’s hands), how many owners and since when — never who or for how much.
 
 > Read this page on crossly.net: **[crossly.net/shop/docs/ref-getbuyerpassport](https://crossly.net/shop/docs/ref-getbuyerpassport)**, the always-current version.
 
-## What a product passport tag opens: the item, whether it was authenticated, how many owners on Crossly and since when — never who or for how much.
+## What a product passport tag opens: the item, the verify verdict (registered, tag bound, tag matches with ?uid=, authenticated, graded, in its owner’s hands), how many owners and since when — never who or for how much.
 
-**`GET https://crossly.net/api/v1/buyer/passports/{code}`** — What a product passport tag opens: the item, whether it was authenticated, how many owners on Crossly and since when — never who or for how much.
+**`GET https://crossly.net/api/v1/buyer/passports/{code}`** — What a product passport tag opens: the item, the verify verdict (registered, tag bound, tag matches with ?uid=, authenticated, graded, in its owner’s hands), how many owners and since when — never who or for how much.
+
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/shop/docs/llms.txt](https://crossly.net/shop/docs/llms.txt).
 
 ### Parameters
 
 | Name | In | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | `code` | path | string | yes |  |
+| `uid` | query | string | no |  |
 
 ### Responses
 
@@ -29,16 +32,40 @@
 | `data.item.title` | string | no |  |
 | `data.item.brand` | string | no |  |
 | `data.item.imageUrl` | string | no |  |
+| `data.item.photos` | string[] | yes |  |
+| `data.item.condition` | string | no |  |
+| `data.details` | object | yes |  |
+| `data.details.maker` | string | no |  |
+| `data.details.year` | string | no |  |
+| `data.details.materials` | string | no |  |
+| `data.details.serialLast4` | string | no |  |
 | `data.authenticated` | object | no |  |
 | `data.authenticated.certificateUrl` | string | no |  |
 | `data.authenticated.at` | string | no |  |
+| `data.grading` | object | no |  |
+| `data.grading.grader` | string | yes |  |
+| `data.grading.grade` | string | yes |  |
+| `data.grading.certNumber` | string | no |  |
+| `data.custody` | string | yes |  |
 | `data.owners` | number | yes |  |
 | `data.history` | GetBuyerPassportResponseDataHistory[] | yes |  |
 | `data.history.since` | string | yes |  |
+| `data.timeline` | GetBuyerPassportResponseDataTimeline[] | yes |  |
+| `data.timeline.kind` | string | yes |  |
+| `data.timeline.at` | string | yes |  |
+| `data.timeline.channel` | string | no |  |
+| `data.holder` | object | yes |  |
+| `data.holder.kind` | string | yes |  |
+| `data.holder.since` | string | no |  |
+| `data.holder.channel` | string | no |  |
 | `data.inOwnersHands` | boolean | yes |  |
 | `data.youOwnIt` | boolean | yes |  |
+| `data.claimableWithCode` | boolean | yes |  |
 | `data.registeredAt` | string | yes |  |
 | `data.hasNfcTag` | boolean | yes |  |
+| `data.verdict` | object | yes |  |
+| `data.verdict.state` | string | yes | One of: `verified` \| `revoked` \| `unbound` \| `tag_mismatch`. |
+| `data.verdict.checks` | GetBuyerPassportResponseDataVerdictChecks[] | yes |  |
 
 ```json
 {
@@ -49,22 +76,60 @@
     "item": {
       "title": "string",
       "brand": "string",
-      "imageUrl": "string"
+      "imageUrl": "string",
+      "photos": [
+        "string"
+      ],
+      "condition": "string"
+    },
+    "details": {
+      "maker": "string",
+      "year": "string",
+      "materials": "string",
+      "serialLast4": "string"
     },
     "authenticated": {
       "certificateUrl": "string",
       "at": "string"
     },
+    "grading": {
+      "grader": "string",
+      "grade": "string",
+      "certNumber": "string"
+    },
+    "custody": "string",
     "owners": 0,
     "history": [
       {
         "since": "string"
       }
     ],
+    "timeline": [
+      {
+        "kind": "string",
+        "at": "string",
+        "channel": "string"
+      }
+    ],
+    "holder": {
+      "kind": "string",
+      "since": "string",
+      "channel": "string"
+    },
     "inOwnersHands": true,
     "youOwnIt": true,
+    "claimableWithCode": true,
     "registeredAt": "string",
-    "hasNfcTag": true
+    "hasNfcTag": true,
+    "verdict": {
+      "state": "verified",
+      "checks": [
+        {
+          "id": "string",
+          "ok": true
+        }
+      ]
+    }
   }
 }
 ```
@@ -78,6 +143,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -93,6 +160,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -108,6 +177,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -123,6 +194,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -138,6 +211,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -153,6 +228,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

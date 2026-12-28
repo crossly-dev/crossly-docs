@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/onbuy](https://crossly.net/guides/onbuy)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 OnBuy is a UK-born marketplace that now runs storefronts across Europe from one seller account. Listings attach to products in OnBuy's catalog, ideally matched by barcode.
 
 OnBuy is in **beta** in Crossly: connectable and self-serve, but newer than most integrations, so check your first listings and orders on OnBuy.

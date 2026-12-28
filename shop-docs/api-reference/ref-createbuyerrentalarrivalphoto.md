@@ -7,56 +7,33 @@
 
 **`POST https://crossly.net/api/v1/buyer/rentals/{id}/arrival-photos`** — Photograph a rental on arrival (URLs you uploaded): your side of the condition record.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/shop/docs/llms.txt](https://crossly.net/shop/docs/llms.txt).
+
 ### Parameters
 
 | Name | In | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | `id` | path | string | yes |  |
 
+### Request body (`application/json`)
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `photos` | string[] | yes |  |
+
+```json
+{
+  "photos": [
+    "string"
+  ]
+}
+```
+
 ### Responses
 
 **200** — OK
 
-#### Fields
-
-| Field | Type | Required | Description |
-| --- | --- | --- | --- |
-| `data` | object | yes |  |
-| `data.id` | string | yes |  |
-| `data.platformListingId` | string | yes |  |
-| `data.renterUserId` | string | yes |  |
-| `data.sellerUserId` | string | yes |  |
-| `data.storefrontId` | string | no | 1056: the store the booking was made in — its offer's. SET NULL: a booking is money history and outlives its store. |
-| `data.startDate` | string | yes |  |
-| `data.endDate` | string | yes |  |
-| `data.days` | number | yes |  |
-| `data.rentCents` | number | yes |  |
-| `data.shippingCents` | number | yes |  |
-| `data.depositCents` | number | yes |  |
-| `data.crosslyFeeCents` | number | yes |  |
-| `data.status` | string | yes | pending_payment \| requested \| reserved \| out \| returned \| claimed \| closed \| cancelled \| declined \| expired |
-| `data.stripePaymentIntentId` | string | no |  |
-| `data.payoutAccountId` | string | no | 1060: the Stripe Connect account this row's money was sent to (the store's or the owner's), stamped at charge time. |
-| `data.shipTo` | object | yes |  |
-| `data.shipFrom` | object | no |  |
-| `data.outboundLabelUrl` | string | no |  |
-| `data.outboundTracking` | string | no |  |
-| `data.returnLabelUrl` | string | no |  |
-| `data.returnTracking` | string | no |  |
-| `data.shippedAt` | string | no |  |
-| `data.returnedAt` | string | no |  |
-| `data.claimCents` | number | yes |  |
-| `data.claimNote` | string | no |  |
-| `data.claimPhotos` | string[] | yes |  |
-| `data.claimedAt` | string | no |  |
-| `data.claimDisputed` | boolean | yes |  |
-| `data.depositRefundedCents` | number | yes |  |
-| `data.approvalDueAt` | string | no | 0482: when a requested booking lapses if the seller hasn't approved it. |
-| `data.conditionPhotosOut` | string[] | yes | 0482: the item's condition, photographed by the seller before it ships and by the renter on arrival. |
-| `data.conditionPhotosIn` | string[] | yes |  |
-| `data.closedAt` | string | no |  |
-| `data.cancelledAt` | string | no |  |
-| `data.createdAt` | string | yes |  |
+Fields: as for `200` of `POST /v1/buyer/rentals/{id}/delivered`.
 
 ```json
 {
@@ -99,6 +76,34 @@
     "conditionPhotosIn": [
       "string"
     ],
+    "unitIndex": 0,
+    "charges": {},
+    "terms": {},
+    "fulfilment": "string",
+    "damageWaiver": true,
+    "cleaningFeeCents": 0,
+    "damageWaiverCents": 0,
+    "lateFeeCents": 0,
+    "rentRefundedCents": 0,
+    "payoutTiming": "string",
+    "payoutReleasedAt": "2024-01-01T00:00:00Z",
+    "approvedAt": "2024-01-01T00:00:00Z",
+    "deliveredAt": "2024-01-01T00:00:00Z",
+    "returnShippedAt": "2024-01-01T00:00:00Z",
+    "inspectedAt": "2024-01-01T00:00:00Z",
+    "conditionPhotosReturn": [
+      "string"
+    ],
+    "inspection": [
+      {
+        "item": "string",
+        "ok": true
+      }
+    ],
+    "boughtOutAt": "2024-01-01T00:00:00Z",
+    "buyoutCents": 0,
+    "notReturnedAt": "2024-01-01T00:00:00Z",
+    "orderId": "string",
     "closedAt": "2024-01-01T00:00:00Z",
     "cancelledAt": "2024-01-01T00:00:00Z",
     "createdAt": "2024-01-01T00:00:00Z"
@@ -115,6 +120,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -130,6 +137,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -145,6 +154,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -160,6 +171,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -175,6 +188,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -190,6 +205,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -202,7 +219,9 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
 
 ```curl
 curl -X POST "https://crossly.net/api/v1/buyer/rentals/{id}/arrival-photos" \
-  -H "Authorization: Bearer $CROSSLY_API_KEY"
+  -H "Authorization: Bearer $CROSSLY_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"photos":["string"]}'
 ```
 
 **TypeScript**
@@ -212,7 +231,9 @@ const res = await fetch('https://crossly.net/api/v1/buyer/rentals/{id}/arrival-p
   method: 'POST',
   headers: {
     'Authorization': 'Bearer $CROSSLY_API_KEY',
+    'Content-Type': 'application/json',
   },
+  body: JSON.stringify({"photos":["string"]}),
 });
 const data = await res.json();
 ```
@@ -227,7 +248,9 @@ res = requests.request(
     "https://crossly.net/api/v1/buyer/rentals/{id}/arrival-photos",
     headers={
     "Authorization": "Bearer $CROSSLY_API_KEY",
+    "Content-Type": "application/json",
     },
+    json={"photos": ["string"]},
 )
 data = res.json()
 ```
@@ -241,11 +264,13 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"strings"
 )
 
 func main() {
-	req, _ := http.NewRequest("POST", "https://crossly.net/api/v1/buyer/rentals/{id}/arrival-photos", nil)
+	req, _ := http.NewRequest("POST", "https://crossly.net/api/v1/buyer/rentals/{id}/arrival-photos", strings.NewReader(`{"photos":["string"]}`))
 	req.Header.Set("Authorization", "Bearer $CROSSLY_API_KEY")
+	req.Header.Set("Content-Type", "application/json")
 	res, _ := http.DefaultClient.Do(req)
 	defer res.Body.Close()
 	body, _ := io.ReadAll(res.Body)
@@ -261,7 +286,8 @@ $ch = curl_init();
 curl_setopt($ch, CURLOPT_URL, 'https://crossly.net/api/v1/buyer/rentals/{id}/arrival-photos');
 curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'POST');
 curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-curl_setopt($ch, CURLOPT_HTTPHEADER, ['Authorization: Bearer $CROSSLY_API_KEY']);
+curl_setopt($ch, CURLOPT_HTTPHEADER, ['Authorization: Bearer $CROSSLY_API_KEY', 'Content-Type: application/json']);
+curl_setopt($ch, CURLOPT_POSTFIELDS, '{"photos":["string"]}');
 $response = curl_exec($ch);
 curl_close($ch);
 echo $response;
@@ -276,6 +302,8 @@ require 'uri'
 uri = URI('https://crossly.net/api/v1/buyer/rentals/{id}/arrival-photos')
 req = Net::HTTP::Post.new(uri)
 req['Authorization'] = 'Bearer $CROSSLY_API_KEY'
+req['Content-Type'] = 'application/json'
+req.body = '{"photos":["string"]}'
 res = Net::HTTP.start(uri.hostname, uri.port, use_ssl: uri.scheme == 'https') do |http|
   http.request(req)
 end
@@ -293,7 +321,8 @@ HttpClient client = HttpClient.newHttpClient();
 HttpRequest request = HttpRequest.newBuilder()
     .uri(URI.create("https://crossly.net/api/v1/buyer/rentals/{id}/arrival-photos"))
     .header("Authorization", "Bearer $CROSSLY_API_KEY")
-    .method("POST", BodyPublishers.noBody())
+    .header("Content-Type", "application/json")
+    .method("POST", BodyPublishers.ofString("{\"photos\":[\"string\"]}"))
     .build();
 HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
 System.out.println(response.body());

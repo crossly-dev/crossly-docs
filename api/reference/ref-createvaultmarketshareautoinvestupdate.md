@@ -7,11 +7,46 @@
 
 **`POST https://crossly.net/api/v1/vault-markets/shares/auto-invest/{id}/update`** — Change a plan (amount, cadence, series or weights, cap, rebalance) or set its `status` active, paused or cancelled.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Parameters
 
 | Name | In | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | `id` | path | string | yes |  |
+
+### Request body (`application/json`)
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `amountCents` | number | no |  |
+| `every` | string | no | One of: `weekly` \| `monthly`. |
+| `seriesIds` | string[] | no |  |
+| `targets` | SeriesIdWeightBps[] | no |  |
+| `targets.seriesId` | string | yes |  |
+| `targets.weightBps` | number | yes |  |
+| `maxPremiumBps` | number | no |  |
+| `rebalance` | boolean | no |  |
+| `status` | string | no | One of: `active` \| `paused` \| `cancelled`. |
+
+```json
+{
+  "amountCents": 0,
+  "every": "weekly",
+  "seriesIds": [
+    "string"
+  ],
+  "targets": [
+    {
+      "seriesId": "string",
+      "weightBps": 0
+    }
+  ],
+  "maxPremiumBps": 0,
+  "rebalance": true,
+  "status": "active"
+}
+```
 
 ### Responses
 
@@ -33,7 +68,7 @@ Fields: as for `200` of `POST /v1/vault-markets/shares/auto-invest`.
     }
   ],
   "amountCents": 0,
-  "every": "monthly",
+  "every": "weekly",
   "carryCents": 0,
   "maxPremiumBps": 0,
   "rebalance": true,
@@ -54,6 +89,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -69,6 +106,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -84,6 +123,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -99,6 +140,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -114,6 +157,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -129,6 +174,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -141,7 +188,9 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
 
 ```curl
 curl -X POST "https://crossly.net/api/v1/vault-markets/shares/auto-invest/{id}/update" \
-  -H "Authorization: Bearer $CROSSLY_API_KEY"
+  -H "Authorization: Bearer $CROSSLY_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"amountCents":0,"every":"weekly","seriesIds":["string"],"targets":[{"seriesId":"string","weightBps":0}],"maxPremiumBps":0,"rebalance":true,"status":"active"}'
 ```
 
 **TypeScript**
@@ -151,7 +200,9 @@ const res = await fetch('https://crossly.net/api/v1/vault-markets/shares/auto-in
   method: 'POST',
   headers: {
     'Authorization': 'Bearer $CROSSLY_API_KEY',
+    'Content-Type': 'application/json',
   },
+  body: JSON.stringify({"amountCents":0,"every":"weekly","seriesIds":["string"],"targets":[{"seriesId":"string","weightBps":0}],"maxPremiumBps":0,"rebalance":true,"status":"active"}),
 });
 const data = await res.json();
 ```
@@ -166,7 +217,9 @@ res = requests.request(
     "https://crossly.net/api/v1/vault-markets/shares/auto-invest/{id}/update",
     headers={
     "Authorization": "Bearer $CROSSLY_API_KEY",
+    "Content-Type": "application/json",
     },
+    json={"amountCents": 0, "every": "weekly", "seriesIds": ["string"], "targets": [{"seriesId": "string", "weightBps": 0}], "maxPremiumBps": 0, "rebalance": True, "status": "active"},
 )
 data = res.json()
 ```
@@ -180,11 +233,13 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"strings"
 )
 
 func main() {
-	req, _ := http.NewRequest("POST", "https://crossly.net/api/v1/vault-markets/shares/auto-invest/{id}/update", nil)
+	req, _ := http.NewRequest("POST", "https://crossly.net/api/v1/vault-markets/shares/auto-invest/{id}/update", strings.NewReader(`{"amountCents":0,"every":"weekly","seriesIds":["string"],"targets":[{"seriesId":"string","weightBps":0}],"maxPremiumBps":0,"rebalance":true,"status":"active"}`))
 	req.Header.Set("Authorization", "Bearer $CROSSLY_API_KEY")
+	req.Header.Set("Content-Type", "application/json")
 	res, _ := http.DefaultClient.Do(req)
 	defer res.Body.Close()
 	body, _ := io.ReadAll(res.Body)
@@ -200,7 +255,8 @@ $ch = curl_init();
 curl_setopt($ch, CURLOPT_URL, 'https://crossly.net/api/v1/vault-markets/shares/auto-invest/{id}/update');
 curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'POST');
 curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-curl_setopt($ch, CURLOPT_HTTPHEADER, ['Authorization: Bearer $CROSSLY_API_KEY']);
+curl_setopt($ch, CURLOPT_HTTPHEADER, ['Authorization: Bearer $CROSSLY_API_KEY', 'Content-Type: application/json']);
+curl_setopt($ch, CURLOPT_POSTFIELDS, '{"amountCents":0,"every":"weekly","seriesIds":["string"],"targets":[{"seriesId":"string","weightBps":0}],"maxPremiumBps":0,"rebalance":true,"status":"active"}');
 $response = curl_exec($ch);
 curl_close($ch);
 echo $response;
@@ -215,6 +271,8 @@ require 'uri'
 uri = URI('https://crossly.net/api/v1/vault-markets/shares/auto-invest/{id}/update')
 req = Net::HTTP::Post.new(uri)
 req['Authorization'] = 'Bearer $CROSSLY_API_KEY'
+req['Content-Type'] = 'application/json'
+req.body = '{"amountCents":0,"every":"weekly","seriesIds":["string"],"targets":[{"seriesId":"string","weightBps":0}],"maxPremiumBps":0,"rebalance":true,"status":"active"}'
 res = Net::HTTP.start(uri.hostname, uri.port, use_ssl: uri.scheme == 'https') do |http|
   http.request(req)
 end
@@ -232,7 +290,8 @@ HttpClient client = HttpClient.newHttpClient();
 HttpRequest request = HttpRequest.newBuilder()
     .uri(URI.create("https://crossly.net/api/v1/vault-markets/shares/auto-invest/{id}/update"))
     .header("Authorization", "Bearer $CROSSLY_API_KEY")
-    .method("POST", BodyPublishers.noBody())
+    .header("Content-Type", "application/json")
+    .method("POST", BodyPublishers.ofString("{\"amountCents\":0,\"every\":\"weekly\",\"seriesIds\":[\"string\"],\"targets\":[{\"seriesId\":\"string\",\"weightBps\":0}],\"maxPremiumBps\":0,\"rebalance\":true,\"status\":\"active\"}"))
     .build();
 HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
 System.out.println(response.body());

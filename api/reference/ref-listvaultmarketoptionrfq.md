@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/vault-markets/options/rfq`** — Your option quote requests, newest first.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -16,12 +18,12 @@
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
 | `data` | ListVaultMarketOptionRfqItem[] | yes | The rows. |
+| `data.status` | string | yes | One of: `expired` \| `open` \| `cancelled` \| `filled`. |
 | `data.id` | string | yes |  |
 | `data.createdAt` | string | yes |  |
 | `data.expiresAt` | string | yes |  |
-| `data.status` | string | yes |  |
 | `data.closedAt` | string | no |  |
-| `data.side` | string | yes |  |
+| `data.side` | string | yes | One of: `buy` \| `sell`. |
 | `data.qtyMilli` | number | yes |  |
 | `data.filledMilli` | number | yes |  |
 | `data.contractId` | string | yes |  |
@@ -39,10 +41,10 @@
 {
   "data": [
     {
+      "status": "expired",
       "id": "string",
       "createdAt": "2024-01-01T00:00:00Z",
       "expiresAt": "2024-01-01T00:00:00Z",
-      "status": "open",
       "closedAt": "2024-01-01T00:00:00Z",
       "side": "buy",
       "qtyMilli": 0,
@@ -72,6 +74,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -87,6 +91,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -102,6 +108,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -117,6 +125,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -132,6 +142,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -147,6 +159,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

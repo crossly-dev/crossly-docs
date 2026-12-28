@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/mercari](https://crossly.net/guides/mercari)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 Mercari is a general resale marketplace in the US (and Japan). Almost anything sells there, from clothes and sneakers to electronics and home goods, and buyers expect a prepaid shipping label chosen by weight. It's one of the best "second marketplaces" to add next to Poshmark or eBay.
 
 Mercari is **live** in Crossly. It connects through the Crossly browser extension with your own Mercari login; publishing, edits, delisting and sale checks then run on Crossly's servers, with no tab needing to stay open.

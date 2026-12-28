@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/docs/creator-platform](https://crossly.net/docs/creator-platform)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 Make wearables, decor and card sets in Creator Studio and games on Crossly Carnival in Carnival Studio, sell them through the same marketplace that sells sneakers and slabs, and reach every player on the web, the phone apps and the native client.
 
 ## What you can make today
@@ -16,7 +18,9 @@ Make wearables, decor and card sets in Creator Studio and games on Crossly Carni
 
 ## Creator Studio and Carnival Studio
 
-Products to sell (items, card sets, assets) are made in Creator Studio, a tab of the seller Hub (`/studio/creator`). Games are made and run in Carnival Studio (`/studio/carnival`): the editor, your games, publishing, Team Create, the Toolbox, data stores, analytics and live ops. Earnings from every rail, games included, are in one view in Creator Studio.
+Products to sell (items, card sets, card games, assets) are made in Creator Studio, a tab of the seller Hub (`/studio/creator`). Card games are built there from your own card sets. Games are made and run in Carnival Studio (`/studio/carnival`): the editor, your games, publishing, Team Create, the Toolbox, analytics and live ops. Player data is not browsed on the site: open it in Crossly Studio's Data dock, or from a terminal with `crossly worlds data`. Earnings from every rail, games included, are in one view in Creator Studio.
+
+Everything Creator Studio does in the dashboard you can also do from your own tools, or by filling in a template and uploading it: tokens, the world kit, template formats, the SDK, the API and MCP are in [Creator Studio from code](https://crossly.net/docs/creator-studio).
 
 Both need a paid seller plan (Starter and up). The gate is server-side: every creator write route and its `/v1` twin refuses a free plan with a clear upgrade path, so an API integration and the web app always agree on who can publish. Buyers play and buy; they never need a creator plan.
 

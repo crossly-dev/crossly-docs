@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/world/decor/streets`** — Streets you may dress.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -23,9 +25,13 @@
 | `data.decor` | object | yes |  |
 | `data.decor.lamp` | string | no |  |
 | `data.decor.banner` | string | no |  |
-| `data.decor.bannerColour` | string | no |  |
+| `data.decor.bannerColour` | string | no | One of: `red` \| `green` \| `teal` \| `blue` \| `purple` \| `cream` \| `ink` \| `amber`. |
 | `data.decor.paving` | string | no |  |
 | `data.decor.arch` | string | no |  |
+| `data.storeId` | string | no | The store the street belongs to (s5-65; null: a platform street, or not stamped yet = the default store). |
+| `data.store` | object | no | The store that owns the app and is paid what it earns (spec DV1). Null = held until a store is chosen. |
+| `data.store.id` | string | yes |  |
+| `data.store.name` | string | yes |  |
 | `pagination` | object | no | Present only when the endpoint pages. Absent — not null — when it returns everything. |
 | `pagination.page` | integer | yes | 1-indexed page number. |
 | `pagination.limit` | integer | yes | Rows per page. |
@@ -48,6 +54,11 @@
         "bannerColour": "red",
         "paving": "string",
         "arch": "string"
+      },
+      "storeId": "string",
+      "store": {
+        "id": "string",
+        "name": "string"
       }
     }
   ],
@@ -71,6 +82,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -86,6 +99,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -101,6 +116,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -116,6 +133,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -131,6 +150,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -146,6 +167,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

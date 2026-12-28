@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/crossly-shipping](https://crossly.net/guides/crossly-shipping)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 Crossly Shipping lets you buy postage for your orders without leaving Crossly, at Crossly's negotiated rates. You don't need a shipping account of your own: you add money to a prepaid shipping balance, pick a rate, and print the label. The tracking number goes back to the marketplace automatically where the marketplace accepts it.
 
 Use Crossly Shipping for orders where you supply your own label: eBay (as an alternative to eBay's labels), Etsy, Shopify, Depop, Grailed, Mercari, Reverb, your own store channels and the Crossly marketplace, among others. Marketplaces that always send you a prepaid label, such as Poshmark, Vinted or OfferUp, don't need it. See [Orders and fulfillment](https://crossly.net/guides/orders-and-shipping#shipping-an-order) for which option each marketplace offers.

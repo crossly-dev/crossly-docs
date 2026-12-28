@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/vault-markets/positions/{id}`** — One position with its loans, auctions and custodian instruction log.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Parameters
 
 | Name | In | Type | Required | Description |
@@ -22,8 +24,8 @@
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
 | `loans` | GetVaultMarketPositionResponseLoans[] | yes |  |
-| `loans.id` | string | yes |  |
 | `loans.status` | string | yes |  |
+| `loans.id` | string | yes |  |
 | `loans.closedAt` | string | no |  |
 | `loans.openedAt` | string | yes |  |
 | `loans.vaultItemId` | string | yes |  |
@@ -41,7 +43,22 @@
 | `loans.recallDueAt` | string | no |  |
 | `loans.returnedVaultItemId` | string | no |  |
 | `loans.latePenaltyAccruedCents` | string | yes |  |
-| `auctions` | object[] | yes |  |
+| `auctions` | GetVaultMarketPositionResponseAuctionsItem[] | yes |  |
+| `auctions.status` | string | yes |  |
+| `auctions.id` | string | yes |  |
+| `auctions.kind` | string | yes | One of: `buy_in` \| `sell_off`. |
+| `auctions.startedAt` | string | yes |  |
+| `auctions.endsAt` | string | yes |  |
+| `auctions.reason` | string | yes |  |
+| `auctions.priceCents` |  | yes |  |
+| `auctions.checkedAt` | string | no |  |
+| `auctions.tradeId` | string | no |  |
+| `auctions.bidId` | string | no |  |
+| `auctions.askId` | string | no |  |
+| `auctions.vaultItemId` | string | no |  |
+| `auctions.positionId` | string | yes |  |
+| `auctions.markCents` |  | yes |  |
+| `auctions.settledAt` | string | no |  |
 | `instructions` | GetVaultMarketPositionResponseInstructions[] | yes |  |
 | `instructions.id` | string | yes |  |
 | `instructions.kind` | string | yes |  |
@@ -51,8 +68,8 @@
 | `instructions.createdAt` | string | yes |  |
 | `legs` | GetVaultMarketPositionResponseLegs[] | yes |  |
 | `legs.id` | string | yes |  |
-| `legs.side` | string | yes |  |
-| `legs.status` | string | yes |  |
+| `legs.side` | string | yes | One of: `ask` \| `bid`. |
+| `legs.status` | string | yes | One of: `cancelled` \| `filled` \| `working` \| `busted`. |
 | `legs.priceCents` | number | no |  |
 | `legs.proceedsCents` | number | no |  |
 | `legs.poolLoanCents` | number | yes |  |
@@ -62,13 +79,13 @@
 | `splits.slicePositionId` | string | yes |  |
 | `splits.parentPositionId` | string | yes |  |
 | `splits.units` | number | yes |  |
-| `splits.reason` | string | yes |  |
-| `splits.status` | string | yes |  |
-| `splits.action` | string | no |  |
+| `splits.reason` | string | yes | One of: `close` \| `auction` \| `recall`. |
+| `splits.status` | string | yes | One of: `split` \| `pending` \| `refused` \| `merged`. |
+| `splits.action` | string | no | One of: `close` \| `auction`. |
 | `splits.acted` | boolean | yes |  |
 | `splits.createdAt` | string | yes |  |
 | `id` | string | yes |  |
-| `kind` | string | yes |  |
+| `kind` | string | yes | One of: `short` \| `long`. |
 | `status` | string | yes |  |
 | `bookKey` | string | yes |  |
 | `variantId` | string | yes |  |
@@ -106,8 +123,8 @@
 {
   "loans": [
     {
-      "id": "string",
       "status": "string",
+      "id": "string",
       "closedAt": "2024-01-01T00:00:00Z",
       "openedAt": "2024-01-01T00:00:00Z",
       "vaultItemId": "string",
@@ -128,7 +145,23 @@
     }
   ],
   "auctions": [
-    {}
+    {
+      "status": "string",
+      "id": "string",
+      "kind": "buy_in",
+      "startedAt": "2024-01-01T00:00:00Z",
+      "endsAt": "2024-01-01T00:00:00Z",
+      "reason": "string",
+      "priceCents": {},
+      "checkedAt": "2024-01-01T00:00:00Z",
+      "tradeId": "string",
+      "bidId": "string",
+      "askId": "string",
+      "vaultItemId": "string",
+      "positionId": "string",
+      "markCents": {},
+      "settledAt": "2024-01-01T00:00:00Z"
+    }
   ],
   "instructions": [
     {
@@ -210,6 +243,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -225,6 +260,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -240,6 +277,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -255,6 +294,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -270,6 +311,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -285,6 +328,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

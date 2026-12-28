@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/docs/world-contests](https://crossly.net/docs/world-contests)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 A skill contest runs on a game placed in a place you own, for a window you set. The best score wins and ties go to whoever got there first. The score comes from the game's server-side logic, never from a player's client.
 
 ## Set one up

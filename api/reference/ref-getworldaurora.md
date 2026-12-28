@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/world/aurora`** — The Sales Aurora over the Commons in Crossly World: every real sale on Crossly in the last data.windowDays (30) days. data.total (sales in the window), data.families (key, label, colour, count per colour family: cards, coins, jewellery, electronics, media, fashion, toys, other) and data.sales (newest first, at most 48: family, ageHours, fresh -- sold in the last ten minutes, which shimmers). Aggregate only: no item, price, seller or platform. data.updatedAt is when it was read.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -19,12 +21,12 @@
 | `data.windowDays` | number | yes |  |
 | `data.total` | number | yes | Sales in the window (may be more than `sales`, which is capped). |
 | `data.families` | GetWorldAuroraResponseDataFamilies[] | yes | Per family, over the whole window. |
-| `data.families.key` | string | yes |  |
+| `data.families.key` | string | yes | One of: `other` \| `media` \| `cards` \| `coins` \| `jewellery` \| `electronics` \| `fashion` \| `toys`. |
 | `data.families.label` | string | yes |  |
 | `data.families.colour` | string | yes |  |
 | `data.families.count` | number | yes |  |
 | `data.sales` | GetWorldAuroraResponseDataSales[] | yes | Newest first, at most AURORA_MAX_RIBBONS. |
-| `data.sales.family` | string | yes |  |
+| `data.sales.family` | string | yes | One of: `other` \| `media` \| `cards` \| `coins` \| `jewellery` \| `electronics` \| `fashion` \| `toys`. |
 | `data.sales.ageHours` | number | yes | Whole hours since the sale (0 = this hour). |
 | `data.sales.fresh` | boolean | yes | Sold in the last AURORA_FRESH_MS. |
 | `data.updatedAt` | string | yes |  |
@@ -36,7 +38,7 @@
     "total": 0,
     "families": [
       {
-        "key": "media",
+        "key": "other",
         "label": "string",
         "colour": "string",
         "count": 0
@@ -44,7 +46,7 @@
     ],
     "sales": [
       {
-        "family": "media",
+        "family": "other",
         "ageHours": 0,
         "fresh": true
       }
@@ -63,6 +65,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -78,6 +82,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -93,6 +99,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -108,6 +116,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -123,6 +133,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -138,6 +150,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

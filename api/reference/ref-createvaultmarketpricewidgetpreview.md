@@ -7,6 +7,8 @@
 
 **`POST https://crossly.net/api/v1/vault-markets/price-widgets/preview`** — What a widget would show before you save it: `view` (value, move, quality, n, as-of, link back) and `html`, the exact page the iframe serves. Nothing is stored.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -17,7 +19,7 @@
 | --- | --- | --- | --- |
 | `view` | object | yes |  |
 | `view.id` | string | no |  |
-| `view.kind` | string | yes |  |
+| `view.kind` | string | yes | One of: `index` \| `mark`. |
 | `view.title` | string | yes | The market's or index's name. |
 | `view.subtitle` | string | no | The variant and grade (a market), or the index kind. |
 | `view.imageUrl` | string | no |  |
@@ -26,7 +28,7 @@
 | `view.changeBps` | number | no | The move over the range, from the first to the last point; null with fewer than two. |
 | `view.changeText` | string | no |  |
 | `view.points` | number[] | yes | Daily values for the sparkline (cents or level), oldest first. |
-| `view.quality` | string | yes |  |
+| `view.quality` | string | yes | One of: `none` \| `C` \| `A` \| `B`. |
 | `view.n` | number | yes |  |
 | `view.nText` | string | yes | "12 trades (30 d)" or "18 markets". |
 | `view.asOf` | string | no |  |
@@ -34,9 +36,9 @@
 | `view.href` | string | yes | Absolute; through the creator's affiliate link when they have an eligible code. |
 | `view.source` | string | yes |  |
 | `view.disclosure` | string | no | Shown whenever the link carries a creator's code. |
-| `view.range` | string | yes |  |
-| `view.layout` | string | yes |  |
-| `view.theme` | string | yes |  |
+| `view.range` | string | yes | One of: `1y` \| `1m` \| `3m` \| `6m` \| `5y`. |
+| `view.layout` | string | yes | One of: `chart` \| `compact`. |
+| `view.theme` | string | yes | One of: `auto` \| `light` \| `dark`. |
 | `html` | string | yes |  |
 | `frame` | object | yes |  |
 | `frame.width` | number | yes |  |
@@ -86,6 +88,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -101,6 +105,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -116,6 +122,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -131,6 +139,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -146,6 +156,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -161,6 +173,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

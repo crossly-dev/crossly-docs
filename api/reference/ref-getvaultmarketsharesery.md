@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/vault-markets/shares/series/{id}`** — One series: the offering, the share book depth, the latest fills, holders as share percentages (nobody named), buyouts and your vote, your orders and subscriptions.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Parameters
 
 | Name | In | Type | Required | Description |
@@ -24,7 +26,7 @@
 | `series` | object | yes |  |
 | `series.id` | string | yes |  |
 | `series.code` | string | yes |  |
-| `series.status` | string | yes |  |
+| `series.status` | string | yes | One of: `trading` \| `failed` \| `proposed` \| `qualifying` \| `offering` \| `closing` \| `lockup` \| `exit_pending` \| `wound_up`. |
 | `series.statusText` | string | yes |  |
 | `series.venue` | string | yes |  |
 | `series.practice` | boolean | yes |  |
@@ -75,11 +77,11 @@
 | `series.rights.shortable` | boolean | yes |  |
 | `series.href` | string | yes |  |
 | `series.dropAt` | string | no |  |
-| `series.allocationMode` | string | yes |  |
+| `series.allocationMode` | string | yes | One of: `fcfs` \| `pro_rata` \| `lottery`. |
 | `series.perPersonCapShares` | number | no |  |
 | `series.allocationWindowEndsAt` | string | no |  |
 | `series.allocatedAt` | string | no |  |
-| `series.tradingMode` | string | yes |  |
+| `series.tradingMode` | string | yes | One of: `continuous` \| `windows`. |
 | `series.holderCount` | number | no |  |
 | `series.isOriginator` | boolean | yes |  |
 | `series.canPostUpdates` | boolean | yes |  |
@@ -98,7 +100,7 @@
 | `tape.id` | string | yes |  |
 | `tape.shares` | number | yes |  |
 | `tape.priceCents` | number | yes |  |
-| `tape.makerSide` | string | yes |  |
+| `tape.makerSide` | string | yes | One of: `buy` \| `sell`. |
 | `tape.takerSide` | string | yes |  |
 | `tape.at` | string | yes |  |
 | `tape.settled` | boolean | yes |  |
@@ -116,7 +118,7 @@
 | `buyouts.myVote.choice` | string | no |  |
 | `buyouts.id` | string | yes |  |
 | `buyouts.seriesId` | string | yes |  |
-| `buyouts.kind` | string | yes |  |
+| `buyouts.kind` | string | yes | One of: `offer` \| `reserve`. |
 | `buyouts.offerCents` | number | yes |  |
 | `buyouts.markCents` | number | no |  |
 | `buyouts.status` | string | yes |  |
@@ -134,9 +136,9 @@
 | `my.orders` | ListVaultMarketShareOrdersItem[] | yes |  |
 | `my.orders.id` | string | yes |  |
 | `my.orders.seriesId` | string | yes |  |
-| `my.orders.side` | string | yes |  |
-| `my.orders.type` | string | yes |  |
-| `my.orders.tif` | string | yes |  |
+| `my.orders.side` | string | yes | One of: `buy` \| `sell`. |
+| `my.orders.type` | string | yes | One of: `limit` \| `market`. |
+| `my.orders.tif` | string | yes | One of: `gtc` \| `gtd` \| `ioc`. |
 | `my.orders.postOnly` | boolean | yes |  |
 | `my.orders.shares` | number | yes |  |
 | `my.orders.filledShares` | number | yes |  |
@@ -160,13 +162,13 @@
 | `drop.earlyOpensAt` | string | no |  |
 | `drop.myEarlyOpensAt` | string | no |  |
 | `drop.earlyAccessMinutes` | number | yes |  |
-| `drop.allocationMode` | string | yes |  |
+| `drop.allocationMode` | string | yes | One of: `fcfs` \| `pro_rata` \| `lottery`. |
 | `drop.allocationText` | string | yes |  |
 | `drop.perPersonCapShares` | number | no |  |
 | `drop.windowEndsAt` | string | no |  |
 | `drop.allocatedAt` | string | no |  |
 | `drop.lotterySeed` | string | no |  |
-| `drop.phase` | string | yes |  |
+| `drop.phase` | string | yes | One of: `open` \| `closed` \| `requests` \| `early_access` \| `announced`. |
 | `drop.countdownTo` | string | no |  |
 | `drop.countdownLabel` | string | no |  |
 | `drop.watchers` | number | yes |  |
@@ -177,7 +179,7 @@
 | `drop.priceNote` | string | yes |  |
 | `market` | object | yes |  |
 | `market.trading` | object | yes |  |
-| `market.trading.mode` | string | yes |  |
+| `market.trading.mode` | string | yes | One of: `continuous` \| `windows`. |
 | `market.trading.windows` | object[] | yes |  |
 | `market.trading.tz` | string | no |  |
 | `market.trading.open` | boolean | yes |  |
@@ -186,7 +188,7 @@
 | `market.trading.text` | string | yes |  |
 | `market.indicative` | object | yes |  |
 | `market.indicative.perShareCents` | number | yes |  |
-| `market.indicative.source` | string | yes |  |
+| `market.indicative.source` | string | yes | One of: `mid` \| `last` \| `offering`. |
 | `market.indicative.spreadBps` | number | no |  |
 | `market.indicative.impliedItemValueCents` | number | yes |  |
 | `market.indicative.quality` | string | yes |  |
@@ -227,7 +229,7 @@
   "series": {
     "id": "string",
     "code": "string",
-    "status": "proposed",
+    "status": "trading",
     "statusText": "string",
     "venue": "string",
     "practice": true,
@@ -510,6 +512,8 @@
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -523,6 +527,8 @@
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -536,6 +542,8 @@
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -549,6 +557,8 @@
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -562,6 +572,8 @@
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -575,6 +587,8 @@
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/storefront](https://crossly.net/guides/storefront)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 Your storefront is your own shop page on Crossly: your banner, your logo, your shelves of listings, your policies. Buyers reach it from your listings, your profile, a link you share, or your own domain if you connect one.
 
 You can run more than one store from one account. Each has its own name, URL, design and ship-from address. Your shipping and return policies, your payout account and your profile are shared across all of them.

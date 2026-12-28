@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/docs/api-sdk](https://crossly.net/docs/api-sdk)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 `@crossly/sdk` is the official TypeScript client for the Crossly public API. It's a thin wrapper around `fetch` that handles:
 
 - PAT authentication
@@ -44,7 +46,7 @@ const crossly = createClient({
 | Field | Default | Notes |
 | --- | --- | --- |
 | `pat` | (required) | Any Crossly API token: a personal access token (`crossly_pat_…`) or an OAuth app's access token (a JWT from `https://crossly.net/atlas/oauth2/token`). The constructor throws `CrosslyConfigError` for anything else. |
-| `baseUrl` | from the token | A `_test_` token goes to the sandbox (`https://sandbox.crossly.net/api`), anything else to `https://crossly.net/api`. Override for local dev. |
+| `baseUrl` | `https://crossly.net/api` | Live and test tokens alike (a `_test_` token acts on its [sandbox seller](https://crossly.net/docs/api-app-sandbox)). Override for local dev. |
 | `fetch` | `globalThis.fetch` | Inject a custom impl for Workers / older Node / mocking. |
 | `timeoutMs` | `30000` | Default per-request timeout (Promise rejects with `AbortError`). |
 | `userAgent` | (none) | Optional suffix on the SDK's default UA. |
@@ -83,8 +85,8 @@ const crossly = createClient({ pat: process.env.CROSSLY_PAT! });
 
 try {
   const { data } = await crossly.inventory.list({ status: 'active', limit: 50 });
-  for (const item of data as Array<{ id: string; defaultTitle: string; defaultPrice: string }>) {
-    console.log(item.id, item.defaultTitle, item.defaultPrice);
+  for (const item of data as Array<{ id: string; defaultTitle: string; quantity: number }>) {
+    console.log(item.id, item.defaultTitle, item.quantity);
   }
 } catch (err) {
   if (err instanceof CrosslyAPIError) {

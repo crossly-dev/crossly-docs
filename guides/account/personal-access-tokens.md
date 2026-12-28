@@ -3,7 +3,9 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/personal-access-tokens](https://crossly.net/guides/personal-access-tokens)**, the always-current version.
 
-Personal access tokens (PATs) authenticate API and MCP calls. They're long-lived, scoped credentials you mint from **Settings → API & webhooks**. PATs are how the MCP agent, your custom scripts, n8n / Zapier integrations, and any third-party tool talks to Crossly.
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
+Personal access tokens (PATs) authenticate API and MCP calls. They're long-lived, scoped credentials you mint from **Settings → API & developers**. PATs are how the MCP agent, your custom scripts, n8n / Zapier integrations, and any third-party tool talks to Crossly.
 
 Crossly shows the full token **once**, when you create it, and can't show or recover it later. Treat it like a password.
 
@@ -20,7 +22,7 @@ crossly_pat_<env>_<prefix8>_<secret32>
 
 ## Minting a token
 
-**Settings → API & webhooks → Personal Access Tokens → New Token**:
+**Settings → API & developers → Personal Access Tokens → New Token**:
 
 1. **Name** it (something descriptive — "Claude Desktop on laptop", "n8n staging", "Andre's MCP client")
 2. Pick the **Environment** (**live** on crossly.net)
@@ -114,7 +116,7 @@ Rotation is "delete old, mint new":
 1. Mint the new PAT
 2. Roll it out to wherever the old PAT was being used (Claude Desktop config, n8n credential, etc.)
 3. Verify the new PAT works
-4. Revoke the old PAT in **Settings → API & webhooks** (the bin icon on its row)
+4. Revoke the old PAT in **Settings → API & developers** (the bin icon on its row)
 
 Revocation takes effect within about a minute. Click the bin icon on its row and confirm **Yes, revoke**: any agent using the token stops working.
 
@@ -127,9 +129,9 @@ Best practice: rotate every 90 days. Mint over the API with an `expiresAt` if yo
 The environment is enforced:
 
 - **Live** tokens work on crossly.net, against your real account.
-- **Test** tokens work only on the sandbox (sandbox.crossly.net), and you mint them there. A test token never works on crossly.net, and a live token never works in the sandbox.
+- **Test** tokens act only on a sandbox seller: mint one on the seller under **Settings → API & developers → your app → Sandbox**. A test token never acts on your real account, and a live token never acts on a sandbox seller (`403 credential_environment_mismatch`). Both go to `https://crossly.net/api`.
 
-See [API sandbox](https://crossly.net/docs/api-sandbox).
+See [Sandbox](https://crossly.net/docs/api-app-sandbox).
 
 ## Rate limits
 

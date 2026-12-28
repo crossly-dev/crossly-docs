@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/vault-markets/share-cards`** — Your share cards (not taken down), each as the public sees it.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -17,10 +19,15 @@
 | --- | --- | --- | --- |
 | `data` | ListVaultMarketShareCardsItem[] | yes | The rows. |
 | `data.id` | string | yes |  |
-| `data.kind` | string | yes |  |
+| `data.kind` | string | yes | One of: `position` \| `unit` \| `portfolio` \| `index`. |
 | `data.verified` | boolean | yes |  |
 | `data.createdAt` | string | yes |  |
 | `data.showAmounts` | boolean | yes |  |
+| `data.owner` | object | yes |  |
+| `data.owner.handle` |  | yes |  |
+| `data.owner.displayName` | string | yes |  |
+| `data.owner.avatarUrl` |  | no |  |
+| `data.owner.profileUrl` |  | yes |  |
 | `data.title` | string | yes |  |
 | `data.subtitle` | string | no |  |
 | `data.imageUrl` | string | no |  |
@@ -28,7 +35,7 @@
 | `data.indexSlug` | string | no |  |
 | `data.mark` | object | no |  |
 | `data.mark.cents` | number | no |  |
-| `data.mark.quality` | string | yes |  |
+| `data.mark.quality` | string | yes | One of: `none` \| `C` \| `A` \| `B`. |
 | `data.mark.asOf` | string | no |  |
 | `data.level` | object | no |  |
 | `data.level.value` | number | no |  |
@@ -38,10 +45,10 @@
 | `data.level.insufficient` | boolean | yes |  |
 | `data.change` | object | yes |  |
 | `data.change.bps` | number | no |  |
-| `data.change.since` | string | no | What the % is measured from. |
+| `data.change.since` | string | no | What the % is measured from. One of: `fill` \| `entry` \| `cost` \| `inception`. |
 | `data.change.sinceAt` | string | no |  |
-| `data.change.state` | string | yes |  |
-| `data.change.side` | string | no |  |
+| `data.change.state` | string | yes | One of: `live` \| `open` \| `closed` \| `sold` \| `held` \| `gone`. |
+| `data.change.side` | string | no | One of: `short` \| `long` \| `own`. |
 | `data.amounts` | object | no | Only when the owner turned amounts on. |
 | `data.amounts.fillCents` | number | no |  |
 | `data.amounts.exitCents` | number | no |  |
@@ -72,6 +79,12 @@
       "verified": true,
       "createdAt": "string",
       "showAmounts": true,
+      "owner": {
+        "handle": {},
+        "displayName": "string",
+        "avatarUrl": {},
+        "profileUrl": {}
+      },
       "title": "string",
       "subtitle": "string",
       "imageUrl": "string",
@@ -91,7 +104,7 @@
       },
       "change": {
         "bps": 0,
-        "since": "entry",
+        "since": "fill",
         "sinceAt": "string",
         "state": "live",
         "side": "short"
@@ -134,6 +147,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -149,6 +164,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -164,6 +181,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -179,6 +198,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -194,6 +215,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -209,6 +232,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

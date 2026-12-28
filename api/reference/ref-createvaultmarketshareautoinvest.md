@@ -7,6 +7,47 @@
 
 **`POST https://crossly.net/api/v1/vault-markets/shares/auto-invest`** — Start auto-invest: `amountCents` ($5-$10,000) `every` week or month into `seriesIds` (equal weights) or `targets` (seriesId + weightBps summing to 10,000) or a `basketId` (with `rebalance` to keep your own shares on its weights). Whole shares only; the rest rolls over. Offerings are subscribed at their price; trading books are bought at the best ask up to `maxPremiumBps` over the indicative value. `practice` runs it on paper.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
+### Request body (`application/json`)
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `amountCents` | number | yes |  |
+| `every` | string | yes | One of: `weekly` \| `monthly`. |
+| `seriesIds` | string[] | no |  |
+| `targets` | SeriesIdWeightBps[] | no |  |
+| `targets.seriesId` | string | yes |  |
+| `targets.weightBps` | number | yes |  |
+| `basketId` |  | no |  |
+| `maxPremiumBps` | number | no |  |
+| `rebalance` | boolean | no |  |
+| `practice` | boolean | no |  |
+| `startAt` |  | no |  |
+| `requestId` |  | no |  |
+
+```json
+{
+  "amountCents": 0,
+  "every": "weekly",
+  "seriesIds": [
+    "string"
+  ],
+  "targets": [
+    {
+      "seriesId": "string",
+      "weightBps": 0
+    }
+  ],
+  "basketId": {},
+  "maxPremiumBps": 0,
+  "rebalance": true,
+  "practice": true,
+  "startAt": {},
+  "requestId": {}
+}
+```
+
 ### Responses
 
 **200** — OK
@@ -18,17 +59,17 @@
 | `id` | string | yes |  |
 | `venue` | string | yes |  |
 | `practice` | boolean | yes |  |
-| `targetKind` | string | yes |  |
+| `targetKind` | string | yes | One of: `series` \| `basket`. |
 | `basketId` | string | no |  |
-| `targets` | ListVaultMarketShareAutoInvestItemTargets[] | yes |  |
+| `targets` | SeriesIdWeightBps[] | yes |  |
 | `targets.seriesId` | string | yes |  |
 | `targets.weightBps` | number | yes |  |
 | `amountCents` | number | yes |  |
-| `every` | string | yes |  |
+| `every` | string | yes | One of: `weekly` \| `monthly`. |
 | `carryCents` | number | yes |  |
 | `maxPremiumBps` | number | yes |  |
 | `rebalance` | boolean | yes |  |
-| `status` | string | yes |  |
+| `status` | string | yes | One of: `active` \| `paused` \| `cancelled`. |
 | `nextRunAt` | string | no |  |
 | `lastRunAt` | string | no |  |
 | `createdAt` | string | yes |  |
@@ -48,7 +89,7 @@
     }
   ],
   "amountCents": 0,
-  "every": "monthly",
+  "every": "weekly",
   "carryCents": 0,
   "maxPremiumBps": 0,
   "rebalance": true,
@@ -69,6 +110,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -84,6 +127,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -99,6 +144,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -114,6 +161,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -129,6 +178,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -144,6 +195,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -156,7 +209,9 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
 
 ```curl
 curl -X POST "https://crossly.net/api/v1/vault-markets/shares/auto-invest" \
-  -H "Authorization: Bearer $CROSSLY_API_KEY"
+  -H "Authorization: Bearer $CROSSLY_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"amountCents":0,"every":"weekly","seriesIds":["string"],"targets":[{"seriesId":"string","weightBps":0}],"basketId":{},"maxPremiumBps":0,"rebalance":true,"practice":true,"startAt":{},"requestId":{}}'
 ```
 
 **TypeScript**
@@ -166,7 +221,9 @@ const res = await fetch('https://crossly.net/api/v1/vault-markets/shares/auto-in
   method: 'POST',
   headers: {
     'Authorization': 'Bearer $CROSSLY_API_KEY',
+    'Content-Type': 'application/json',
   },
+  body: JSON.stringify({"amountCents":0,"every":"weekly","seriesIds":["string"],"targets":[{"seriesId":"string","weightBps":0}],"basketId":{},"maxPremiumBps":0,"rebalance":true,"practice":true,"startAt":{},"requestId":{}}),
 });
 const data = await res.json();
 ```
@@ -181,7 +238,9 @@ res = requests.request(
     "https://crossly.net/api/v1/vault-markets/shares/auto-invest",
     headers={
     "Authorization": "Bearer $CROSSLY_API_KEY",
+    "Content-Type": "application/json",
     },
+    json={"amountCents": 0, "every": "weekly", "seriesIds": ["string"], "targets": [{"seriesId": "string", "weightBps": 0}], "basketId": {}, "maxPremiumBps": 0, "rebalance": True, "practice": True, "startAt": {}, "requestId": {}},
 )
 data = res.json()
 ```
@@ -195,11 +254,13 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"strings"
 )
 
 func main() {
-	req, _ := http.NewRequest("POST", "https://crossly.net/api/v1/vault-markets/shares/auto-invest", nil)
+	req, _ := http.NewRequest("POST", "https://crossly.net/api/v1/vault-markets/shares/auto-invest", strings.NewReader(`{"amountCents":0,"every":"weekly","seriesIds":["string"],"targets":[{"seriesId":"string","weightBps":0}],"basketId":{},"maxPremiumBps":0,"rebalance":true,"practice":true,"startAt":{},"requestId":{}}`))
 	req.Header.Set("Authorization", "Bearer $CROSSLY_API_KEY")
+	req.Header.Set("Content-Type", "application/json")
 	res, _ := http.DefaultClient.Do(req)
 	defer res.Body.Close()
 	body, _ := io.ReadAll(res.Body)
@@ -215,7 +276,8 @@ $ch = curl_init();
 curl_setopt($ch, CURLOPT_URL, 'https://crossly.net/api/v1/vault-markets/shares/auto-invest');
 curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'POST');
 curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-curl_setopt($ch, CURLOPT_HTTPHEADER, ['Authorization: Bearer $CROSSLY_API_KEY']);
+curl_setopt($ch, CURLOPT_HTTPHEADER, ['Authorization: Bearer $CROSSLY_API_KEY', 'Content-Type: application/json']);
+curl_setopt($ch, CURLOPT_POSTFIELDS, '{"amountCents":0,"every":"weekly","seriesIds":["string"],"targets":[{"seriesId":"string","weightBps":0}],"basketId":{},"maxPremiumBps":0,"rebalance":true,"practice":true,"startAt":{},"requestId":{}}');
 $response = curl_exec($ch);
 curl_close($ch);
 echo $response;
@@ -230,6 +292,8 @@ require 'uri'
 uri = URI('https://crossly.net/api/v1/vault-markets/shares/auto-invest')
 req = Net::HTTP::Post.new(uri)
 req['Authorization'] = 'Bearer $CROSSLY_API_KEY'
+req['Content-Type'] = 'application/json'
+req.body = '{"amountCents":0,"every":"weekly","seriesIds":["string"],"targets":[{"seriesId":"string","weightBps":0}],"basketId":{},"maxPremiumBps":0,"rebalance":true,"practice":true,"startAt":{},"requestId":{}}'
 res = Net::HTTP.start(uri.hostname, uri.port, use_ssl: uri.scheme == 'https') do |http|
   http.request(req)
 end
@@ -247,7 +311,8 @@ HttpClient client = HttpClient.newHttpClient();
 HttpRequest request = HttpRequest.newBuilder()
     .uri(URI.create("https://crossly.net/api/v1/vault-markets/shares/auto-invest"))
     .header("Authorization", "Bearer $CROSSLY_API_KEY")
-    .method("POST", BodyPublishers.noBody())
+    .header("Content-Type", "application/json")
+    .method("POST", BodyPublishers.ofString("{\"amountCents\":0,\"every\":\"weekly\",\"seriesIds\":[\"string\"],\"targets\":[{\"seriesId\":\"string\",\"weightBps\":0}],\"basketId\":{},\"maxPremiumBps\":0,\"rebalance\":true,\"practice\":true,\"startAt\":{},\"requestId\":{}}"))
     .build();
 HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
 System.out.println(response.body());

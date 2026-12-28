@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/world/arcade`** — The Arcade in Crossly World: data.cabinets (slot, where it stands, host -- piece, price_guess or empty --, game, title, blurb, the piece it hosts and where, record, packageId and thumbnail for a creator game from the Game Directory, players) and data.scores (the High Score wall: per game a title, kind -- leaderboard, record or top -- and up to five ASCII lines; a name shows only for somebody who chose to be seen by name, everyone else is "A player"), plus creatorGames (creator games with a cabinet now). Games are played in the world.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -20,22 +22,22 @@
 | `data.cabinets.slot` | number | yes |  |
 | `data.cabinets.position` | number[] | yes | The cabinet body's spot (its back to the wall). |
 | `data.cabinets.rotationY` | number | yes |  |
-| `data.cabinets.host` | string | yes |  |
+| `data.cabinets.host` | string | yes | One of: `price_guess` \| `piece` \| `empty`. |
 | `data.cabinets.game` | string | yes | `arcade_cabinet`, `price_guess`, `connect_four`..., `c_<handle>` for a creator's game, '' when empty. |
 | `data.cabinets.title` | string | yes | On its screen and the wall: ASCII, at most 22 characters. |
 | `data.cabinets.blurb` | string | yes | One line for the HUD card. |
 | `data.cabinets.piece` | object | no | The interactive piece it hosts, where it stands; null for Price Guess and an empty cabinet. |
 | `data.cabinets.pieceIsCabinet` | boolean | yes | True when the piece IS the cabinet (Light Chase): no body is drawn for this slot. |
-| `data.cabinets.record` | string | no |  |
+| `data.cabinets.record` | string | no | One of: `light_chase` \| `basketball` \| `trivia` \| `claw`. |
 | `data.cabinets.packageId` | string | no | A creator's game: the directory id and thumbnail, the leaderboard order. |
 | `data.cabinets.thumbnail` | string | no |  |
-| `data.cabinets.scoreOrder` | string | no |  |
+| `data.cabinets.scoreOrder` | string | no | One of: `asc` \| `desc`. |
 | `data.cabinets.players` | string | yes |  |
 | `data.cabinets.accent` | number | yes | Index into ARCADE_NEON: the screen's accent. |
 | `data.scores` | GetWorldArcadeResponseDataScores[] | yes |  |
 | `data.scores.game` | string | yes | The cabinet's `game`. |
 | `data.scores.title` | string | yes |  |
-| `data.scores.kind` | string | yes | `leaderboard`: Price Guess's ranking; `record`: a piece's room record; `top`: a creator game's best scores. |
+| `data.scores.kind` | string | yes | `leaderboard`: Price Guess's ranking; `record`: a piece's room record; `top`: a creator game's best scores. One of: `top` \| `record` \| `leaderboard`. |
 | `data.scores.lines` | string[] | yes | ASCII, at most ARCADE_SCORE_ROWS. |
 | `data.creatorGames` | number | yes | Creators' games live in the Arcade right now. |
 
@@ -73,7 +75,7 @@
       {
         "game": "string",
         "title": "string",
-        "kind": "record",
+        "kind": "top",
         "lines": [
           "string"
         ]
@@ -93,6 +95,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -108,6 +112,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -123,6 +129,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -138,6 +146,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -153,6 +163,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -168,6 +180,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

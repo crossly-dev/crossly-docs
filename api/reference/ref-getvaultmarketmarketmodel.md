@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/vault-markets/market-model/{bookKey}`** — How a book key trades: its liquidity tier (A continuous, B call auction every 15 minutes, C daily call, D listings only), the call collecting now with its indicative price and volume and nominal close, the next call, the LULD band and any limit state, pause or halt.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Parameters
 
 | Name | In | Type | Required | Description |
@@ -22,7 +24,7 @@
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
 | `bookKey` | string | yes |  |
-| `tier` | string | yes |  |
+| `tier` | string | yes | One of: `C` \| `A` \| `B` \| `D`. |
 | `label` | string | yes |  |
 | `explainer` | string | yes |  |
 | `score` | number | no |  |
@@ -31,35 +33,35 @@
 | `risk.leverage` | boolean | yes |  |
 | `risk.shorts` | boolean | yes |  |
 | `risk.markRisk` | boolean | yes |  |
-| `mode` | string | yes |  |
+| `mode` | string | yes | One of: `call` \| `continuous`. |
 | `call` | object | no |  |
 | `call.id` | string | yes |  |
-| `call.kind` | string | yes |  |
+| `call.kind` | string | yes | One of: `daily` \| `open` \| `buy_in` \| `sell_off` \| `reopen` \| `periodic`. |
 | `call.opensAt` | string | yes |  |
 | `call.closesAt` | string | yes | The published close; the real one is up to 5 s either side of it, at random. |
 | `call.closeJitterSeconds` | number | yes |  |
 | `call.indicativeCents` | number | no |  |
 | `call.indicativeVolume` | number | no |  |
-| `call.imbalanceSide` | string | no |  |
+| `call.imbalanceSide` | string | no | One of: `buy` \| `sell`. |
 | `call.indicativeAt` | string | no |  |
 | `call.band` | object | no |  |
 | `call.band.lowerCents` | number | yes |  |
 | `call.band.upperCents` | number | yes |  |
 | `upcoming` | GetVaultMarketMarketModelResponseUpcoming[] | yes |  |
 | `upcoming.id` | string | yes |  |
-| `upcoming.kind` | string | yes |  |
+| `upcoming.kind` | string | yes | One of: `daily` \| `open` \| `buy_in` \| `sell_off` \| `reopen` \| `periodic`. |
 | `upcoming.opensAt` | string | yes |  |
 | `upcoming.closesAt` | string | yes | The published close; the real one is up to 5 s either side of it, at random. |
 | `upcoming.closeJitterSeconds` | number | yes |  |
 | `upcoming.indicativeCents` | number | no |  |
 | `upcoming.indicativeVolume` | number | no |  |
-| `upcoming.imbalanceSide` | string | no |  |
+| `upcoming.imbalanceSide` | string | no | One of: `buy` \| `sell`. |
 | `upcoming.indicativeAt` | string | no |  |
 | `upcoming.band` | object | no |  |
 | `upcoming.band.lowerCents` | number | yes |  |
 | `upcoming.band.upperCents` | number | yes |  |
 | `nextCall` | object | no |  |
-| `nextCall.kind` | string | yes |  |
+| `nextCall.kind` | string | yes | One of: `daily` \| `open` \| `buy_in` \| `sell_off` \| `reopen` \| `periodic`. |
 | `nextCall.closesAt` | string | yes |  |
 | `luld` | object | no |  |
 | `luld.referenceCents` | number | no |  |
@@ -69,7 +71,7 @@
 | `luld.band.lowerCents` | number | yes |  |
 | `luld.band.upperCents` | number | yes |  |
 | `luld.opening` | boolean | yes |  |
-| `luld.phase` | string | yes |  |
+| `luld.phase` | string | yes | One of: `limit` \| `paused` \| `normal`. |
 | `luld.limitSince` | string | no |  |
 | `luld.pausedUntil` | string | no |  |
 | `halt` | object | no |  |
@@ -92,7 +94,7 @@
   "mode": "call",
   "call": {
     "id": "string",
-    "kind": "open",
+    "kind": "daily",
     "opensAt": "string",
     "closesAt": "string",
     "closeJitterSeconds": 0,
@@ -108,7 +110,7 @@
   "upcoming": [
     {
       "id": "string",
-      "kind": "open",
+      "kind": "daily",
       "opensAt": "string",
       "closesAt": "string",
       "closeJitterSeconds": 0,
@@ -123,7 +125,7 @@
     }
   ],
   "nextCall": {
-    "kind": "open",
+    "kind": "daily",
     "closesAt": "string"
   },
   "luld": {
@@ -155,6 +157,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -170,6 +174,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -185,6 +191,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -200,6 +208,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -215,6 +225,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -230,6 +242,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/vault-markets/risk-report`** — Historical VaR 95/99 1d/10d and Bangia LVaR (model figures: labelled, with n and a band, null below the data threshold), stress scenarios (category −30%, CBX −50%, books thin to 25%, index drawdowns), concentration and counterparty exposure.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -17,7 +19,7 @@
 | --- | --- | --- | --- |
 | `account` | object | yes |  |
 | `account.accountId` | string | yes |  |
-| `account.kind` | string | yes |  |
+| `account.kind` | string | yes | One of: `individual` \| `subaccount`. |
 | `account.label` | string | yes |  |
 | `account.subaccountId` | string | no |  |
 | `account.entityId` | string | no |  |
@@ -117,13 +119,21 @@
 | `concentration.perKey.shareOfVaultStockBps` | number | no |  |
 | `concentration.perKey.shareOfAdvBps` | number | no | Units held over the key's average daily volume, in bps (10,000 = a full day of volume). |
 | `concentration.perKey.daysToLiquidate` | number | no |  |
+| `counterparty` | object | yes |  |
+| `counterparty.note` | string | yes |  |
+| `counterparty.loans` |  | yes |  |
+| `counterparty.byState` |  | yes |  |
+| `counterparty.collateralCoverageBps` |  | no |  |
+| `counterparty.insurance` |  | yes |  |
+| `counterparty.lentValueCents` | number | no |  |
+| `counterparty.collateralCents` | number | no |  |
 | `partnerDcm` | object | yes |  |
 | `partnerDcm.positions` | GetVaultMarketRiskReportResponsePartnerDcmPositions[] | yes |  |
 | `partnerDcm.positions.symbol` | string | yes |  |
 | `partnerDcm.positions.kind` | string | no |  |
 | `partnerDcm.positions.indexSlug` | string | no |  |
 | `partnerDcm.positions.categorySlug` | string | no |  |
-| `partnerDcm.positions.side` | string | yes |  |
+| `partnerDcm.positions.side` | string | yes | One of: `short` \| `long`. |
 | `partnerDcm.positions.contracts` | number | yes |  |
 | `partnerDcm.positions.markPrice` | number | no |  |
 | `partnerDcm.positions.signedNotionalCents` | number | no | Long +, short -, at the partner's mark; null for options or without a spec. |
@@ -367,6 +377,15 @@
       }
     ]
   },
+  "counterparty": {
+    "note": "string",
+    "loans": {},
+    "byState": {},
+    "collateralCoverageBps": {},
+    "insurance": {},
+    "lentValueCents": 0,
+    "collateralCents": 0
+  },
   "partnerDcm": {
     "positions": [
       {
@@ -430,6 +449,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -445,6 +466,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -460,6 +483,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -475,6 +500,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -490,6 +517,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -505,6 +534,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

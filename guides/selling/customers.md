@@ -3,9 +3,11 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/customers](https://crossly.net/guides/customers)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 Your buyers are spread across a dozen marketplaces, and none of them tells you that the person who just bought on Mercari also bought from you on Poshmark last month. **Customers** pulls every buyer from every order into one list, so you can see who your repeat buyers are, what they spend, and how they behave.
 
-Open **Orders** in the sidebar and click the **Customers** tab: "Everyone who has bought from you, across every platform." (Old links to /customers land here.)
+Open **Orders** in the sidebar and click the **Customers** tab: "Everyone who has bought from you, across every platform." Its address is /orders/customers (old links to /customers land here).
 
 ## How customers are built
 
@@ -26,7 +28,7 @@ The list shows **Repeat** (marked for buyers with more than one order), **Buyer*
 
 ## A customer's profile
 
-Click a buyer to open their profile.
+Click a buyer to open their profile. Each buyer has their own page at `/orders/customers/<username>`, so you can refresh it or share the link, and Back returns you to the list.
 
 - **Header**: name, avatar, **Repeat buyer** and **Verified buyer** badges, and the marketplaces they buy on.
 - **Lifetime** stats: **Orders**, **Total spent**, **Avg order**, **Platforms**, **First order**, **Last order**, plus how many orders were **Cancelled**, how many **Returns** and **Disputes** they've had, and how many **Messages** and **Offers** they've sent you.
@@ -50,11 +52,11 @@ Tick buyers (or select all) to:
 
 ## Connecting a CRM
 
-To keep buyers in your own marketing tools, go to **Settings → Add-ons → CRM Integrations**:
+To keep buyers in your own marketing tools, go to **Settings → Integrations** and click **Connect CRM**, then pick one. It then shows under **CRM** on the same page:
 
-- **HubSpot**, **Salesforce**, **Pipedrive** and **Zoho** connect with one click.
+- **HubSpot**, **Salesforce**, **Pipedrive** and **Zoho CRM** connect with one click.
 - **Mailchimp** adds buyers to an audience (with your Mailchimp API key).
-- **Custom CRM (webhook)** sends buyers to any address in any JSON shape you define.
+- **Custom webhook** sends buyers to any address in any JSON shape you define.
 
 Then use **Export to CRM** on the customer list, or automate it: the **Push buyer to CRM** action with **When a listing sells** or **When an order ships** adds every new buyer automatically. See [Automation rules](https://crossly.net/guides/automation-rules).
 

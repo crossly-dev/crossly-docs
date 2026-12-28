@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/creating-listings](https://crossly.net/guides/creating-listings)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 A **listing** is what you publish: the title, description, photos, price and details buyers see. You write it once in Crossly's **Crosslister form**, and Crossly turns it into a listing on every marketplace you choose, each in that marketplace's own format. This guide walks through the form from top to bottom. [Crossposting](https://crossly.net/guides/crossposting) covers the second half: the per-marketplace tabs and publishing.
 
 ## Four ways to start a listing
@@ -29,22 +31,22 @@ The top bar shows the listing's state: **UNSAVED**, **SAVED**, **PLATFORM CHANGE
 
 ## The Crosslister form, section by section
 
-### Link an inventory item (optional)
-
-"Pick one item to link it (auto-fills every empty field — title, photos, brand, condition, sizes, weight, tags). Add several to sell them together as a bundle — a sale decrements every item's stock and delists the rest." Linking matters: it's how Crossly knows which stock to reduce when the listing sells. See [Inventory basics](https://crossly.net/guides/inventory-model).
-
 ### Item Photos & Video
 
-Drag in photos (the first is the cover) and reorder them. Under the photos you can **Add product video (optional)**. Video is sent to Crossly Shop, eBay, Etsy, Shopify, Poshmark and Facebook Marketplace; other marketplaces don't receive video yet. With no photos, **No photos yet? Generate one with AI** can create one (listings that include AI images or video are marked as such). See [Photos](https://crossly.net/guides/inventory-photos).
+Drag in photos (the first is the cover) and reorder them. The **Add media** tile at the end of the row offers **Upload photos**, **Upload video** (one product clip) and **Generate with AI**; you can also drop photos and a clip on it together. Video is sent to Crossly Shop, eBay, Etsy, Shopify, Poshmark and Facebook Marketplace; other marketplaces don't receive video yet (the line under the photos says so). **Guess category from photo** and **Photo Studio** sit at the top of the section. Switch on **Includes AI media** if the listing has AI images or video made elsewhere (photos generated here are labelled automatically). See [Photos](https://crossly.net/guides/inventory-photos).
 
 ### Sale mode
 
-How the listing sells: **Fixed price** (every marketplace), **Auction**, **Dutch auction**, **Trade**, **Pre-order** or **For rent**. Modes other than fixed price only work on some marketplaces, and the others are switched off while that mode is on. See [Sale modes](https://crossly.net/guides/sale-modes).
+How the listing sells: pick one of **Fixed price** (every marketplace), **Auction**, **Dutch auction** or **Trade**, and switch on **Pre-order** or **For rent** beside it. The line underneath shows which marketplaces the choice publishes to; hover a mode to see its marketplaces. Modes other than fixed price only work on some marketplaces, and the others are switched off while that mode is on. See [Sale modes](https://crossly.net/guides/sale-modes).
 
 ### Item Details
 
+At the top of the section:
+
+- **Fill with AI** fills everything below it (details, title, description and package) and asks first: **Fill missing only** or **Overwrite**. See [AI listing tools](https://crossly.net/guides/ai-listing-tools).
+- **Variations** sells the item in several sizes or colours, each option with its own price, stock and SKU. It shows which of your marketplaces get one listing with a picker and which get separate listings. Switching it on moves this listing's Size, SKU and Listable units into the variation table (a new listing is saved as a draft first). Once the group exists, its options and **Publish group** appear under the header.
 - **Title**: e.g. "Nike Air Max 90 - White/Black - Size 10".
-- **Description**. Next to title and description, the AI button offers **Generate new**, **Rewrite** and **Polish the text you already have**. See [AI listing tools](https://crossly.net/guides/ai-listing-tools).
+- **Description**.
 - **Brand**: search or type. Crossly matches it to each marketplace's brand list.
 - **Condition**, and for refurbished items **Refurbished tier**, **Warranty (months)** and **Battery health (%)**. Marketplaces without a refurbished option publish the item as "New" with the tier added to the description.
 - **Category**: one Crossly category; Crossly maps it to each marketplace ([Categories and sizes](https://crossly.net/guides/categories-and-sizes)).
@@ -53,25 +55,25 @@ How the listing sells: **Fixed price** (every marketplace), **Auction**, **Dutch
 - **Tags**.
 - **SKU**, auto-filled from your SKU template if you have one.
 
+### Inventory item
+
+The linked inventory item shows as a row; the green **+** next to it opens a dialog to search, pick or create items. Picking one links it and auto-fills every empty field (title, photos, brand, condition, sizes, weight, tags). Tick **Sell as a bundle** in that dialog to link several items (a sale decrements every item's stock and delists the rest) or, on a saved listing, to bundle other listings of yours. Linking matters: it's how Crossly knows which stock to reduce when the listing sells. See [Inventory basics](https://crossly.net/guides/inventory-model).
+
 ### Price
 
 - **Price**: required, "every marketplace needs a price". Under it, Crossly can show **Comparable sales** ("Use this as the listing price") and a **Sell-through estimate**. See [Pricing tools](https://crossly.net/guides/pricing-tools).
-- **Price per marketplace**: a different price on specific marketplaces (for example to cover a higher fee).
 - **Cost of Goods**: "Enter the price you paid on this item." Used for profit in Analytics, never shown to buyers.
+- **Listable units**: how many you have to sell. Price, Cost of Goods and Listable units sit on one line.
+- **Accept best offers** sits under that line, with its auto-accept and auto-decline amounts.
+- A different price on one marketplace is set on that marketplace's own tab (**Price on [marketplace]**).
 - Auction, Dutch auction and Pre-order fields appear here when you pick those modes.
 
 ### Shipping & policies
 
-- **Return policy**, **Shipping policy**, **Payment policy**: each starts on your default policy from **Settings → Policies** (marked **· Default**). Pick another policy, **Use platform default**, or on eBay one of your eBay business policies under **Import from eBay**. **Save current as preset** saves this listing's terms as a new policy. A listing left on the default follows it if you change the default later. See [Policy presets](https://crossly.net/guides/policy-presets).
-- **Buyer pays for shipping**: **A flat rate** (enter the **Shipping charge**), **Nothing: free shipping**, or **Buyer pays: calculated at checkout**, where the buyer pays the live rate of the label Crossly buys for the parcel. Calculated picks your calculated shipping policy, or creates one if you don't have one. Marketplaces without calculated shipping get the flat rate from that policy.
-- **Accept best offers**: applies on Poshmark, Mercari, Grailed, eBay and OfferUp.
-- **Allow local pickup**: defaults from your connection settings; flip it per listing. Crossly names the selected marketplaces that don't support pickup (they list as shipping-only).
-- **Who pays shipping?**: **Use platform default**, **I'll pay shipping (free for buyer)** or **Buyer pays calculated rate**, for the marketplaces that ask (Mercari, Depop, Vinted, OfferUp and Crossly).
-- **Handling time (days)**: eBay handling time, Etsy processing time, Walmart and Amazon ship-by.
-- **Returns**: **Use platform default**, **Accept returns** or **No returns** (eBay, Etsy, Mercari).
-- **Item location (zip)**: used by eBay's shipping calculator, OfferUp and Facebook radius search, and Mercari.
-
-The fields in the lower row only appear when a marketplace you've selected uses them.
+- **Return policy**, **Shipping policy**, **Payment policy**: the section shows just these three. Each starts on your default policy from **Settings → Policies** (marked **· Default**). Pick another policy, **Use platform default**, or on eBay one of your eBay business policies under **Import from eBay**. A listing left on the default follows it if you change the default later. See [Policy presets](https://crossly.net/guides/policy-presets).
+- Your policies carry the shipping charge, who pays shipping, handling time, returns and their window, the ship-from ZIP and local pickup. Under each picker Crossly checks the policy against every marketplace you've selected and names anything one of them still needs (for example "Missing for Mercari: who pays shipping"). **Edit policy** opens that policy right there without leaving the form; **Create policy** makes one when you're on a platform default.
+- **Adjust for this listing** opens the same terms prefilled from your policies, for a one-off change. **Apply** only turns on when the changed terms still satisfy every selected marketplace, and **Reset to policy** puts a field back.
+- **Accept best offers** lives under **Price**.
 
 ### Package Details
 

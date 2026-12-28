@@ -7,6 +7,8 @@
 
 **`POST https://crossly.net/api/v1/vault-markets/predictions/proposals`** — Propose a market: an index slug or a book key, a shape (close at or above / at or below, between, touch), its strike(s) and an expiry. Ops review it; once listed you earn the creator share of Crossly's take on its fees.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -19,10 +21,10 @@
 | `userId` | string | no |  |
 | `reviewedBy` | string | no |  |
 | `id` | string | yes |  |
-| `underlyingKind` | string | yes |  |
+| `underlyingKind` | string | yes | One of: `index` \| `book_key`. |
 | `underlyingRef` | string | yes |  |
 | `underlyingName` | string | no |  |
-| `shape` | string | yes |  |
+| `shape` | string | yes | One of: `range` \| `bucket` \| `close_above` \| `close_below` \| `touch` \| `outperform`. |
 | `strike` | number | no |  |
 | `strikeLow` | number | no |  |
 | `strikeHigh` | number | no |  |
@@ -30,7 +32,7 @@
 | `note` | string | no |  |
 | `referenceValue` | number | no |  |
 | `problems` | string[] | yes |  |
-| `status` | string | yes |  |
+| `status` | string | yes | One of: `pending` \| `approved` \| `rejected` \| `listed` \| `withdrawn`. |
 | `decisionNote` | string | no |  |
 | `reviewedAt` | string | no |  |
 | `marketId` | string | no |  |
@@ -74,6 +76,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -89,6 +93,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -104,6 +110,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -119,6 +127,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -134,6 +144,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -149,6 +161,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

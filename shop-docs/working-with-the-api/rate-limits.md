@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/shop/docs/rate-limits](https://crossly.net/shop/docs/rate-limits)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/shop/docs/llms.txt](https://crossly.net/shop/docs/llms.txt).
+
 Buyer API quotas are counted **per token**, in fixed 60-second windows. For an OAuth app, "token" means your app's grant on one shopper's account: each person who connects your app gets their own bucket, and one busy user cannot starve the others.
 
 ## The quotas

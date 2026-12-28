@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/vault-markets/options/contracts/{id}`** — One option contract: its terms, the self-venue book and tape, its published daily settlement prices and, once settled, its settlement (value, source, flagged, and the hash chained to the previous settlement).
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Parameters
 
 | Name | In | Type | Required | Description |
@@ -24,24 +26,24 @@
 | `contract` | object | yes |  |
 | `contract.id` | string | yes |  |
 | `contract.symbol` | string | yes |  |
-| `contract.type` | string | yes |  |
+| `contract.type` | string | yes | One of: `put` \| `call`. |
 | `contract.strikeCents` | number | yes |  |
 | `contract.expiryDay` | string | yes |  |
 | `contract.expiresAt` | string | yes |  |
-| `contract.cycle` | string | yes |  |
-| `contract.status` | string | yes |  |
+| `contract.cycle` | string | yes | One of: `weekly` \| `monthly`. |
+| `contract.status` | string | yes | One of: `expired` \| `open` \| `delisted` \| `settled` \| `frozen`. |
 | `contract.lastPriceCents` | number | no |  |
 | `contract.openInterestMilli` | number | yes |  |
 | `contract.partnerSymbol` | string | no |  |
 | `contract.seriesId` | string | yes |  |
-| `contract.underlyingKind` | string | yes |  |
+| `contract.underlyingKind` | string | yes | One of: `key` \| `share` \| `index`. |
 | `contract.underlying` | string | yes |  |
 | `contract.underlyingName` | string | yes |  |
 | `contract.code` | string | yes |  |
 | `book` | object | yes |  |
 | `book.contractId` | string | yes |  |
 | `book.symbol` | string | yes |  |
-| `book.status` | string | yes |  |
+| `book.status` | string | yes | One of: `expired` \| `open` \| `delisted` \| `settled` \| `frozen`. |
 | `book.underlying` | string | yes |  |
 | `book.bids` | GetVaultMarketOptionContractBookResponseBids[] | yes |  |
 | `book.bids.priceCents` | number | yes |  |
@@ -58,7 +60,7 @@
 | `book.trades.priceCents` | number | yes |  |
 | `book.trades.qtyMilli` | number | yes |  |
 | `book.trades.takerSide` | string | no |  |
-| `book.trades.venue` | string | yes |  |
+| `book.trades.venue` | string | yes | One of: `self` \| `partner`. |
 | `book.trades.at` | string | yes |  |
 | `daily` | ListVaultMarketOptionContractDailyItem[] | yes |  |
 | `daily.day` | string | yes |  |
@@ -91,8 +93,8 @@
     "strikeCents": 0,
     "expiryDay": "string",
     "expiresAt": "string",
-    "cycle": "monthly",
-    "status": "open",
+    "cycle": "weekly",
+    "status": "expired",
     "lastPriceCents": 0,
     "openInterestMilli": 0,
     "partnerSymbol": "string",
@@ -105,7 +107,7 @@
   "book": {
     "contractId": "string",
     "symbol": "string",
-    "status": "open",
+    "status": "expired",
     "underlying": "string",
     "bids": [
       {
@@ -171,6 +173,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -186,6 +190,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -201,6 +207,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -216,6 +224,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -231,6 +241,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -246,6 +258,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

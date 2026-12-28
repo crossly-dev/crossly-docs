@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/dashboard-analytics](https://crossly.net/guides/dashboard-analytics)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 Crossly sees every sale on every marketplace, which makes it the one place you can answer "how is my business actually doing?". Two pages answer it: the **Dashboard**, for today, and **Analytics**, for any period you choose.
 
 ## The Dashboard
@@ -73,7 +75,7 @@ The Schedule C summary and your mileage log. See [Taxes and Schedule C](https://
 - **Fees**: the fee the marketplace actually charged when it reports one. When it doesn't, Crossly estimates it from that marketplace's fee schedule. For eBay, Crossly goes back and replaces estimates with the fees eBay actually charged.
 - **Cost of goods**: what you entered as the item's cost, captured at the moment it sold.
 - **Shipping**: the cost of labels you bought. Shipping the buyer paid is already part of the sale price.
-- **Currency**: everything is shown in your account currency (**Settings → Listings & inventory → Account currency**).
+- **Currency**: everything is shown in the store's currency (**Hub → Storefront → Settings → Currency**). Each store has its own.
 - **Details pending**: when a marketplace tells Crossly about a sale but not its price or buyer (most often eBay on an expired connection), the sale is left out of revenue, profit and averages until the details arrive. Totals say so underneath ("3 sales pending details, not in these totals"). Reconnect the marketplace and the sale fills in. See [Sale detection](https://crossly.net/guides/sale-detection#sales-that-say-details-pending).
 
 Sales from marketplaces Crossly doesn't list for you still count, as long as **Import sales from other marketplaces** is on. See [Smart actions and selling settings](https://crossly.net/guides/smart-actions).

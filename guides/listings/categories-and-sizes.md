@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/categories-and-sizes](https://crossly.net/guides/categories-and-sizes)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 Every marketplace has its own category tree, its own size lists and its own words for condition. eBay has tens of thousands of categories; Poshmark has three levels with sizes per category; Vinted's sizes depend on which catalog you pick; Grailed calls brands "designers". Crossly lets you describe the item once and translates it for each marketplace, while letting you check and correct every translation.
 
 ## Categories
@@ -75,7 +77,7 @@ The main form's **Condition** is one of: **New with Tags**, **New without Tags**
 | Marketplace | Its condition scale |
 | --- | --- |
 | Poshmark | New With Tags, or not |
-| Grailed | New / Never worn, Gently used, Used, Worn |
+| Grailed | New/Never Worn, Gently Used, Used, Worn |
 | Vinted | New with tags, New without tags, Very good, Good, Satisfactory |
 | eBay | The conditions eBay allows in that category, plus condition descriptors for cards |
 | Discogs | Separate media and sleeve grades |

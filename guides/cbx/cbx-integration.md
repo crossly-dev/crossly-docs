@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/cbx-integration](https://crossly.net/guides/cbx-integration)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 Three calls get you from nothing to issuing cashback. The rest of this page is the detail that matters once you're live.
 
 Read **[the CBX whitepaper](https://crossly.net/guides/cbx-whitepaper)** first if you want to know what the mechanism actually is and what it costs.

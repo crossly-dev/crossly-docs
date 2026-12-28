@@ -3,21 +3,23 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/notifications](https://crossly.net/guides/notifications)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 A sale you don't hear about is a parcel that ships late. Crossly can reach you in several ways, and you choose which events are worth an interruption. This guide covers each channel and how to set it up.
 
 | Channel | Best for | Where to set it up |
 | --- | --- | --- |
-| **Which events reach you** | Choosing what's worth an interruption, on every channel below | **Settings → Notifications** |
-| **Phone notifications** (Crossly seller app, coming soon) | Sales, offers and deadlines while you're out | The app's **Settings → Notifications** |
-| **Browser notifications** | Sales while the Crossly tab is closed | **Settings → Notifications** |
-| **Email** | Sales and ship-by reminders | **Settings → Notifications** |
-| **Telegram** | Alerts plus answering offers from a chat | **Settings → Notifications → Telegram** |
-| **Email, Slack, Discord, webhooks** | Alerts you design yourself with automation rules | [Automation rules](https://crossly.net/guides/automation-rules) plus **Settings → Add-ons → Notifications** |
+| **Which events reach you** | Choosing what's worth an interruption, on every channel below | **Settings → Account & notifications → Alerts** |
+| **Phone notifications** (Crossly seller app, coming soon) | Sales, offers and deadlines while you're out | The app's **Settings → Account & notifications** |
+| **Browser notifications** | Sales while the Crossly tab is closed | **Settings → Account & notifications → Where alerts reach you** |
+| **Email** | Sales and ship-by reminders | **Settings → Account & notifications → Alerts** (the **Email** switches) |
+| **Telegram** | Alerts plus answering offers from a chat | **Settings → Account & notifications → Where alerts reach you → Telegram** |
+| **Email, Slack, Discord, webhooks** | Alerts you design yourself with automation rules | [Automation rules](https://crossly.net/guides/automation-rules) plus **Settings → API & developers → Webhooks** |
 | **In Crossly itself** | Everything, live, while the dashboard is open | Nothing to set up |
 
 ## Choosing which events reach you
 
-The **Notifications** card in **Settings → Notifications** lists the events below, each with a switch. It decides what reaches your phone and your browser, your email for sales and ship-by reminders, and Telegram if you've linked it. Everything still shows in the bell at the top of the page. Turning a single event off is better than muting everything, which would take your sale alerts with it.
+The **Alerts** page in **Settings → Account & notifications** lists the events below in groups (**Sales and buyers**, **Listings**, **Marketplaces and account** and so on), each with a switch for **Email**, **Push** and **In-app**. It decides what reaches your phone and your browser, your email for sales and ship-by reminders, and Telegram if you've linked it. Everything still shows in the bell at the top of the page. Turning a single event off is better than muting everything, which would take your sale alerts with it.
 
 | Event | What it means | On by default |
 | --- | --- | --- |
@@ -42,7 +44,7 @@ The Crossly seller app is coming soon. Once you have it:
 Install the Crossly seller app and sign in with your Crossly account.
 ::
 ::step{title="Allow notifications"}
-In the app, open **Settings → Notifications**. Under **Permission**, tap **Enable push** (or **Open system settings** if you declined earlier).
+In the app, open **Settings → Account & notifications**. Under **Notifications**, tap **Enable push** (or **Open system settings** if you declined earlier).
 ::
 ::step{title="Test it"}
 Under **This account's devices**, check your phone is listed, then tap **Send test push**.
@@ -51,7 +53,7 @@ Under **This account's devices**, check your phone is listed, then tap **Send te
 
 ## Browser notifications
 
-The phone app only helps if your phone is with you. Browser notifications reach your computer even when the Crossly tab is closed. Go to **Settings → Notifications**: the card **Get told when something sells** asks your browser for permission. Once granted, it shows **Notifications on**. If you blocked notifications earlier, it shows **Blocked — re-enable in browser settings**: allow notifications for crossly.net in your browser's site settings, then reload.
+The phone app only helps if your phone is with you. Browser notifications reach your computer even when the Crossly tab is closed. Go to **Settings → Account & notifications → Where alerts reach you**: under **This browser**, the card **Get told when something sells** asks your browser for permission. Once granted, it shows **Notifications on**. If you blocked notifications earlier, it shows **Blocked — re-enable in browser settings**: allow notifications for crossly.net in your browser's site settings, then reload.
 
 ## Telegram
 
@@ -59,7 +61,7 @@ Link the Crossly bot to your Telegram and you get the same alerts as the phone a
 
 :::stepper
 ::step{title="Get a code"}
-Go to **Settings → Notifications**, and on the **Telegram** card click **Connect Telegram**. Crossly shows a one-time code: **Send this code to the bot**. It expires in 10 minutes and works once.
+Go to **Settings → Account & notifications → Where alerts reach you**, and on the **Telegram** card click **Connect Telegram**. Crossly shows a one-time code: **Send this code to the bot**. It expires in 10 minutes and works once.
 ::
 ::step{title="Send it"}
 Click **Open Telegram** and send the code to the bot. The settings page updates on its own and shows **Connected**.
@@ -78,6 +80,7 @@ For anything more specific, such as "tell my team in Slack when anything over $2
 - **Email yourself**: an email to your account address with your own subject and body.
 - **Send a Telegram message**: to your linked Telegram chat.
 - **Send a Slack message** / **Send a Discord message**: to a channel.
+- **Post to Basecamp**: a line in a Basecamp project chat, through a chatbot. See [Basecamp](https://crossly.net/guides/basecamp).
 - **POST to a custom webhook**: to any tool that accepts webhooks, such as Zapier, Make or n8n.
 
 Messages can include `{{listingTitle}}`, `{{price}}`, `{{buyerName}}`, `{{platform}}` and `{{saleAmount}}`.
@@ -89,10 +92,10 @@ Messages can include `{{listingTitle}}`, `{{price}}`, `{{buyerName}}`, `{{platfo
 In Slack or Discord, create an incoming webhook for the channel and copy its address.
 ::
 ::step{title="Add it to Crossly"}
-Go to **Settings → Add-ons → Notifications** and click **Add a notification destination**. Give it a **Name** and paste the address. For a custom webhook you can add an **HMAC secret (optional)**; Crossly then signs each message so your system can check it came from Crossly.
+Notification destinations are webhooks now. Go to **Settings → API & developers → Webhooks** and click **New webhook**. Pick the type (**Slack**, **Discord**, or **JSON (signed)** for your own endpoint), paste the address into **Webhook URL**, give it a **Name**, and click **Add webhook**. A **JSON (signed)** webhook gets a **Signing secret**, shown once, so your system can check each message came from Crossly.
 ::
 ::step{title="Test it"}
-Click **Test** next to the destination.
+Click **Test** next to the webhook on the **Webhooks** list.
 ::
 ::step{title="Use it in a rule"}
 Pick the destination in the **Send a Slack message**, **Send a Discord message** or **POST to a custom webhook** action.
@@ -109,7 +112,7 @@ While the dashboard is open, sales, messages and status changes appear live with
 
 :::expandablegroup
 :::expandable{title="I'm not getting sale alerts on my phone"}
-Check that **Item sold** is on in the **Notifications** card in **Settings → Notifications**, that your phone appears under **This account's devices** in the app, and that notifications for the app are allowed in your phone's settings. Then use **Send test push**.
+Check that **Push** is on for **Item sold** under **Sales and buyers** in **Settings → Account & notifications → Alerts**, that your phone appears under **This account's devices** in the app, and that notifications for the app are allowed in your phone's settings. Then use **Send test push**.
 :::
 
 :::expandable{title="Can I get a daily summary instead of every sale?"}

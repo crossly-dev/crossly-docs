@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/kaufland](https://crossly.net/guides/kaufland)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 Kaufland's online marketplace is one of Germany's largest, with storefronts across Central and Western Europe. Offers attach to products by **EAN** barcode.
 
 Kaufland is in **beta** in Crossly: connectable and self-serve, but newer than most integrations, so check your first listings and orders on Kaufland.

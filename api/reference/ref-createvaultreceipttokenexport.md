@@ -7,6 +7,24 @@
 
 **`POST https://crossly.net/api/v1/vault/receipt-tokens/export`** — Send one unit (`vaultItemId`) warehouse receipt to one of your verified Solana wallets (`wallet`) as a token, accepting the current terms (`acceptTerms`). Returns a base64 transaction already signed by the new mint and the receipts authority: your wallet pays the rent and must sign and send it within about two minutes, then call confirm. Nothing is minted until it does. Needs a verified ID; the unit must be stored, unpledged, not lent and not for sale.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
+### Request body (`application/json`)
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `vaultItemId` | string | yes | The unit whose warehouse receipt goes out as a token. |
+| `wallet` | string | yes | One of the caller's own verified Solana wallets: it receives the token and pays the rent. |
+| `acceptTerms` | string | yes | The receipt token terms version the caller accepts (must be the current one). |
+
+```json
+{
+  "vaultItemId": "string",
+  "wallet": "string",
+  "acceptTerms": "string"
+}
+```
+
 ### Responses
 
 **200** — OK
@@ -19,7 +37,7 @@
 | `token.id` | string | yes |  |
 | `token.vaultItemId` | string | yes |  |
 | `token.receiptNo` | string | yes |  |
-| `token.status` | string | yes |  |
+| `token.status` | string | yes | One of: `expired` \| `live` \| `pending` \| `conflict` \| `frozen` \| `burned`. |
 | `token.statusText` | string | yes |  |
 | `token.frozen` | boolean | yes |  |
 | `token.wallet` | string | yes |  |
@@ -49,7 +67,7 @@
     "id": "string",
     "vaultItemId": "string",
     "receiptNo": "string",
-    "status": "pending",
+    "status": "expired",
     "statusText": "string",
     "frozen": true,
     "wallet": "string",
@@ -85,6 +103,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -100,6 +120,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -115,6 +137,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -130,6 +154,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -145,6 +171,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -160,6 +188,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -172,7 +202,9 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
 
 ```curl
 curl -X POST "https://crossly.net/api/v1/vault/receipt-tokens/export" \
-  -H "Authorization: Bearer $CROSSLY_API_KEY"
+  -H "Authorization: Bearer $CROSSLY_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"vaultItemId":"string","wallet":"string","acceptTerms":"string"}'
 ```
 
 **TypeScript**
@@ -182,7 +214,9 @@ const res = await fetch('https://crossly.net/api/v1/vault/receipt-tokens/export'
   method: 'POST',
   headers: {
     'Authorization': 'Bearer $CROSSLY_API_KEY',
+    'Content-Type': 'application/json',
   },
+  body: JSON.stringify({"vaultItemId":"string","wallet":"string","acceptTerms":"string"}),
 });
 const data = await res.json();
 ```
@@ -197,7 +231,9 @@ res = requests.request(
     "https://crossly.net/api/v1/vault/receipt-tokens/export",
     headers={
     "Authorization": "Bearer $CROSSLY_API_KEY",
+    "Content-Type": "application/json",
     },
+    json={"vaultItemId": "string", "wallet": "string", "acceptTerms": "string"},
 )
 data = res.json()
 ```
@@ -211,11 +247,13 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"strings"
 )
 
 func main() {
-	req, _ := http.NewRequest("POST", "https://crossly.net/api/v1/vault/receipt-tokens/export", nil)
+	req, _ := http.NewRequest("POST", "https://crossly.net/api/v1/vault/receipt-tokens/export", strings.NewReader(`{"vaultItemId":"string","wallet":"string","acceptTerms":"string"}`))
 	req.Header.Set("Authorization", "Bearer $CROSSLY_API_KEY")
+	req.Header.Set("Content-Type", "application/json")
 	res, _ := http.DefaultClient.Do(req)
 	defer res.Body.Close()
 	body, _ := io.ReadAll(res.Body)
@@ -231,7 +269,8 @@ $ch = curl_init();
 curl_setopt($ch, CURLOPT_URL, 'https://crossly.net/api/v1/vault/receipt-tokens/export');
 curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'POST');
 curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-curl_setopt($ch, CURLOPT_HTTPHEADER, ['Authorization: Bearer $CROSSLY_API_KEY']);
+curl_setopt($ch, CURLOPT_HTTPHEADER, ['Authorization: Bearer $CROSSLY_API_KEY', 'Content-Type: application/json']);
+curl_setopt($ch, CURLOPT_POSTFIELDS, '{"vaultItemId":"string","wallet":"string","acceptTerms":"string"}');
 $response = curl_exec($ch);
 curl_close($ch);
 echo $response;
@@ -246,6 +285,8 @@ require 'uri'
 uri = URI('https://crossly.net/api/v1/vault/receipt-tokens/export')
 req = Net::HTTP::Post.new(uri)
 req['Authorization'] = 'Bearer $CROSSLY_API_KEY'
+req['Content-Type'] = 'application/json'
+req.body = '{"vaultItemId":"string","wallet":"string","acceptTerms":"string"}'
 res = Net::HTTP.start(uri.hostname, uri.port, use_ssl: uri.scheme == 'https') do |http|
   http.request(req)
 end
@@ -263,7 +304,8 @@ HttpClient client = HttpClient.newHttpClient();
 HttpRequest request = HttpRequest.newBuilder()
     .uri(URI.create("https://crossly.net/api/v1/vault/receipt-tokens/export"))
     .header("Authorization", "Bearer $CROSSLY_API_KEY")
-    .method("POST", BodyPublishers.noBody())
+    .header("Content-Type", "application/json")
+    .method("POST", BodyPublishers.ofString("{\"vaultItemId\":\"string\",\"wallet\":\"string\",\"acceptTerms\":\"string\"}"))
     .build();
 HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
 System.out.println(response.body());

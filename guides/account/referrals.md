@@ -3,7 +3,9 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/referrals](https://crossly.net/guides/referrals)**, the always-current version.
 
-Know other resellers? Give them your referral code. For every new seller who signs up with it, you get **$5 of credit** toward your Crossly subscription.
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
+Know other resellers? Give them your referral code. When a seller who signed up with it pays for a Crossly plan, you get **20% of each payment they make in their first 3 months** as credit toward your Crossly subscription.
 
 Everything is in **Settings → Refer**.
 
@@ -11,7 +13,7 @@ Everything is in **Settings → Refer**.
 
 :::stepper
 ::step{title="Copy your code"}
-**Settings → Refer** shows **Your Referral Code**. Choose **Copy Code**, or **Copy Link** for a sign-up link with your code already filled in.
+**Settings → Refer** shows your code in the **Invite sellers** card. Choose **Copy code**, or **Copy link** for a sign-up link with your code already filled in. On a phone, **Share invite** opens your share sheet.
 ::
 ::step{title="Share it"}
 Send it to a seller who isn't on Crossly yet: in a group chat, a forum post, a video description.
@@ -19,8 +21,8 @@ Send it to a seller who isn't on Crossly yet: in a group chat, a forum post, a v
 ::step{title="They sign up with it"}
 On Crossly's sign-up form there's a **Referral code (optional)** box. They paste your code there when they create their account (your link fills it in for them). It counts whether they then sign up with email, Google or Apple.
 ::
-::step{title="You get the credit"}
-As soon as their account is created, $5 is added to your credit. It comes off your next Crossly subscription invoice.
+::step{title="They pay, you get credit"}
+Each time they pay for their Crossly plan in their first 3 months, 20% of that payment is earned for you. After a 7-day hold it's added to your credit and comes off your next Crossly subscription invoice. Signing up alone doesn't earn credit: it comes with their payments.
 ::
 :::
 
@@ -28,16 +30,18 @@ As soon as their account is created, $5 is added to your credit. It comes off yo
 
 |  |  |
 | --- | --- |
-| **Credit Balance** | Credit you haven't used yet |
-| **Successful Referrals** | How many sellers signed up with your code |
-| **Total Credits Earned** | Everything you've earned from referrals |
-| **Referral History** | Each referral: **User**, **Date**, **Credit** and **Status** |
+| **Invite sellers** | Your code and sign-up link, with copy and share buttons |
+| **Credit balance** | Credit you haven't used yet. Sign-up counts and credit earned over time are in **Analytics → Programs → Referrals** |
+| **Referral history** | Each referral: the **Seller** (shown partly hidden), **Date**, **Credit** and **Status** |
 
-A referral shows as **Credited** once the credit is yours.
+A referral shows as **Signed up** while it waits for their first payment. It moves to **Qualified** once a payment has earned credit that is still in its 7-day hold, and shows as **Credited** once the credit is yours. Its **Credit** adds up every payment's share. **On hold** means it's under review, **Reversed** means their payments were refunded so the credit was taken back, and **Not eligible** means it doesn't earn credit.
 
 ## The rules
 
-- **$5 per seller** who signs up with your code.
+- **20% of every payment for 3 months.** You earn 20% of each Crossly plan payment the seller makes in their first 3 calendar months, counted on the full amount they pay.
+- **Credit comes when they pay**, not when they sign up. A seller who stays on the Free plan doesn't earn you credit.
+- **Each payment's credit is held for 7 days** before it's added, in case the payment is refunded.
+- **Refunds and disputes take it back.** If a payment is refunded or disputed, the credit from that payment is removed. Credit from their other payments stays.
 - **The code goes in at sign-up.** It can't be added to an account afterwards.
 - **You can't refer yourself.** A code used on its owner's account earns nothing.
 - **The credit is for your Crossly subscription.** It isn't cash, can't be paid out, and isn't spent on Crossly-marketplace purchases.
@@ -75,6 +79,10 @@ Then send them your link, or give them the code and tell them to paste it in **R
 ## FAQ
 
 **Does the person I refer get anything?** The referral credit goes to you, the referrer.
+
+**When do I get my credit?** Seven days after each payment the seller makes in their first 3 months. Someone who signs up and never pays for a plan doesn't earn you credit.
+
+**How much is it?** 20% of what they pay. For example, if they pay $29 a month for 3 months, you get $5.80 of credit for each month, $17.40 in all.
 
 **I'm on the Free plan. Is my credit wasted?** Referral credit comes off Crossly subscription invoices, so you'll use it once you're on a paid plan.
 

@@ -3,16 +3,18 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/trademe](https://crossly.net/guides/trademe)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 Trade Me is New Zealand's dominant marketplace. It's auction-first: even fixed-price items are listed as auctions with a Buy Now price.
 
-Trade Me is in **beta** in Crossly. You connect by signing in to Trade Me and approving Crossly.
+Trade Me connects in Crossly with **your own Trade Me application** (**Connect with your own app**) until Crossly's Trade Me app is registered; then the card turns to a plain **Connect**. Everything below runs on your application. Trade Me is in **Beta**: tell us if anything looks off.
 
 ## At a glance
 
 |  | Trade Me in Crossly |
 | --- | --- |
-| How it connects | Sign in with Trade Me (official authorization) |
-| Status | Beta |
+| How it connects | Your own Trade Me application, then sign in with Trade Me (official authorization) |
+| Status | Connect with your own app (Beta) |
 | Listings | Create, edit, end, relist (as a new listing) |
 | Sale modes | Buy Now (as an auction) or a real auction |
 | Sale detection | Crossly checks Trade Me for new sales about every 5 minutes |
@@ -21,7 +23,16 @@ Trade Me is in **beta** in Crossly. You connect by signing in to Trade Me and ap
 
 ## Connect Trade Me
 
-**Settings → Platforms → Trade Me → Connect**, sign in to Trade Me and approve Crossly. If connecting fails with a message that Trade Me isn't configured, it hasn't been switched on for this Crossly server yet; contact support.
+:::stepper
+::step{title="Register your own application"}
+Register an application for your Trade Me member account at developer.trademe.co.nz (self-serve) and copy its **Consumer Key** and **Consumer Secret**. There is no redirect URI to set.
+::
+::step{title="Save it and connect"}
+**Settings → Platforms → Trade Me → Connect with your own app**. Paste the Consumer Key and Consumer Secret, save, then sign in to Trade Me and approve your application. Crossly asks only to read and write your listings, never to bid or buy.
+::
+:::
+
+Removing your application later (**Your own app** on the card) disconnects Trade Me.
 
 ## Listing on Trade Me
 

@@ -7,6 +7,8 @@
 
 **`POST https://crossly.net/api/v1/vault-markets/p2p/loans/{id}/call`** — Lender: call the loan (once it is a day old). A refinancing auction runs for about 30 hours, the rate a new lender gets climbing to the ceiling; repaid or refinanced, you are paid in full; neither by the end, the unit moves to your vault.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Parameters
 
 | Name | In | Type | Required | Description |
@@ -59,7 +61,7 @@ Fields: as for `200` of `POST /v1/vault-markets/p2p/offers/{id}/take`.
   "createdAt": "string",
   "auction": {
     "payoffNowCents": 0,
-    "phase": "none",
+    "phase": "running",
     "rateBps": 0,
     "startAprBps": 0,
     "ceilingBps": 0,
@@ -69,7 +71,7 @@ Fields: as for `200` of `POST /v1/vault-markets/p2p/offers/{id}/take`.
   },
   "refiAuction": {
     "payoffNowCents": 0,
-    "phase": "none",
+    "phase": "running",
     "rateBps": 0,
     "startAprBps": 0,
     "ceilingBps": 0,
@@ -94,6 +96,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -109,6 +113,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -124,6 +130,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -139,6 +147,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -154,6 +164,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -169,6 +181,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

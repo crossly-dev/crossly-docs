@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/world/games/{id}`** — One live game: its manifest, its store items and which you own.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Parameters
 
 | Name | In | Type | Required | Description |
@@ -22,13 +24,13 @@
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
 | `data` | object | yes |  |
-| `data.stars` | object | yes |  |
+| `data.stars` | object | yes | 1172 ratings: average stars (null before the first) and how many. |
 | `data.stars.average` | number | no |  |
 | `data.stars.count` | number | yes |  |
 | `data.myStars` | number | no |  |
 | `data.store` | GetWorldGameResponseDataStore[] | yes |  |
 | `data.store.itemId` | string | yes |  |
-| `data.store.kind` | string | yes |  |
+| `data.store.kind` | string | yes | One of: `item` \| `pass`. |
 | `data.store.name` | string | yes |  |
 | `data.store.priceCents` | number | yes |  |
 | `data.store.onSale` | boolean | yes |  |
@@ -38,23 +40,23 @@
 | `data.name` | string | yes |  |
 | `data.version` | string | yes |  |
 | `data.description` | string | yes |  |
-| `data.mode` | string | yes |  |
+| `data.mode` | string | yes | One of: `object` \| `table` \| `arena`. |
 | `data.players` | object | yes |  |
 | `data.players.min` | number | yes |  |
 | `data.players.max` | number | yes |  |
 | `data.places` | GetWorldGameResponseDataPlacesItem[] | yes |  |
-| `data.rating` | string | yes |  |
+| `data.rating` | string | yes | One of: `everyone` \| `teen`. |
 | `data.scoring` | object | no | null: this game keeps no leaderboard. |
-| `data.scoring.kind` | string | yes |  |
-| `data.scoring.order` | string | yes |  |
+| `data.scoring.kind` | string | yes | One of: `points` \| `wins` \| `time`. |
+| `data.scoring.order` | string | yes | One of: `asc` \| `desc`. |
 | `data.scoring.leaderboard` | boolean | yes |  |
 | `data.contests` | object | no |  |
 | `data.contests.skill` | boolean | yes |  |
 | `data.contests.entry` | GetWorldGameResponseDataContestsEntryItem[] | yes |  |
 | `data.rewards` | GetWorldGameResponseDataRewards[] | yes |  |
 | `data.rewards.id` | string | yes |  |
-| `data.rewards.grant` | string | yes |  |
-| `data.rewards.when` | string | yes |  |
+| `data.rewards.grant` | string | yes | One of: `item` \| `cosm` \| `decor` \| `cbx` \| `pin` \| `emote`. |
+| `data.rewards.when` | string | yes | One of: `score` \| `win` \| `play`. |
 | `data.rewards.perPlayerPerDay` | number | yes |  |
 | `data.rewards.amount` | number | no |  |
 | `data.thumbnail` | string | no |  |
@@ -138,6 +140,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -153,6 +157,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -168,6 +174,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -183,6 +191,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -198,6 +208,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -213,6 +225,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/docs/app-review](https://crossly.net/docs/app-review)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 Three scopes are too easy to misuse to hand out on registration alone. Your app can always ask **you** for them; anyone else, once Crossly has reviewed it.
 
 | Scope | Opens after | Why |

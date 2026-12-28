@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/vault-markets/digest/preview`** — This week's vault digest as it would go out: units at the display marks (unmarked units counted, not valued), the like-for-like change from a week ago, offers on your units, watched keys that got a first mark, and one Learn card.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -33,7 +35,11 @@
 | `firstMarks.bookKey` | string | yes |  |
 | `firstMarks.name` | string | no |  |
 | `firstMarks.cents` | number | yes |  |
-| `firstMarks.quality` | string | yes |  |
+| `firstMarks.quality` | string | yes | One of: `none` \| `C` \| `A` \| `B`. |
+| `learn` | object | yes |  |
+| `learn.slug` | string | yes |  |
+| `learn.title` | string | yes |  |
+| `learn.blurb` | string | yes |  |
 
 ```json
 {
@@ -64,7 +70,12 @@
       "cents": 0,
       "quality": "none"
     }
-  ]
+  ],
+  "learn": {
+    "slug": "string",
+    "title": "string",
+    "blurb": "string"
+  }
 }
 ```
 
@@ -77,6 +88,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -92,6 +105,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -107,6 +122,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -122,6 +139,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -137,6 +156,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -152,6 +173,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

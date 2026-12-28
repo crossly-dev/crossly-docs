@@ -7,18 +7,22 @@
 
 **`POST https://crossly.net/api/v1/buyer/cart/items`** — Add a listing to your cart.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/shop/docs/llms.txt](https://crossly.net/shop/docs/llms.txt).
+
 ### Request body (`application/json`)
 
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
 | `listingSlug` | string | yes |  |
-| `quantity` | integer | no |  |
+| `quantity` | integer | no | Default: `1`. |
+| `listingVariantId` | string | no | The option (variants[].id) on a listing with options. |
 | `via` | string | no | Where in Crossly World it was added, e.g. room:<publicSlug>. |
 
 ```json
 {
   "listingSlug": "string",
   "quantity": 1,
+  "listingVariantId": "string",
   "via": "string"
 }
 ```
@@ -55,6 +59,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -70,6 +76,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -85,6 +93,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -100,6 +110,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -115,6 +127,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -130,6 +144,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -144,7 +160,7 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
 curl -X POST "https://crossly.net/api/v1/buyer/cart/items" \
   -H "Authorization: Bearer $CROSSLY_API_KEY" \
   -H "Content-Type: application/json" \
-  -d '{"listingSlug":"string","quantity":1,"via":"string"}'
+  -d '{"listingSlug":"string","quantity":1,"listingVariantId":"string","via":"string"}'
 ```
 
 **TypeScript**
@@ -156,7 +172,7 @@ const res = await fetch('https://crossly.net/api/v1/buyer/cart/items', {
     'Authorization': 'Bearer $CROSSLY_API_KEY',
     'Content-Type': 'application/json',
   },
-  body: JSON.stringify({"listingSlug":"string","quantity":1,"via":"string"}),
+  body: JSON.stringify({"listingSlug":"string","quantity":1,"listingVariantId":"string","via":"string"}),
 });
 const data = await res.json();
 ```
@@ -173,7 +189,7 @@ res = requests.request(
     "Authorization": "Bearer $CROSSLY_API_KEY",
     "Content-Type": "application/json",
     },
-    json={"listingSlug": "string", "quantity": 1, "via": "string"},
+    json={"listingSlug": "string", "quantity": 1, "listingVariantId": "string", "via": "string"},
 )
 data = res.json()
 ```
@@ -191,7 +207,7 @@ import (
 )
 
 func main() {
-	req, _ := http.NewRequest("POST", "https://crossly.net/api/v1/buyer/cart/items", strings.NewReader(`{"listingSlug":"string","quantity":1,"via":"string"}`))
+	req, _ := http.NewRequest("POST", "https://crossly.net/api/v1/buyer/cart/items", strings.NewReader(`{"listingSlug":"string","quantity":1,"listingVariantId":"string","via":"string"}`))
 	req.Header.Set("Authorization", "Bearer $CROSSLY_API_KEY")
 	req.Header.Set("Content-Type", "application/json")
 	res, _ := http.DefaultClient.Do(req)
@@ -210,7 +226,7 @@ curl_setopt($ch, CURLOPT_URL, 'https://crossly.net/api/v1/buyer/cart/items');
 curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'POST');
 curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
 curl_setopt($ch, CURLOPT_HTTPHEADER, ['Authorization: Bearer $CROSSLY_API_KEY', 'Content-Type: application/json']);
-curl_setopt($ch, CURLOPT_POSTFIELDS, '{"listingSlug":"string","quantity":1,"via":"string"}');
+curl_setopt($ch, CURLOPT_POSTFIELDS, '{"listingSlug":"string","quantity":1,"listingVariantId":"string","via":"string"}');
 $response = curl_exec($ch);
 curl_close($ch);
 echo $response;
@@ -226,7 +242,7 @@ uri = URI('https://crossly.net/api/v1/buyer/cart/items')
 req = Net::HTTP::Post.new(uri)
 req['Authorization'] = 'Bearer $CROSSLY_API_KEY'
 req['Content-Type'] = 'application/json'
-req.body = '{"listingSlug":"string","quantity":1,"via":"string"}'
+req.body = '{"listingSlug":"string","quantity":1,"listingVariantId":"string","via":"string"}'
 res = Net::HTTP.start(uri.hostname, uri.port, use_ssl: uri.scheme == 'https') do |http|
   http.request(req)
 end
@@ -245,7 +261,7 @@ HttpRequest request = HttpRequest.newBuilder()
     .uri(URI.create("https://crossly.net/api/v1/buyer/cart/items"))
     .header("Authorization", "Bearer $CROSSLY_API_KEY")
     .header("Content-Type", "application/json")
-    .method("POST", BodyPublishers.ofString("{\"listingSlug\":\"string\",\"quantity\":1,\"via\":\"string\"}"))
+    .method("POST", BodyPublishers.ofString("{\"listingSlug\":\"string\",\"quantity\":1,\"listingVariantId\":\"string\",\"via\":\"string\"}"))
     .build();
 HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
 System.out.println(response.body());

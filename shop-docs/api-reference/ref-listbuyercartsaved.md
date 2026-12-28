@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/buyer/cart/saved`** — Items you saved for later out of your cart (last 200).
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/shop/docs/llms.txt](https://crossly.net/shop/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -28,6 +30,9 @@
 | `data.savedAt` | string | yes |  |
 | `data.thumbnail` | string | no |  |
 | `data.sellerDisplayName` | string | no |  |
+| `data.listingVariantId` | string | no | The option it was saved as (catalog `variants[].id`), restored on move-to-cart; null otherwise. |
+| `data.variantName` | string | no | That option's label ("M"). |
+| `data.needsOption` | boolean | no | The listing has options and this item names none: add it again with an option (move-to-cart refuses). |
 | `pagination` | object | no | Present only when the endpoint pages. Absent — not null — when it returns everything. |
 | `pagination.page` | integer | yes | 1-indexed page number. |
 | `pagination.limit` | integer | yes | Rows per page. |
@@ -51,7 +56,10 @@
       "sellerUserId": "string",
       "savedAt": "string",
       "thumbnail": "string",
-      "sellerDisplayName": "string"
+      "sellerDisplayName": "string",
+      "listingVariantId": "string",
+      "variantName": "string",
+      "needsOption": true
     }
   ],
   "pagination": {
@@ -74,6 +82,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -89,6 +99,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -104,6 +116,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -119,6 +133,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -134,6 +150,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -149,6 +167,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

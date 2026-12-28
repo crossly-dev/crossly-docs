@@ -5,7 +5,7 @@
 ## Getting started
 
 - [Create your account and sign in](https://crossly.net/shop/help/creating-your-account.md): One Crossly account for buying and selling. Sign in with an email link, Google, Apple, a passkey or a password.
-- [Find your way around your account](https://crossly.net/shop/help/your-account-home.md): Account home, Summary, and where to find orders, saved items, messages, rewards and settings.
+- [Find your way around your account](https://crossly.net/shop/help/your-account-home.md): Account home, Buying summary, and where to find orders, saved items, messages, rewards and settings.
 
 ## Orders & delivery
 

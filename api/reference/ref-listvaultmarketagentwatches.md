@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/vault-markets/agent/watches`** — Your price watches on book keys (best bid, lowest ask, last trade or market price, in cents), live ones first. `?live=true` for live only.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -19,11 +21,11 @@
 | `data.id` | string | yes |  |
 | `data.bookKey` | string | yes |  |
 | `data.label` | string | no |  |
-| `data.metric` | string | yes |  |
-| `data.direction` | string | yes |  |
+| `data.metric` | string | yes | One of: `ask` \| `last` \| `mark` \| `bid`. |
+| `data.direction` | string | yes | One of: `above` \| `below`. |
 | `data.thresholdCents` | number | yes |  |
 | `data.lastCents` | number | no |  |
-| `data.status` | string | yes |  |
+| `data.status` | string | yes | One of: `expired` \| `live` \| `cancelled` \| `fired`. |
 | `data.firedAt` | string | no |  |
 | `data.firedCents` | number | no |  |
 | `data.sessionId` | string | no |  |
@@ -48,7 +50,7 @@
       "direction": "above",
       "thresholdCents": 0,
       "lastCents": 0,
-      "status": "live",
+      "status": "expired",
       "firedAt": "string",
       "firedCents": 0,
       "sessionId": "string",
@@ -76,6 +78,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -91,6 +95,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -106,6 +112,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -121,6 +129,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -136,6 +146,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -151,6 +163,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

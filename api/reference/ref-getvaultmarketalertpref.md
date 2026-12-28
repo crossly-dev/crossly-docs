@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/vault-markets/alert-prefs`** — Your vault alert settings: every kind (price, fill, margin_call, adl, p2p_loan, auction, market_open, receipt_token, set_goal, follow, account), every channel (push, telegram, terminal, email, webhook) with whether it is set up, the full on/off grid, the locked switches (a critical kind always pushes) and quiet hours.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -16,42 +18,48 @@
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
 | `kinds` | GetVaultMarketAlertPrefResponseKinds[] | yes |  |
-| `kinds.key` | string | yes |  |
+| `kinds.key` | string | yes | One of: `fill` \| `account` \| `price` \| `follow` \| `auction` \| `prediction` \| `option_expiry` \| `margin_call` \| `adl` \| `p2p_loan` \| `market_open` \| `receipt_token` \| `set_goal` \| `share_offering` \| `share_vote` \| `option_settlement` \| `prediction_odds`. |
 | `kinds.label` | string | yes |  |
 | `kinds.hint` | string | yes |  |
 | `kinds.critical` | boolean | yes |  |
 | `kinds.nudge` | boolean | yes |  |
 | `channels` | GetVaultMarketAlertPrefResponseChannels[] | yes |  |
-| `channels.key` | string | yes |  |
+| `channels.key` | string | yes | One of: `email` \| `push` \| `webhook` \| `telegram` \| `terminal`. |
 | `channels.label` | string | yes |  |
 | `channels.hint` | string | yes |  |
 | `channels.ready` | boolean | yes |  |
 | `channels.note` | string | no |  |
 | `matrix` | object | yes |  |
-| `matrix.price` | object | yes |  |
-| `matrix.price.email` | boolean | yes |  |
-| `matrix.price.push` | boolean | yes |  |
-| `matrix.price.webhook` | boolean | yes |  |
-| `matrix.price.telegram` | boolean | yes |  |
-| `matrix.price.terminal` | boolean | yes |  |
 | `matrix.fill` | object | yes |  |
 | `matrix.fill.email` | boolean | yes |  |
 | `matrix.fill.push` | boolean | yes |  |
 | `matrix.fill.webhook` | boolean | yes |  |
 | `matrix.fill.telegram` | boolean | yes |  |
 | `matrix.fill.terminal` | boolean | yes |  |
-| `matrix.auction` | object | yes |  |
-| `matrix.auction.email` | boolean | yes |  |
-| `matrix.auction.push` | boolean | yes |  |
-| `matrix.auction.webhook` | boolean | yes |  |
-| `matrix.auction.telegram` | boolean | yes |  |
-| `matrix.auction.terminal` | boolean | yes |  |
 | `matrix.account` | object | yes |  |
 | `matrix.account.email` | boolean | yes |  |
 | `matrix.account.push` | boolean | yes |  |
 | `matrix.account.webhook` | boolean | yes |  |
 | `matrix.account.telegram` | boolean | yes |  |
 | `matrix.account.terminal` | boolean | yes |  |
+| `matrix.price` | object | yes |  |
+| `matrix.price.email` | boolean | yes |  |
+| `matrix.price.push` | boolean | yes |  |
+| `matrix.price.webhook` | boolean | yes |  |
+| `matrix.price.telegram` | boolean | yes |  |
+| `matrix.price.terminal` | boolean | yes |  |
+| `matrix.follow` | object | yes |  |
+| `matrix.follow.email` | boolean | yes |  |
+| `matrix.follow.push` | boolean | yes |  |
+| `matrix.follow.webhook` | boolean | yes |  |
+| `matrix.follow.telegram` | boolean | yes |  |
+| `matrix.follow.terminal` | boolean | yes |  |
+| `matrix.auction` | object | yes |  |
+| `matrix.auction.email` | boolean | yes |  |
+| `matrix.auction.push` | boolean | yes |  |
+| `matrix.auction.webhook` | boolean | yes |  |
+| `matrix.auction.telegram` | boolean | yes |  |
+| `matrix.auction.terminal` | boolean | yes |  |
 | `matrix.prediction` | object | yes |  |
 | `matrix.prediction.email` | boolean | yes |  |
 | `matrix.prediction.push` | boolean | yes |  |
@@ -100,12 +108,6 @@
 | `matrix.set_goal.webhook` | boolean | yes |  |
 | `matrix.set_goal.telegram` | boolean | yes |  |
 | `matrix.set_goal.terminal` | boolean | yes |  |
-| `matrix.follow` | object | yes |  |
-| `matrix.follow.email` | boolean | yes |  |
-| `matrix.follow.push` | boolean | yes |  |
-| `matrix.follow.webhook` | boolean | yes |  |
-| `matrix.follow.telegram` | boolean | yes |  |
-| `matrix.follow.terminal` | boolean | yes |  |
 | `matrix.share_offering` | object | yes |  |
 | `matrix.share_offering.email` | boolean | yes |  |
 | `matrix.share_offering.push` | boolean | yes |  |
@@ -131,7 +133,7 @@
 | `matrix.prediction_odds.telegram` | boolean | yes |  |
 | `matrix.prediction_odds.terminal` | boolean | yes |  |
 | `locked` | GetVaultMarketAlertPrefResponseLocked[] | yes | Switches that cannot be turned off: a critical kind's push. |
-| `locked.kind` | string | yes |  |
+| `locked.kind` | string | yes | One of: `fill` \| `account` \| `price` \| `follow` \| `auction` \| `prediction` \| `option_expiry` \| `margin_call` \| `adl` \| `p2p_loan` \| `market_open` \| `receipt_token` \| `set_goal` \| `share_offering` \| `share_vote` \| `option_settlement` \| `prediction_odds`. |
 | `locked.channel` | string | yes |  |
 | `quietHours` | object | no |  |
 | `quietHours.start` | string | yes |  |
@@ -149,7 +151,7 @@
 {
   "kinds": [
     {
-      "key": "price",
+      "key": "fill",
       "label": "string",
       "hint": "string",
       "critical": true,
@@ -166,13 +168,6 @@
     }
   ],
   "matrix": {
-    "price": {
-      "email": true,
-      "push": true,
-      "webhook": true,
-      "telegram": true,
-      "terminal": true
-    },
     "fill": {
       "email": true,
       "push": true,
@@ -180,14 +175,28 @@
       "telegram": true,
       "terminal": true
     },
-    "auction": {
+    "account": {
       "email": true,
       "push": true,
       "webhook": true,
       "telegram": true,
       "terminal": true
     },
-    "account": {
+    "price": {
+      "email": true,
+      "push": true,
+      "webhook": true,
+      "telegram": true,
+      "terminal": true
+    },
+    "follow": {
+      "email": true,
+      "push": true,
+      "webhook": true,
+      "telegram": true,
+      "terminal": true
+    },
+    "auction": {
       "email": true,
       "push": true,
       "webhook": true,
@@ -250,13 +259,6 @@
       "telegram": true,
       "terminal": true
     },
-    "follow": {
-      "email": true,
-      "push": true,
-      "webhook": true,
-      "telegram": true,
-      "terminal": true
-    },
     "share_offering": {
       "email": true,
       "push": true,
@@ -288,7 +290,7 @@
   },
   "locked": [
     {
-      "kind": "price",
+      "kind": "fill",
       "channel": "string"
     }
   ],
@@ -317,6 +319,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -332,6 +336,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -347,6 +353,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -362,6 +370,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -377,6 +387,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -392,6 +404,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

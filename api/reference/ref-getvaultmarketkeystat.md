@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/vault-markets/key-stats/{bookKey}`** — Everything derived about one book key in one read: the Crossly Estimate, the liquidity score, risk statistics and the gem rate. A part that cannot be read is `{ error }`.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Parameters
 
 | Name | In | Type | Required | Description |
@@ -22,10 +24,51 @@
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
 | `bookKey` | string | yes |  |
+| `gemRate` | object | yes |  |
+| `gemRate.error` | string | no |  |
+| `gemRate.bookKey` | string | no |  |
+| `gemRate.categorySlug` | string | no |  |
+| `gemRate.item` | object | no |  |
+| `gemRate.item.label` | string | yes |  |
+| `gemRate.item.derived` | boolean | yes |  |
+| `gemRate.item.graders` | object[] | yes |  |
+| `gemRate.item.n` | number | yes |  |
+| `gemRate.item.methodVersion` | number | yes |  |
+| `gemRate.category` | object | no |  |
+| `gemRate.category.label` | string | yes |  |
+| `gemRate.category.derived` | boolean | yes |  |
+| `gemRate.category.graders` | object[] | yes |  |
+| `gemRate.category.n` | number | yes |  |
+| `gemRate.category.methodVersion` | number | yes |  |
+| `gemRate.gemFloors` | object | no |  |
 
 ```json
 {
-  "bookKey": "string"
+  "bookKey": "string",
+  "gemRate": {
+    "error": "string",
+    "bookKey": "string",
+    "categorySlug": "string",
+    "item": {
+      "label": "string",
+      "derived": true,
+      "graders": [
+        {}
+      ],
+      "n": 0,
+      "methodVersion": 0
+    },
+    "category": {
+      "label": "string",
+      "derived": true,
+      "graders": [
+        {}
+      ],
+      "n": 0,
+      "methodVersion": 0
+    },
+    "gemFloors": {}
+  }
 }
 ```
 
@@ -38,6 +81,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -53,6 +98,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -68,6 +115,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -83,6 +132,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -98,6 +149,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -113,6 +166,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

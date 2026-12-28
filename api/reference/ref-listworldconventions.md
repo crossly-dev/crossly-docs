@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/world/conventions`** — Conventions open to sellers now or soon: title, room, dates, and how to get a table (invite, free, fee or revenue share).
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -28,6 +30,10 @@
 | `data.tableCount` | number | yes |  |
 | `data.exhibitorCount` | number | yes | How many stands are taken. A count, never a roster — see the docblock. |
 | `data.publicSlug` | string | no | The room it is held in, so a card can link straight into it. |
+| `data.tiered` | boolean | yes | A full-page convention (a rented hall, booth tiers; spec WD4): sellers book a tier on its booth page. |
+| `data.doorsOpenAt` | string | yes | When the doors open for visitors: the start (or when the host takes it live, if sooner). |
+| `data.yourDoorsOpenAt` | string | no | For a signed-in viewer (doors.ts): when THEIR doors open (earlier with live_early_entry), and whether they are. |
+| `data.doorsOpen` | boolean | no |  |
 | `pagination` | object | no | Present only when the endpoint pages. Absent — not null — when it returns everything. |
 | `pagination.page` | integer | yes | 1-indexed page number. |
 | `pagination.limit` | integer | yes | Rows per page. |
@@ -51,7 +57,11 @@
       "revenueShareBps": 0,
       "tableCount": 0,
       "exhibitorCount": 0,
-      "publicSlug": "string"
+      "publicSlug": "string",
+      "tiered": true,
+      "doorsOpenAt": "2024-01-01T00:00:00Z",
+      "yourDoorsOpenAt": "string",
+      "doorsOpen": true
     }
   ],
   "pagination": {
@@ -74,6 +84,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -89,6 +101,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -104,6 +118,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -119,6 +135,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -134,6 +152,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -149,6 +169,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

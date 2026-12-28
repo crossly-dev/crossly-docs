@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/getting-started](https://crossly.net/guides/getting-started)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 This guide takes you from a blank account to your first successful crosspost. It assumes you have at least one active marketplace account (eBay, Poshmark, whatever) and a real item to list. We'll use a pair of vintage Nike Air Max 90s as the running example.
 
 ## Step 1 — Create an account
@@ -21,7 +23,7 @@ The extension is required if you sell on any cookie-track marketplace (Poshmark,
 
 1. Install it from [Downloads](https://crossly.net/downloads) (or **Install Extension** on any marketplace card in **Platforms**). Our Chrome Web Store listing is in review, so for now you download the zip and load it unpacked; the page walks you through it. It works in Chrome, Edge, Brave and other Chromium browsers
 2. Pin it to the toolbar (the puzzle-piece icon → pin)
-3. If you're signed in on crossly.net in the same browser, the extension signs itself in. If not, open the extension and click **Sign in to Crossly**. The extension gets its own Crossly session, never your password. It shows up under **Settings → Security → Active sessions**, where you can sign it out like any other
+3. If you're signed in on crossly.net in the same browser, the extension signs itself in. If not, open the extension and click **Sign in to Crossly**. The extension gets its own Crossly session, never your password. It shows up under **Settings → Security → Sessions**, where you can sign it out like any other
 
 The extension never sees your marketplace passwords. It reads the session cookies the marketplace already set in your browser and uses them to call the marketplace's own internal endpoints. Details in [Browser extension](https://crossly.net/guides/browser-extension).
 

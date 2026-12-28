@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/shop/help/international-orders](https://crossly.net/shop/help/international-orders)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/shop/help/llms.txt](https://crossly.net/shop/help/llms.txt).
+
 Sellers on Crossly ship from many countries, and you can buy from abroad. Here's how cross-border orders work.
 
 ## Spotting an international item

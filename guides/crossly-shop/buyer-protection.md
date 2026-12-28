@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/buyer-protection](https://crossly.net/guides/buyer-protection)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 Every order on Crossly's own marketplace is covered by buyer protection. A buyer whose item arrives damaged, is not as described, is the wrong item or doesn't seem authentic can open a **case**, whatever your return policy says.
 
 This page explains how that works from your side and how to put yourself in a good position before anything goes wrong. It covers **Crossly orders only**. eBay, Poshmark and the other marketplaces run their own case systems. See [Returns](https://crossly.net/guides/returns) for how those show up in Crossly.
@@ -31,7 +33,7 @@ The case page shows **Response due** with the exact time. Answer inside the wind
 
 :::stepper
 ::step{title="Open it"}
-Go to **Returns** and switch to the **Disputes** tab, then open the case. Its page shows **The buyer's claim**, the **Timeline** of everything that has happened in words, and the order: what the **Buyer paid**, any offer or counter-offer, and **View order**.
+Go to **Orders → Returns** and switch to **Disputes**, then open the case. Its page shows **The buyer's claim**, the **Timeline** of everything that has happened in words, and the order: what the **Buyer paid**, any offer or counter-offer, and **View order**.
 ::
 ::step{title="Reply with evidence"}
 Write in the reply box under the timeline and choose **Send reply**. Say what you shipped, how you packed it, and what the listing said: tracking, photos of the item before it shipped, anything that helps. Facts beat tone.

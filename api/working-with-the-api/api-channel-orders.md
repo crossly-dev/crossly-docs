@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/docs/api-channel-orders](https://crossly.net/docs/api-channel-orders)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 Crossly can be a **sales channel** for your seller tool, the way eBay or Shopify is: the seller connects their Crossly account to your app over OAuth, and your app manages their orders. One connection covers every marketplace the seller sells on through Crossly — Crossly's own marketplace and the ones they crosspost to (eBay, Poshmark, Mercari, Depop and the rest). This page is the order side: what to ask for, the calls, and the rules money follows.
 
 ## Scopes to request

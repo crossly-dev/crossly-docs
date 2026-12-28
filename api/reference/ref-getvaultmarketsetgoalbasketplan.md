@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/vault-markets/set-goals/{id}/basket-plan`** — What a basket bid would place now, without placing it: one leg per missing piece (cheapest first, the mark plus maxBpsOverMark as the limit), the pieces skipped and why, and the most it can cost (limits plus the worst-case buyer fee), never more than budgetCents.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Parameters
 
 | Name | In | Type | Required | Description |
@@ -36,7 +38,7 @@
 | `skipped.skuId` | string | yes |  |
 | `skipped.number` | number | yes |  |
 | `skipped.title` | string | yes |  |
-| `skipped.reason` | string | yes |  |
+| `skipped.reason` | string | yes | One of: `no_price` \| `too_many` \| `over_budget` \| `not_chosen`. |
 | `skipped.text` | string | yes |  |
 | `committedCents` | number | yes | Every leg's cost added up: never more than the budget. |
 | `leftCents` | number | yes |  |
@@ -67,7 +69,7 @@
       "skuId": "string",
       "number": 0,
       "title": "string",
-      "reason": "too_many",
+      "reason": "no_price",
       "text": "string"
     }
   ],
@@ -90,6 +92,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -105,6 +109,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -120,6 +126,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -135,6 +143,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -150,6 +160,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -165,6 +177,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

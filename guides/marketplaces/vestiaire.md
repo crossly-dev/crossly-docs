@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/vestiaire](https://crossly.net/guides/vestiaire)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 Vestiaire Collective is a global resale marketplace for designer and luxury fashion, with authentication on many items. Buyers come for specific brands, materials and condition, so the listing fields are stricter than general marketplaces.
 
 Vestiaire is **live** in Crossly and connects through the Crossly browser extension with your Vestiaire login. Listing, edits, delisting and sale checks then run on Crossly's servers.

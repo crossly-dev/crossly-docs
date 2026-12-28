@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/vault-markets/shares/series`** — Vault Shares series: open offerings first, then trading, then the rest. `status` and `bookKey` narrow it. Each with its terms, progress, last share price and implied item value (display only, never a mark), and your holding.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -18,7 +20,7 @@
 | `data` | ListVaultMarketShareSeriesItem[] | yes | The rows. |
 | `data.id` | string | yes |  |
 | `data.code` | string | yes |  |
-| `data.status` | string | yes |  |
+| `data.status` | string | yes | One of: `trading` \| `failed` \| `proposed` \| `qualifying` \| `offering` \| `closing` \| `lockup` \| `exit_pending` \| `wound_up`. |
 | `data.statusText` | string | yes |  |
 | `data.venue` | string | yes |  |
 | `data.practice` | boolean | yes |  |
@@ -69,11 +71,11 @@
 | `data.rights.shortable` | boolean | yes |  |
 | `data.href` | string | yes |  |
 | `data.dropAt` | string | no |  |
-| `data.allocationMode` | string | yes |  |
+| `data.allocationMode` | string | yes | One of: `fcfs` \| `pro_rata` \| `lottery`. |
 | `data.perPersonCapShares` | number | no |  |
 | `data.allocationWindowEndsAt` | string | no |  |
 | `data.allocatedAt` | string | no |  |
-| `data.tradingMode` | string | yes |  |
+| `data.tradingMode` | string | yes | One of: `continuous` \| `windows`. |
 | `data.holderCount` | number | no |  |
 | `data.isOriginator` | boolean | yes |  |
 | `data.canPostUpdates` | boolean | yes |  |
@@ -91,7 +93,7 @@
     {
       "id": "string",
       "code": "string",
-      "status": "proposed",
+      "status": "trading",
       "statusText": "string",
       "venue": "string",
       "practice": true,
@@ -174,6 +176,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -189,6 +193,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -204,6 +210,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -219,6 +227,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -234,6 +244,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -249,6 +261,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

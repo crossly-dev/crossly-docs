@@ -7,11 +7,34 @@
 
 **`POST https://crossly.net/api/v1/vault-markets/supply/batches/{id}/label`** — Buy a box's prepaid label again after it failed (for example once a ship-from address is saved). A box that has a label keeps it.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Parameters
 
 | Name | In | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | `id` | path | string | yes |  |
+
+### Request body (`application/json`)
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `parcel` | object | no |  |
+| `parcel.lengthIn` | number | yes |  |
+| `parcel.widthIn` | number | yes |  |
+| `parcel.heightIn` | number | yes |  |
+| `parcel.weightOz` | number | yes |  |
+
+```json
+{
+  "parcel": {
+    "lengthIn": 0,
+    "widthIn": 0,
+    "heightIn": 0,
+    "weightOz": 0
+  }
+}
+```
 
 ### Responses
 
@@ -39,6 +62,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -54,6 +79,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -69,6 +96,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -84,6 +113,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -99,6 +130,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -114,6 +147,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -126,7 +161,9 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
 
 ```curl
 curl -X POST "https://crossly.net/api/v1/vault-markets/supply/batches/{id}/label" \
-  -H "Authorization: Bearer $CROSSLY_API_KEY"
+  -H "Authorization: Bearer $CROSSLY_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"parcel":{"lengthIn":0,"widthIn":0,"heightIn":0,"weightOz":0}}'
 ```
 
 **TypeScript**
@@ -136,7 +173,9 @@ const res = await fetch('https://crossly.net/api/v1/vault-markets/supply/batches
   method: 'POST',
   headers: {
     'Authorization': 'Bearer $CROSSLY_API_KEY',
+    'Content-Type': 'application/json',
   },
+  body: JSON.stringify({"parcel":{"lengthIn":0,"widthIn":0,"heightIn":0,"weightOz":0}}),
 });
 const data = await res.json();
 ```
@@ -151,7 +190,9 @@ res = requests.request(
     "https://crossly.net/api/v1/vault-markets/supply/batches/{id}/label",
     headers={
     "Authorization": "Bearer $CROSSLY_API_KEY",
+    "Content-Type": "application/json",
     },
+    json={"parcel": {"lengthIn": 0, "widthIn": 0, "heightIn": 0, "weightOz": 0}},
 )
 data = res.json()
 ```
@@ -165,11 +206,13 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"strings"
 )
 
 func main() {
-	req, _ := http.NewRequest("POST", "https://crossly.net/api/v1/vault-markets/supply/batches/{id}/label", nil)
+	req, _ := http.NewRequest("POST", "https://crossly.net/api/v1/vault-markets/supply/batches/{id}/label", strings.NewReader(`{"parcel":{"lengthIn":0,"widthIn":0,"heightIn":0,"weightOz":0}}`))
 	req.Header.Set("Authorization", "Bearer $CROSSLY_API_KEY")
+	req.Header.Set("Content-Type", "application/json")
 	res, _ := http.DefaultClient.Do(req)
 	defer res.Body.Close()
 	body, _ := io.ReadAll(res.Body)
@@ -185,7 +228,8 @@ $ch = curl_init();
 curl_setopt($ch, CURLOPT_URL, 'https://crossly.net/api/v1/vault-markets/supply/batches/{id}/label');
 curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'POST');
 curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-curl_setopt($ch, CURLOPT_HTTPHEADER, ['Authorization: Bearer $CROSSLY_API_KEY']);
+curl_setopt($ch, CURLOPT_HTTPHEADER, ['Authorization: Bearer $CROSSLY_API_KEY', 'Content-Type: application/json']);
+curl_setopt($ch, CURLOPT_POSTFIELDS, '{"parcel":{"lengthIn":0,"widthIn":0,"heightIn":0,"weightOz":0}}');
 $response = curl_exec($ch);
 curl_close($ch);
 echo $response;
@@ -200,6 +244,8 @@ require 'uri'
 uri = URI('https://crossly.net/api/v1/vault-markets/supply/batches/{id}/label')
 req = Net::HTTP::Post.new(uri)
 req['Authorization'] = 'Bearer $CROSSLY_API_KEY'
+req['Content-Type'] = 'application/json'
+req.body = '{"parcel":{"lengthIn":0,"widthIn":0,"heightIn":0,"weightOz":0}}'
 res = Net::HTTP.start(uri.hostname, uri.port, use_ssl: uri.scheme == 'https') do |http|
   http.request(req)
 end
@@ -217,7 +263,8 @@ HttpClient client = HttpClient.newHttpClient();
 HttpRequest request = HttpRequest.newBuilder()
     .uri(URI.create("https://crossly.net/api/v1/vault-markets/supply/batches/{id}/label"))
     .header("Authorization", "Bearer $CROSSLY_API_KEY")
-    .method("POST", BodyPublishers.noBody())
+    .header("Content-Type", "application/json")
+    .method("POST", BodyPublishers.ofString("{\"parcel\":{\"lengthIn\":0,\"widthIn\":0,\"heightIn\":0,\"weightOz\":0}}"))
     .build();
 HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
 System.out.println(response.body());

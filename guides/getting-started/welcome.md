@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/welcome](https://crossly.net/guides/welcome)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 Crossly is a crossposting and back-office system for resellers. You photograph an item once, write its description once, and Crossly publishes it to every marketplace you sell on. When it sells anywhere, Crossly pulls it off every other platform before someone else buys the same physical item.
 
 It's competitive with Vendoo, List Perfectly, and Flyp, but built around three things those tools don't ship: a real public API, an MCP server so an LLM agent can run your store, and first-class bookkeeping that exports a Schedule C without a spreadsheet.

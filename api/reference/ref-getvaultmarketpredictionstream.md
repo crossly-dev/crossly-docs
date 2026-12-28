@@ -7,6 +7,14 @@
 
 **`GET https://crossly.net/api/v1/vault-markets/predictions/stream`** — A server-sent event stream for up to 50 markets (`markets`=id,id): `ready`, then `pm_depth`, `pm_trades`, `pm_probability`, `pm_status` and `pm_settlement`, each carrying its marketId.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| `markets` | query | string | yes |  |
+
 ### Responses
 
 **200** — A server-sent event stream.
@@ -24,6 +32,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -39,6 +49,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -54,6 +66,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -69,6 +83,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -84,6 +100,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -99,6 +117,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -110,14 +130,14 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
 **cURL**
 
 ```curl
-curl -X GET "https://crossly.net/api/v1/vault-markets/predictions/stream" \
+curl -X GET "https://crossly.net/api/v1/vault-markets/predictions/stream?markets=<markets>" \
   -H "Authorization: Bearer $CROSSLY_API_KEY"
 ```
 
 **TypeScript**
 
 ```typescript
-const res = await fetch('https://crossly.net/api/v1/vault-markets/predictions/stream', {
+const res = await fetch('https://crossly.net/api/v1/vault-markets/predictions/stream?markets=<markets>', {
   method: 'GET',
   headers: {
     'Authorization': 'Bearer $CROSSLY_API_KEY',
@@ -133,7 +153,7 @@ import requests
 
 res = requests.request(
     "GET",
-    "https://crossly.net/api/v1/vault-markets/predictions/stream",
+    "https://crossly.net/api/v1/vault-markets/predictions/stream?markets=<markets>",
     headers={
     "Authorization": "Bearer $CROSSLY_API_KEY",
     },
@@ -153,7 +173,7 @@ import (
 )
 
 func main() {
-	req, _ := http.NewRequest("GET", "https://crossly.net/api/v1/vault-markets/predictions/stream", nil)
+	req, _ := http.NewRequest("GET", "https://crossly.net/api/v1/vault-markets/predictions/stream?markets=<markets>", nil)
 	req.Header.Set("Authorization", "Bearer $CROSSLY_API_KEY")
 	res, _ := http.DefaultClient.Do(req)
 	defer res.Body.Close()
@@ -167,7 +187,7 @@ func main() {
 ```php
 <?php
 $ch = curl_init();
-curl_setopt($ch, CURLOPT_URL, 'https://crossly.net/api/v1/vault-markets/predictions/stream');
+curl_setopt($ch, CURLOPT_URL, 'https://crossly.net/api/v1/vault-markets/predictions/stream?markets=<markets>');
 curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'GET');
 curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
 curl_setopt($ch, CURLOPT_HTTPHEADER, ['Authorization: Bearer $CROSSLY_API_KEY']);
@@ -182,7 +202,7 @@ echo $response;
 require 'net/http'
 require 'uri'
 
-uri = URI('https://crossly.net/api/v1/vault-markets/predictions/stream')
+uri = URI('https://crossly.net/api/v1/vault-markets/predictions/stream?markets=<markets>')
 req = Net::HTTP::Get.new(uri)
 req['Authorization'] = 'Bearer $CROSSLY_API_KEY'
 res = Net::HTTP.start(uri.hostname, uri.port, use_ssl: uri.scheme == 'https') do |http|
@@ -200,7 +220,7 @@ import java.net.http.HttpRequest.BodyPublishers;
 
 HttpClient client = HttpClient.newHttpClient();
 HttpRequest request = HttpRequest.newBuilder()
-    .uri(URI.create("https://crossly.net/api/v1/vault-markets/predictions/stream"))
+    .uri(URI.create("https://crossly.net/api/v1/vault-markets/predictions/stream?markets=<markets>"))
     .header("Authorization", "Bearer $CROSSLY_API_KEY")
     .GET()
     .build();

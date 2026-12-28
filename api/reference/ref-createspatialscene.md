@@ -7,11 +7,13 @@
 
 **`POST https://crossly.net/api/v1/spatial/scenes`** — Start a 3D room: a collection (your items on shelves) or a warehouse (racks you arrange). Private until you make it public.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Request body (`application/json`)
 
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
-| `kind` | string | yes |  |
+| `kind` | string | yes | One of: `collection` \| `warehouse`. |
 | `name` | string | yes |  |
 | `categorySlug` | string | no |  |
 
@@ -45,7 +47,9 @@
 | `data.settings.theme` | string | no | Visual theme key — 'studio' \| 'noir' \| 'daylight' \| 'vitrine'. |
 | `data.settings.camera` | object | no | Last camera pose, metres + radians. |
 | `data.settings.overlay` | string | no | Overlay: 'none' \| 'aging' \| 'value' \| 'status'. See the read service — this is the switch that turns a display into a decision. |
-| `data.storefrontId` | string | no | 0830 — kind='shop' only: the storefront this boutique belongs to (unique per store, 0836; one shop per store since 1059). NULL = a legacy row of the default store. |
+| `data.storefrontId` | string | no | kind='shop': the store this showroom belongs to (0830). NULL = a legacy row of the default store. |
+| `data.showroomPosition` | number | yes | 1147 kind='shop': a store's showrooms in order; 0 = its primary (one per store, the unique index below). |
+| `data.autoIncludeInventory` | boolean | yes | 1147 kind='shop': opt-in, stand every live item automatically. Off = only what is pinned shows. |
 | `data.createdAt` | string | yes |  |
 | `data.updatedAt` | string | yes |  |
 
@@ -78,6 +82,8 @@
       "overlay": "string"
     },
     "storefrontId": "string",
+    "showroomPosition": 0,
+    "autoIncludeInventory": true,
     "createdAt": "2024-01-01T00:00:00Z",
     "updatedAt": "2024-01-01T00:00:00Z"
   }
@@ -93,6 +99,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -108,6 +116,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -123,6 +133,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -138,6 +150,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -153,6 +167,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -168,6 +184,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/docs/api-app-managed-listings](https://crossly.net/docs/api-app-managed-listings)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 An **app-managed listing** is a live marketplace listing (an eBay item, say) that your OAuth app already creates and runs for a seller, **linked** into Crossly instead of re-listed. The Crossly listing shows "Managed by <your app>", the seller can unlink at any time, and Crossly keeps the other channels in step: when the item sells on eBay it is delisted everywhere else.
 
 Every call below needs an **app (OAuth) token** with the scope `listings:manage`. A seller PAT cannot link or send events. Reading a listing's management record needs `listings:read`; a seller token unlinks with `listings:write`.

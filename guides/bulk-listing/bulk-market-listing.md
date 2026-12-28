@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/bulk-market-listing](https://crossly.net/guides/bulk-market-listing)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 **Bulk market listing** is for when you have a pile of items, not one. Photograph them (one per photo, or many laid out in one photo), or drop in the export file from a card-sorting machine. Crossly identifies each item against its catalogue, prices it from market data, and shows you a review screen. Nothing is listed until you've checked the batch and clicked **Create drafts**.
 
 The page puts it like this: "Photograph a pile of items, or drop in a scanner export. We identify each one against the catalog, price it, and you review before anything is listed."
@@ -106,7 +108,7 @@ For sheet-fed document scanners, see [Card scanners](https://crossly.net/guides/
 
 ## AI key and monthly allowance
 
-Photo batches are identified by your own AI provider's vision model, so you need a vision-capable key in **Settings → AI**. See [AI listing tools](https://crossly.net/guides/ai-listing-tools).
+Photo batches are identified by your own AI provider's vision model, so you need a vision-capable key under **AI providers** in **Settings → Integrations**. See [AI listing tools](https://crossly.net/guides/ai-listing-tools).
 
 Every item Crossly identifies uses one photo read from your monthly allowance, which is shared with [Magic List](https://crossly.net/guides/magic-list): Free 10, Starter 100, Pro 500, Business 10,000, Scale 100,000. With **Many items per photo**, each item found in the photo counts.
 
@@ -130,7 +132,7 @@ Usually the label wasn't readable, or the product isn't in Crossly's catalogue y
 :::
 
 :::expandable{title="Every photo failed. What went wrong?"}
-"Nothing in this batch" means no photo could be processed. Check that you have a vision-capable AI key in **Settings → AI** and photo reads left this month, and that the photos are sharp and show the label.
+"Nothing in this batch" means no photo could be processed. Check that you have a vision-capable AI key in **Settings → Integrations** (and that **Bulk card identify** is on in **AI routing**) and photo reads left this month, and that the photos are sharp and show the label.
 :::
 
 :::expandable{title="Can I use it for items that aren't cards, sneakers, apparel, vinyl or LEGO?"}

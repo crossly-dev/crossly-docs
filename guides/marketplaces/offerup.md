@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/offerup](https://crossly.net/guides/offerup)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 OfferUp is a US local marketplace: buyers search near them, chat, make offers and usually meet up. It's strong for furniture, electronics, tools, sporting goods and anything bulky.
 
 OfferUp is **live** in Crossly and connects through the Crossly browser extension with your OfferUp login. Once connected, publishing, edits, delisting and sale checks run on Crossly's servers.

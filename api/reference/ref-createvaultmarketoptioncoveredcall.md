@@ -7,6 +7,36 @@
 
 **`POST https://crossly.net/api/v1/vault-markets/options/covered-calls`** — Write a covered call: lock a stored vault unit (`vaultItemId`) as collateral and sell up to one call on its own key (`contractId`, `quantity` <= 1) at a price or an implied vol. The unit cannot be sold, moved, lent or withdrawn until the call is bought back or expires; if assigned you pay cash, or the unit sells at the vault auction to cover.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
+### Request body (`application/json`)
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `vaultItemId` | string | yes |  |
+| `contractId` | string | yes |  |
+| `quantity` | number | no |  |
+| `quoteMode` | string | no | One of: `price` \| `iv`. |
+| `priceCents` | number | no |  |
+| `iv` | number | no |  |
+| `tif` | string | no | One of: `gtc` \| `gtd` \| `ioc`. |
+| `expiresAt` | string | no |  |
+| `termsVersion` | string | no |  |
+
+```json
+{
+  "vaultItemId": "string",
+  "contractId": "string",
+  "quantity": 0,
+  "quoteMode": "price",
+  "priceCents": 0,
+  "iv": 0,
+  "tif": "gtc",
+  "expiresAt": "string",
+  "termsVersion": "string"
+}
+```
+
 ### Responses
 
 **200** — OK
@@ -53,6 +83,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -68,6 +100,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -83,6 +117,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -98,6 +134,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -113,6 +151,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -128,6 +168,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -140,7 +182,9 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
 
 ```curl
 curl -X POST "https://crossly.net/api/v1/vault-markets/options/covered-calls" \
-  -H "Authorization: Bearer $CROSSLY_API_KEY"
+  -H "Authorization: Bearer $CROSSLY_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"vaultItemId":"string","contractId":"string","quantity":0,"quoteMode":"price","priceCents":0,"iv":0,"tif":"gtc","expiresAt":"string","termsVersion":"string"}'
 ```
 
 **TypeScript**
@@ -150,7 +194,9 @@ const res = await fetch('https://crossly.net/api/v1/vault-markets/options/covere
   method: 'POST',
   headers: {
     'Authorization': 'Bearer $CROSSLY_API_KEY',
+    'Content-Type': 'application/json',
   },
+  body: JSON.stringify({"vaultItemId":"string","contractId":"string","quantity":0,"quoteMode":"price","priceCents":0,"iv":0,"tif":"gtc","expiresAt":"string","termsVersion":"string"}),
 });
 const data = await res.json();
 ```
@@ -165,7 +211,9 @@ res = requests.request(
     "https://crossly.net/api/v1/vault-markets/options/covered-calls",
     headers={
     "Authorization": "Bearer $CROSSLY_API_KEY",
+    "Content-Type": "application/json",
     },
+    json={"vaultItemId": "string", "contractId": "string", "quantity": 0, "quoteMode": "price", "priceCents": 0, "iv": 0, "tif": "gtc", "expiresAt": "string", "termsVersion": "string"},
 )
 data = res.json()
 ```
@@ -179,11 +227,13 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"strings"
 )
 
 func main() {
-	req, _ := http.NewRequest("POST", "https://crossly.net/api/v1/vault-markets/options/covered-calls", nil)
+	req, _ := http.NewRequest("POST", "https://crossly.net/api/v1/vault-markets/options/covered-calls", strings.NewReader(`{"vaultItemId":"string","contractId":"string","quantity":0,"quoteMode":"price","priceCents":0,"iv":0,"tif":"gtc","expiresAt":"string","termsVersion":"string"}`))
 	req.Header.Set("Authorization", "Bearer $CROSSLY_API_KEY")
+	req.Header.Set("Content-Type", "application/json")
 	res, _ := http.DefaultClient.Do(req)
 	defer res.Body.Close()
 	body, _ := io.ReadAll(res.Body)
@@ -199,7 +249,8 @@ $ch = curl_init();
 curl_setopt($ch, CURLOPT_URL, 'https://crossly.net/api/v1/vault-markets/options/covered-calls');
 curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'POST');
 curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-curl_setopt($ch, CURLOPT_HTTPHEADER, ['Authorization: Bearer $CROSSLY_API_KEY']);
+curl_setopt($ch, CURLOPT_HTTPHEADER, ['Authorization: Bearer $CROSSLY_API_KEY', 'Content-Type: application/json']);
+curl_setopt($ch, CURLOPT_POSTFIELDS, '{"vaultItemId":"string","contractId":"string","quantity":0,"quoteMode":"price","priceCents":0,"iv":0,"tif":"gtc","expiresAt":"string","termsVersion":"string"}');
 $response = curl_exec($ch);
 curl_close($ch);
 echo $response;
@@ -214,6 +265,8 @@ require 'uri'
 uri = URI('https://crossly.net/api/v1/vault-markets/options/covered-calls')
 req = Net::HTTP::Post.new(uri)
 req['Authorization'] = 'Bearer $CROSSLY_API_KEY'
+req['Content-Type'] = 'application/json'
+req.body = '{"vaultItemId":"string","contractId":"string","quantity":0,"quoteMode":"price","priceCents":0,"iv":0,"tif":"gtc","expiresAt":"string","termsVersion":"string"}'
 res = Net::HTTP.start(uri.hostname, uri.port, use_ssl: uri.scheme == 'https') do |http|
   http.request(req)
 end
@@ -231,7 +284,8 @@ HttpClient client = HttpClient.newHttpClient();
 HttpRequest request = HttpRequest.newBuilder()
     .uri(URI.create("https://crossly.net/api/v1/vault-markets/options/covered-calls"))
     .header("Authorization", "Bearer $CROSSLY_API_KEY")
-    .method("POST", BodyPublishers.noBody())
+    .header("Content-Type", "application/json")
+    .method("POST", BodyPublishers.ofString("{\"vaultItemId\":\"string\",\"contractId\":\"string\",\"quantity\":0,\"quoteMode\":\"price\",\"priceCents\":0,\"iv\":0,\"tif\":\"gtc\",\"expiresAt\":\"string\",\"termsVersion\":\"string\"}"))
     .build();
 HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
 System.out.println(response.body());

@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/woocommerce](https://crossly.net/guides/woocommerce)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 WooCommerce is the store plugin for WordPress sites. Connecting it lets your own website share one inventory with every marketplace you sell on: publish products from Crossly, and when something sells anywhere, stock updates everywhere.
 
 WooCommerce is **live** in Crossly and connects through WooCommerce's own REST API.

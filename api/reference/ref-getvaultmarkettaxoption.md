@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/vault-markets/tax/options`** — Your fractional options tax lots for a calendar year (`year`, default this year): FIFO disposals (closed or settled) with proceeds, cost, gain in cents and holding term, each flagged as a possible Section 1256 contract, the totals with the 60/40 split, and the positions open at year end. Real fills only; practice never appears. Not tax advice.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -17,14 +19,14 @@
 | --- | --- | --- | --- |
 | `disposals` | GetVaultMarketTaxOptionResponseDisposals[] | yes |  |
 | `disposals.symbol` | string | yes |  |
+| `disposals.position` | string | yes | One of: `short` \| `long`. |
 | `disposals.costCents` | number | yes |  |
-| `disposals.position` | string | yes |  |
 | `disposals.qtyMilli` | number | yes |  |
 | `disposals.contractId` | string | yes |  |
 | `disposals.proceedsCents` | number | yes |  |
+| `disposals.how` | string | yes | One of: `closed` \| `settled`. |
+| `disposals.term` | string | yes | One of: `short` \| `long`. |
 | `disposals.gainCents` | number | yes |  |
-| `disposals.term` | string | yes |  |
-| `disposals.how` | string | yes |  |
 | `disposals.section1256` | boolean | yes |  |
 | `disposals.openedAt` | string | yes |  |
 | `disposals.closedAt` | string | yes |  |
@@ -37,7 +39,7 @@
 | `totals.section1256.shortTermCents` | number | yes |  |
 | `openAtYearEnd` | GetVaultMarketTaxOptionResponseOpenAtYearEnd[] | yes |  |
 | `openAtYearEnd.symbol` | string | yes |  |
-| `openAtYearEnd.position` | string | yes |  |
+| `openAtYearEnd.position` | string | yes | One of: `short` \| `long`. |
 | `openAtYearEnd.qtyMilli` | number | yes |  |
 | `openAtYearEnd.openedAt` | string | yes |  |
 | `openAtYearEnd.basisCents` | number | yes |  |
@@ -50,14 +52,14 @@
   "disposals": [
     {
       "symbol": "string",
-      "costCents": 0,
       "position": "short",
+      "costCents": 0,
       "qtyMilli": 0,
       "contractId": "string",
       "proceedsCents": 0,
-      "gainCents": 0,
-      "term": "short",
       "how": "closed",
+      "term": "short",
+      "gainCents": 0,
       "section1256": true,
       "openedAt": "string",
       "closedAt": "string"
@@ -96,6 +98,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -111,6 +115,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -126,6 +132,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -141,6 +149,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -156,6 +166,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -171,6 +183,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

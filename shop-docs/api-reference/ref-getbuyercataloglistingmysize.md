@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/buyer/catalog/listings/{slug}/my-size`** — This item against your size: the size you keep in this kind of item (and in this brand), whether this one is your size, smaller or larger, a warning if this brand and size ran small or large on you before, and how other buyers say the brand runs. null for an unsized item.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/shop/docs/llms.txt](https://crossly.net/shop/docs/llms.txt).
+
 ### Parameters
 
 | Name | In | Type | Required | Description |
@@ -23,14 +25,14 @@
 | --- | --- | --- | --- |
 | `data` | object | no |  |
 | `data.brandRuns` | object | no |  |
-| `data.brandRuns.runs` | string | yes |  |
+| `data.brandRuns.runs` | string | yes | One of: `small` \| `large` \| `true_to_size`. |
 | `data.brandRuns.answers` | number | yes |  |
 | `data.domain` | string | yes |  |
 | `data.yourSize` | string | no | Their size here, from what they kept — null when the history is silent. |
 | `data.basis` | number | no | How many kept items it rests on. |
 | `data.brandSize` | string | no | Their size in this brand specifically, when they've bought it. |
-| `data.verdict` | string | no | This listing against their size. |
-| `data.warning` | string | no | They told us this exact brand + size ran small/large on them. |
+| `data.verdict` | string | no | This listing against their size. One of: `unknown` \| `your_size` \| `smaller` \| `larger` \| `different`. |
+| `data.warning` | string | no | They told us this exact brand + size ran small/large on them. One of: `ran_small` \| `ran_large`. |
 | `data.signedOut` | boolean | no |  |
 
 ```json
@@ -60,6 +62,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -75,6 +79,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -90,6 +96,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -105,6 +113,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -120,6 +130,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -135,6 +147,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

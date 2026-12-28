@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/vault-markets/predictions/combos`** — Your combos, as buyer or maker: legs and their outcomes, stakes, the pot, any reprice after a voided leg, and how each settled.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -17,7 +19,7 @@
 | --- | --- | --- | --- |
 | `data` | ListVaultMarketPredictionCombosItem[] | yes | The rows. |
 | `data.id` | string | yes |  |
-| `data.venue` | string | yes |  |
+| `data.venue` | string | yes | One of: `self` \| `partner` \| `paper`. |
 | `data.playMoney` | boolean | yes |  |
 | `data.role` | string | no |  |
 | `data.contracts` | number | yes |  |
@@ -30,13 +32,13 @@
 | `data.yourStakeCents` | number | no |  |
 | `data.legs` | ListVaultMarketPredictionCombosItemLegs[] | yes |  |
 | `data.legs.marketId` | string | yes |  |
-| `data.legs.side` | string | yes |  |
+| `data.legs.side` | string | yes | One of: `no` \| `yes`. |
 | `data.legs.ticker` | string | no |  |
 | `data.legs.title` | string | no |  |
 | `data.legs.probBps` | number | no |  |
-| `data.legs.outcome` | string | no |  |
+| `data.legs.outcome` | string | no | One of: `void` \| `no` \| `yes`. |
 | `data.adjustments` | object[] | yes |  |
-| `data.status` | string | yes |  |
+| `data.status` | string | yes | One of: `void` \| `open` \| `won` \| `lost`. |
 | `data.payoutCents` | number | no |  |
 | `data.youWon` | boolean | no |  |
 | `data.settledAt` | string | no |  |
@@ -79,7 +81,7 @@
       "adjustments": [
         {}
       ],
-      "status": "open",
+      "status": "void",
       "payoutCents": 0,
       "youWon": true,
       "settledAt": "string",
@@ -107,6 +109,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -122,6 +126,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -137,6 +143,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -152,6 +160,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -167,6 +177,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -182,6 +194,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

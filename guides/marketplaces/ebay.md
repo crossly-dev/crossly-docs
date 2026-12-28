@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/ebay](https://crossly.net/guides/ebay)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 eBay is the biggest general marketplace Crossly supports and the one with the most knobs: categories with required item specifics, business policies, auctions, Best Offer, eBay Stores, and sites in many countries. It's also Crossly's most complete integration. Everything below works through eBay's official seller API, so there is no browser extension involved.
 
 eBay is **live** in Crossly.

@@ -7,6 +7,31 @@
 
 **`PATCH https://crossly.net/api/v1/world/home`** — Your home: privacy (open, friends, private), theme, and wall, floor and mood decor you hold.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
+### Request body (`application/json`)
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `privacy` | string | no | One of: `open` \| `friends` \| `locked`. |
+| `theme` | string | no | One of: `studio` \| `noir` \| `daylight` \| `vitrine` \| `storybook`. |
+| `decor` | object | no |  |
+| `decor.wall` | string | no |  |
+| `decor.floor` | string | no |  |
+| `decor.mood` | string | no |  |
+
+```json
+{
+  "privacy": "open",
+  "theme": "studio",
+  "decor": {
+    "wall": "string",
+    "floor": "string",
+    "mood": "string"
+  }
+}
+```
+
 ### Responses
 
 **200** — OK
@@ -21,8 +46,8 @@
 | `data.owner` | object | yes |  |
 | `data.owner.userId` | string | yes |  |
 | `data.owner.name` | string | yes |  |
-| `data.privacy` | string | yes |  |
-| `data.theme` | string | yes |  |
+| `data.privacy` | string | yes | One of: `open` \| `friends` \| `locked`. |
+| `data.theme` | string | yes | One of: `studio` \| `noir` \| `daylight` \| `vitrine` \| `storybook`. |
 | `data.decor` | object | yes | Wallpaper, flooring and theme decor (shared home-decor.ts); empty = the free look. |
 | `data.decor.wall` | string | no |  |
 | `data.decor.floor` | string | no |  |
@@ -37,14 +62,14 @@
 | `data.room.target` | number[] | yes |  |
 | `data.room.doorClear` | number | yes | Kept clear of furniture so nobody arrives inside a sofa. |
 | `data.layout` | GetHomeResponseLayout[] | yes |  |
-| `data.layout.kind` | string | yes |  |
+| `data.layout.kind` | string | yes | One of: `display` \| `prop`. |
 | `data.layout.model` | string | yes |  |
 | `data.layout.ref` | object | no |  |
 | `data.layout.position` | number[] | yes |  |
 | `data.layout.rotationY` | number | yes | Radians, a multiple of PI/2. |
 | `data.layout.slot` | number | no | Shelf displays: which slot on the shelf. |
 | `data.layout.set` | string | no | A set wall: which set it shows, "category/brand/model" (HOME_SET_KEY). Absent: the owner's most complete. |
-| `data.layout.tint` | string | no | A furniture piece's colour (HOME_TINTS key): its fabric and finish take it. Absent: as made. |
+| `data.layout.tint` | string | no | A furniture piece's colour (HOME_TINTS key): its fabric and finish take it. Absent: as made. One of: `oat` \| `sage` \| `forest` \| `navy` \| `clay` \| `mustard` \| `blush` \| `charcoal`. |
 | `data.layout.item` | object | no |  |
 | `data.guestbook` | GetHomeResponseGuestbook[] | yes |  |
 | `data.guestbook.id` | string | yes |  |
@@ -118,7 +143,7 @@
         "kind": "display",
         "model": "string",
         "ref": {
-          "kind": "token",
+          "kind": "vault",
           "id": "string"
         },
         "position": [
@@ -239,6 +264,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -254,6 +281,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -269,6 +298,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -284,6 +315,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -299,6 +332,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -314,6 +349,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -326,7 +363,9 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
 
 ```curl
 curl -X PATCH "https://crossly.net/api/v1/world/home" \
-  -H "Authorization: Bearer $CROSSLY_API_KEY"
+  -H "Authorization: Bearer $CROSSLY_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"privacy":"open","theme":"studio","decor":{"wall":"string","floor":"string","mood":"string"}}'
 ```
 
 **TypeScript**
@@ -336,7 +375,9 @@ const res = await fetch('https://crossly.net/api/v1/world/home', {
   method: 'PATCH',
   headers: {
     'Authorization': 'Bearer $CROSSLY_API_KEY',
+    'Content-Type': 'application/json',
   },
+  body: JSON.stringify({"privacy":"open","theme":"studio","decor":{"wall":"string","floor":"string","mood":"string"}}),
 });
 const data = await res.json();
 ```
@@ -351,7 +392,9 @@ res = requests.request(
     "https://crossly.net/api/v1/world/home",
     headers={
     "Authorization": "Bearer $CROSSLY_API_KEY",
+    "Content-Type": "application/json",
     },
+    json={"privacy": "open", "theme": "studio", "decor": {"wall": "string", "floor": "string", "mood": "string"}},
 )
 data = res.json()
 ```
@@ -365,11 +408,13 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"strings"
 )
 
 func main() {
-	req, _ := http.NewRequest("PATCH", "https://crossly.net/api/v1/world/home", nil)
+	req, _ := http.NewRequest("PATCH", "https://crossly.net/api/v1/world/home", strings.NewReader(`{"privacy":"open","theme":"studio","decor":{"wall":"string","floor":"string","mood":"string"}}`))
 	req.Header.Set("Authorization", "Bearer $CROSSLY_API_KEY")
+	req.Header.Set("Content-Type", "application/json")
 	res, _ := http.DefaultClient.Do(req)
 	defer res.Body.Close()
 	body, _ := io.ReadAll(res.Body)
@@ -385,7 +430,8 @@ $ch = curl_init();
 curl_setopt($ch, CURLOPT_URL, 'https://crossly.net/api/v1/world/home');
 curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'PATCH');
 curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-curl_setopt($ch, CURLOPT_HTTPHEADER, ['Authorization: Bearer $CROSSLY_API_KEY']);
+curl_setopt($ch, CURLOPT_HTTPHEADER, ['Authorization: Bearer $CROSSLY_API_KEY', 'Content-Type: application/json']);
+curl_setopt($ch, CURLOPT_POSTFIELDS, '{"privacy":"open","theme":"studio","decor":{"wall":"string","floor":"string","mood":"string"}}');
 $response = curl_exec($ch);
 curl_close($ch);
 echo $response;
@@ -400,6 +446,8 @@ require 'uri'
 uri = URI('https://crossly.net/api/v1/world/home')
 req = Net::HTTP::Patch.new(uri)
 req['Authorization'] = 'Bearer $CROSSLY_API_KEY'
+req['Content-Type'] = 'application/json'
+req.body = '{"privacy":"open","theme":"studio","decor":{"wall":"string","floor":"string","mood":"string"}}'
 res = Net::HTTP.start(uri.hostname, uri.port, use_ssl: uri.scheme == 'https') do |http|
   http.request(req)
 end
@@ -417,7 +465,8 @@ HttpClient client = HttpClient.newHttpClient();
 HttpRequest request = HttpRequest.newBuilder()
     .uri(URI.create("https://crossly.net/api/v1/world/home"))
     .header("Authorization", "Bearer $CROSSLY_API_KEY")
-    .method("PATCH", BodyPublishers.noBody())
+    .header("Content-Type", "application/json")
+    .method("PATCH", BodyPublishers.ofString("{\"privacy\":\"open\",\"theme\":\"studio\",\"decor\":{\"wall\":\"string\",\"floor\":\"string\",\"mood\":\"string\"}}"))
     .build();
 HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
 System.out.println(response.body());

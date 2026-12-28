@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/vault-markets/units/{id}/story`** — One vault unit's story, oldest first: intake (with scan and grade evidence when it has some), grades, owners, sales at their prices, loans, pledges, Hall of Grails exhibitions, receipt-token exports and redemptions, and each warehouse-receipt hash-chain step (re-verified on read: chain.ok). People are named only while their public vault profile is on; others are 'A collector'.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Parameters
 
 | Name | In | Type | Required | Description |
@@ -39,9 +41,9 @@
 | `holder.you` | boolean | yes |  |
 | `mark` | object | yes |  |
 | `mark.cents` | number | no |  |
-| `mark.quality` | string | yes |  |
+| `mark.quality` | string | yes | One of: `none` \| `C` \| `A` \| `B`. |
 | `mark.asOf` | string | no |  |
-| `viewer` | string | yes | 'holder' sees everything about their unit; 'public' is the share page. |
+| `viewer` | string | yes | 'holder' sees everything about their unit; 'public' is the share page. One of: `public` \| `holder`. |
 | `shareable` | boolean | yes | Anyone with the link can read it (the holder's public vault profile is on). |
 | `shareUrl` | string | yes |  |
 | `badges` | GetVaultMarketUnitStoryResponseBadgesItem[] | yes |  |
@@ -62,8 +64,8 @@
 | `events` | GetVaultMarketUnitStoryResponseEvents[] | yes |  |
 | `events.id` | string | yes | Stable across reads: `<kind>:<source row id>`. |
 | `events.at` | string | yes |  |
-| `events.kind` | string | yes |  |
-| `events.group` | string | yes |  |
+| `events.kind` | string | yes | One of: `graded` \| `sale` \| `receipt` \| `received` \| `evidence` \| `released` \| `transfer` \| `pledged` \| `lent` \| `foreclosed` \| `recalled` \| `sent_in` \| `vaulted_from_grading` \| `bought_in` \| `grading_sent` \| `grading_returned` \| `loan_returned` \| `hall_on_show` \| `hall_ended` \| `token_exported` \| `token_redeemed` \| `shipped_out`. |
+| `events.group` | string | yes | One of: `token` \| `grade` \| `receipt` \| `owner` \| `hall` \| `intake` \| `custody` \| `loan`. |
 | `events.title` | string | yes |  |
 | `events.detail` | string | no |  |
 | `events.priceCents` | number | no | A sale's price (cents). Only sales carry one. |
@@ -144,7 +146,7 @@
     {
       "id": "string",
       "at": "string",
-      "kind": "receipt",
+      "kind": "graded",
       "group": "token",
       "title": "string",
       "detail": "string",
@@ -191,6 +193,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -206,6 +210,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -221,6 +227,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -236,6 +244,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -251,6 +261,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -266,6 +278,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

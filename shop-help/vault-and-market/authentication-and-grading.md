@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/shop/help/authentication-and-grading](https://crossly.net/shop/help/authentication-and-grading)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/shop/help/llms.txt](https://crossly.net/shop/help/llms.txt).
+
 ## Authentication
 
 Authentication means an item goes to an authenticator before it comes to you. Someone checks it's genuine, and only then is it sent on.

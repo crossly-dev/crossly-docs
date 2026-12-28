@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/vault-markets/shares/drops`** — The Vault Shares drops calendar: announced and open offerings, soonest first, each with its phase (announced, early_access, requests, open), the countdown, the allocation (fcfs, pro_rata or lottery with a per-person cap), your Crossly One early-access time (it moves when you may ask, never the price) and whether you asked to be told.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -19,7 +21,7 @@
 | `data.series` | object | yes |  |
 | `data.series.id` | string | yes |  |
 | `data.series.code` | string | yes |  |
-| `data.series.status` | string | yes |  |
+| `data.series.status` | string | yes | One of: `trading` \| `failed` \| `proposed` \| `qualifying` \| `offering` \| `closing` \| `lockup` \| `exit_pending` \| `wound_up`. |
 | `data.series.statusText` | string | yes |  |
 | `data.series.venue` | string | yes |  |
 | `data.series.practice` | boolean | yes |  |
@@ -64,11 +66,11 @@
 | `data.series.rights` | object | yes |  |
 | `data.series.href` | string | yes |  |
 | `data.series.dropAt` | string | no |  |
-| `data.series.allocationMode` | string | yes |  |
+| `data.series.allocationMode` | string | yes | One of: `fcfs` \| `pro_rata` \| `lottery`. |
 | `data.series.perPersonCapShares` | number | no |  |
 | `data.series.allocationWindowEndsAt` | string | no |  |
 | `data.series.allocatedAt` | string | no |  |
-| `data.series.tradingMode` | string | yes |  |
+| `data.series.tradingMode` | string | yes | One of: `continuous` \| `windows`. |
 | `data.series.holderCount` | number | no |  |
 | `data.series.isOriginator` | boolean | yes |  |
 | `data.series.canPostUpdates` | boolean | yes |  |
@@ -77,13 +79,13 @@
 | `data.drop.earlyOpensAt` | string | no |  |
 | `data.drop.myEarlyOpensAt` | string | no |  |
 | `data.drop.earlyAccessMinutes` | number | yes |  |
-| `data.drop.allocationMode` | string | yes |  |
+| `data.drop.allocationMode` | string | yes | One of: `fcfs` \| `pro_rata` \| `lottery`. |
 | `data.drop.allocationText` | string | yes |  |
 | `data.drop.perPersonCapShares` | number | no |  |
 | `data.drop.windowEndsAt` | string | no |  |
 | `data.drop.allocatedAt` | string | no |  |
 | `data.drop.lotterySeed` | string | no |  |
-| `data.drop.phase` | string | yes |  |
+| `data.drop.phase` | string | yes | One of: `open` \| `closed` \| `requests` \| `early_access` \| `announced`. |
 | `data.drop.countdownTo` | string | no |  |
 | `data.drop.countdownLabel` | string | no |  |
 | `data.drop.watchers` | number | yes |  |
@@ -107,7 +109,7 @@
       "series": {
         "id": "string",
         "code": "string",
-        "status": "proposed",
+        "status": "trading",
         "statusText": "string",
         "venue": "string",
         "practice": true,
@@ -212,6 +214,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -227,6 +231,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -242,6 +248,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -257,6 +265,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -272,6 +282,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -287,6 +299,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

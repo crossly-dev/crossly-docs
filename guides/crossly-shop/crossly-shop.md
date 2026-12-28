@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/crossly-shop](https://crossly.net/guides/crossly-shop)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 Crossly is a crosslister, and it is also a marketplace. Alongside eBay, Poshmark, Mercari and the rest, you can publish to **Crossly** itself. Buyers shop it at crossly.net/shop, in search, browse, your own storefront, live shows and drops.
 
 Selling there works differently from the other marketplaces in one important way: Crossly is the marketplace, so there is no outside account to connect. You set up a shop and a payout account once, and from then on Crossly is one more tab in the listing form.
@@ -30,7 +32,7 @@ Pick a **Store name** and a **Store URL**. Your store lives at crossly.net/shop/
 Add a **Logo** and a **Banner** (the wide image across the top of your store page), and pick a **Theme**. Colours, fonts and sections can be fine-tuned later in **Crossly Hub → Storefront → Design**.
 ::
 ::step{title="Shipping & returns"}
-Set where this store ships from. Your shipping and return policies are shared by all your stores: the step shows a summary and links to **Settings → Policies** to set them up or edit them.
+Set where this store ships from. The step shows a summary of this store's shipping and return policies and links to **Settings → Policies** to set them up or edit them.
 ::
 ::step{title="Get paid"}
 Choose **Set up payouts** to connect a payout account. Buyers can browse your Crossly listings without one, but nobody can pay you until it's done. See [Payouts](https://crossly.net/guides/payouts).

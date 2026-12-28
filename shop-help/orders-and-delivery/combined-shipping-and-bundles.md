@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/shop/help/combined-shipping-and-bundles](https://crossly.net/shop/help/combined-shipping-and-bundles)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/shop/help/llms.txt](https://crossly.net/shop/help/llms.txt).
+
 Buying several things from the same seller shouldn't mean paying for several parcels. There are three ways to save.
 
 ## Ask for one combined shipping total

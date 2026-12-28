@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/sourcing](https://crossly.net/guides/sourcing)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 **Sourcing** is for the moment before you buy: standing in a thrift store, at an estate sale, or scrolling a wholesale lot. Scan a barcode or type what's on the label, and Crossly pulls sold and active prices from across the marketplaces so you can decide whether the item is worth it. **Watchlists** keep an eye on the market for you over time.
 
 The page sums it up: "Scan a comp on the spot, or watch what sells over time."
@@ -34,6 +36,10 @@ Below that is each matching listing with its photo, price, **Sold** or **Active*
 
 **Cancel scan** stops the camera if you change your mind.
 
+## Paste a store link: reverse sourcing
+
+Found something in a store rather than a thrift aisle? Paste the product's link from a retailer such as Target, Walmart, Amazon, Best Buy, Sephora or any Shopify brand store. Crossly pulls the product's photos, title, brand, UPC and the store's price, then shows what it resells for on each marketplace (sold or asking, labelled), each marketplace's fees, what you'd keep and your profit against the store's price. See [Reverse sourcing](https://crossly.net/guides/reverse-sourcing).
+
 ## On the mobile app
 
 The mobile **Sourcing** screen has two tabs: **UPC / barcode** and **Receipt scan**.
@@ -52,7 +58,7 @@ Tap **Create listing from this** to open a new listing with the title filled in.
 
 Tap **Snap receipt** to photograph a shopping receipt. Crossly reads the vendor and each line item with its price. Fix anything under **Parsed**, add lines with **+ Add row**, and tap **Log to sourcing** to save it.
 
-Receipt reading uses your own AI provider's vision model, so it needs a vision-capable key in **Settings → AI**. See [AI listing tools](https://crossly.net/guides/ai-listing-tools).
+Receipt reading uses your own AI provider's vision model, so it needs a vision-capable key under **AI providers** in **Settings → Integrations**. See [AI listing tools](https://crossly.net/guides/ai-listing-tools).
 
 :::hint{style="info" title="Where logged receipts go"}
 Logged receipts are saved to your account, but there's no screen to browse them yet, and they don't change the cost on your inventory items. Enter what you paid as the cost on the item or listing itself.
@@ -123,6 +129,7 @@ Every 4 hours, or right away when you click **Scrape now**.
 :::cards{columns="2"}
 ::card{title="Magic List" href="/guides/magic-list" icon="wand"} List what you bought from a photo.
 ::card{title="Market listing" href="/guides/market-listing" icon="zap"} List catalogue items without photos.
+::card{title="Reverse sourcing" href="/guides/reverse-sourcing" icon="link"} Paste a store link and see the resale profit per marketplace.
 ::card{title="Pricing tools" href="/guides/pricing-tools" icon="dollar-sign"} Set and adjust prices once you list.
 ::card{title="Dashboard and analytics" href="/guides/dashboard-analytics" icon="bar-chart"} Track what sells and your profit.
 :::

@@ -7,6 +7,32 @@
 
 **`POST https://crossly.net/api/v1/world/interactive/designs`** — Create an interactive design: name, footprint (s, m, l or f), optional tint and description, an asking price in COSM base units (a string, six decimals) and optional max supply. Inactive until ops approve a submitted version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
+### Request body (`application/json`)
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `name` | string | yes |  |
+| `footprint` | string | yes | One of: `f` \| `l` \| `m` \| `s`. |
+| `priceBaseUnits` | string | yes | COSM base units as a STRING (bigint, six decimals). |
+| `tint` | string | no |  |
+| `description` | string | no |  |
+| `maxSupply` | number | no |  |
+| `source` | string | no |  |
+
+```json
+{
+  "name": "string",
+  "footprint": "f",
+  "priceBaseUnits": "string",
+  "tint": "string",
+  "description": "string",
+  "maxSupply": 0,
+  "source": "string"
+}
+```
+
 ### Responses
 
 **200** — OK
@@ -133,6 +159,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -148,6 +176,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -163,6 +193,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -178,6 +210,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -193,6 +227,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -208,6 +244,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -220,7 +258,9 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
 
 ```curl
 curl -X POST "https://crossly.net/api/v1/world/interactive/designs" \
-  -H "Authorization: Bearer $CROSSLY_API_KEY"
+  -H "Authorization: Bearer $CROSSLY_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"name":"string","footprint":"f","priceBaseUnits":"string","tint":"string","description":"string","maxSupply":0,"source":"string"}'
 ```
 
 **TypeScript**
@@ -230,7 +270,9 @@ const res = await fetch('https://crossly.net/api/v1/world/interactive/designs', 
   method: 'POST',
   headers: {
     'Authorization': 'Bearer $CROSSLY_API_KEY',
+    'Content-Type': 'application/json',
   },
+  body: JSON.stringify({"name":"string","footprint":"f","priceBaseUnits":"string","tint":"string","description":"string","maxSupply":0,"source":"string"}),
 });
 const data = await res.json();
 ```
@@ -245,7 +287,9 @@ res = requests.request(
     "https://crossly.net/api/v1/world/interactive/designs",
     headers={
     "Authorization": "Bearer $CROSSLY_API_KEY",
+    "Content-Type": "application/json",
     },
+    json={"name": "string", "footprint": "f", "priceBaseUnits": "string", "tint": "string", "description": "string", "maxSupply": 0, "source": "string"},
 )
 data = res.json()
 ```
@@ -259,11 +303,13 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"strings"
 )
 
 func main() {
-	req, _ := http.NewRequest("POST", "https://crossly.net/api/v1/world/interactive/designs", nil)
+	req, _ := http.NewRequest("POST", "https://crossly.net/api/v1/world/interactive/designs", strings.NewReader(`{"name":"string","footprint":"f","priceBaseUnits":"string","tint":"string","description":"string","maxSupply":0,"source":"string"}`))
 	req.Header.Set("Authorization", "Bearer $CROSSLY_API_KEY")
+	req.Header.Set("Content-Type", "application/json")
 	res, _ := http.DefaultClient.Do(req)
 	defer res.Body.Close()
 	body, _ := io.ReadAll(res.Body)
@@ -279,7 +325,8 @@ $ch = curl_init();
 curl_setopt($ch, CURLOPT_URL, 'https://crossly.net/api/v1/world/interactive/designs');
 curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'POST');
 curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-curl_setopt($ch, CURLOPT_HTTPHEADER, ['Authorization: Bearer $CROSSLY_API_KEY']);
+curl_setopt($ch, CURLOPT_HTTPHEADER, ['Authorization: Bearer $CROSSLY_API_KEY', 'Content-Type: application/json']);
+curl_setopt($ch, CURLOPT_POSTFIELDS, '{"name":"string","footprint":"f","priceBaseUnits":"string","tint":"string","description":"string","maxSupply":0,"source":"string"}');
 $response = curl_exec($ch);
 curl_close($ch);
 echo $response;
@@ -294,6 +341,8 @@ require 'uri'
 uri = URI('https://crossly.net/api/v1/world/interactive/designs')
 req = Net::HTTP::Post.new(uri)
 req['Authorization'] = 'Bearer $CROSSLY_API_KEY'
+req['Content-Type'] = 'application/json'
+req.body = '{"name":"string","footprint":"f","priceBaseUnits":"string","tint":"string","description":"string","maxSupply":0,"source":"string"}'
 res = Net::HTTP.start(uri.hostname, uri.port, use_ssl: uri.scheme == 'https') do |http|
   http.request(req)
 end
@@ -311,7 +360,8 @@ HttpClient client = HttpClient.newHttpClient();
 HttpRequest request = HttpRequest.newBuilder()
     .uri(URI.create("https://crossly.net/api/v1/world/interactive/designs"))
     .header("Authorization", "Bearer $CROSSLY_API_KEY")
-    .method("POST", BodyPublishers.noBody())
+    .header("Content-Type", "application/json")
+    .method("POST", BodyPublishers.ofString("{\"name\":\"string\",\"footprint\":\"f\",\"priceBaseUnits\":\"string\",\"tint\":\"string\",\"description\":\"string\",\"maxSupply\":0,\"source\":\"string\"}"))
     .build();
 HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
 System.out.println(response.body());

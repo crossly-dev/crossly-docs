@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/payouts](https://crossly.net/guides/payouts)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 When something sells on Crossly's own marketplace, the money goes to your **Crossly balance** and from there to your bank. This page covers setting that up and every control you have over it.
 
 It applies to **Crossly sales only**. Sales on eBay, Poshmark, Mercari and the other marketplaces are paid by those marketplaces, on their own schedules.

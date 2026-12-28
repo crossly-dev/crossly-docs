@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/desktop-app](https://crossly.net/guides/desktop-app)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 Crossly for desktop is a small app that sits in your tray on the computer you sell from. You don't list from it — you keep listing on the website. It's there for the jobs that need a machine of yours to be awake and reachable: keeping marketplace sessions signed in overnight, driving a label printer, drafting when the internet is out, and opening a real browser window when a marketplace wants to see one.
 
 If you're deciding whether you need it, the short version: **you need it if you print labels, or if your cookie-platform sessions keep dying.** Everything else it does is a bonus.

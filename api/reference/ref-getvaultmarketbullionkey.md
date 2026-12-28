@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/vault-markets/bullion/keys/{slug}`** — One bullion key family: its catalogue products, every live book key with best bid, best ask, vault units and its mark (from the book only), live pegged quote counts, and spot as a labelled reference.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Parameters
 
 | Name | In | Type | Required | Description |
@@ -47,7 +49,7 @@
 | `pegs.pulled` | number | yes |  |
 | `slug` | string | yes |  |
 | `label` | string | yes |  |
-| `metal` | string | yes |  |
+| `metal` | string | yes | One of: `gold` \| `silver` \| `platinum` \| `palladium`. |
 | `form` | string | yes |  |
 | `size` | string | yes |  |
 | `sizeLabel` | string | yes |  |
@@ -60,11 +62,11 @@
 | `meltReferenceCents` | number | no | What one unit's metal is worth at spot: a reference, not a price. |
 | `spot` | object | no | The metal reference for this book's own content (null when the product is not keyed bullion). |
 | `spot.label` | string | yes |  |
-| `spot.metal` | string | yes |  |
+| `spot.metal` | string | yes | One of: `gold` \| `silver` \| `platinum` \| `palladium`. |
 | `spot.priceCents` | number | no | Cents per troy ounce of pure metal. |
 | `spot.source` | string | no |  |
 | `spot.fetchedAt` | string | no |  |
-| `spot.state` | string | yes | fresh \| stale \| none: pegged quotes rest only on fresh spot. |
+| `spot.state` | string | yes | fresh \| stale \| none: pegged quotes rest only on fresh spot. One of: `stale` \| `none` \| `fresh`. |
 | `spot.staleAfterSeconds` | number | yes |  |
 
 ```json
@@ -119,7 +121,7 @@
     "priceCents": 0,
     "source": "string",
     "fetchedAt": "string",
-    "state": "none",
+    "state": "stale",
     "staleAfterSeconds": 0
   }
 }
@@ -134,6 +136,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -149,6 +153,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -164,6 +170,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -179,6 +187,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -194,6 +204,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -209,6 +221,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

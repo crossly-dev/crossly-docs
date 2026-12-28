@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/world/streets/{slug}/fund`** — A street's fund: the CBX property payments on its plots over the last four weeks, and the street events it unlocked.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Parameters
 
 | Name | In | Type | Required | Description |
@@ -26,7 +28,7 @@
 | `data.windowDays` | number | yes |  |
 | `data.unlocked` | GetWorldStreetFundResponseDataUnlockedItem[] | yes |  |
 | `data.next` | object | no | The next tier and how far off it is; null once every tier is unlocked. |
-| `data.next.key` | string | yes |  |
+| `data.next.key` | string | yes | One of: `bunting` \| `lanterns` \| `party-arch` \| `festival-lights`. |
 | `data.next.label` | string | yes |  |
 | `data.next.needCents` | number | yes |  |
 
@@ -56,6 +58,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -71,6 +75,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -86,6 +92,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -101,6 +109,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -116,6 +126,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -131,6 +143,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

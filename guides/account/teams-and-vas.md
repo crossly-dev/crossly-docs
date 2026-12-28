@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/teams-and-vas](https://crossly.net/guides/teams-and-vas)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 When the business outgrows one person, you need help without handing over your password. Crossly teams let a virtual assistant (VA) or partner sign in with **their own** Crossly login and work in your account, limited to the jobs you give them: listing, answering the inbox, shipping orders. You can change or remove their access at any time, and they never see your password or bank details.
 
 Manage your team in **Settings → Team**. Inviting teammates needs the **Business** or **Scale** plan.

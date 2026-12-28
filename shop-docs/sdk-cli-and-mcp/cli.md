@@ -3,15 +3,13 @@
 
 > Read this page on crossly.net: **[crossly.net/shop/docs/cli](https://crossly.net/shop/docs/cli)**, the always-current version.
 
-`@crossly/buyer-cli` installs the `crossly-buyer` command: your own Crossly shopping from a terminal, a script or CI.
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/shop/docs/llms.txt](https://crossly.net/shop/docs/llms.txt).
 
-:::hint{style="info" title="Not on npm yet"}
-`@crossly/buyer-cli` is unreleased. Build it from source in the Crossly monorepo until the first publish.
-:::
+`@crossly/buyer-cli` installs the `crossly-buyer` command: your own Crossly shopping from a terminal, a script or CI.
 
 ```bash
 npm i -g @crossly/buyer-cli
-crossly-buyer login --token crossly_oat_…
+crossly-buyer login --token $CROSSLY_BUYER_TOKEN   # a buyer OAuth access token from Atlas
 crossly-buyer cart get
 ```
 
@@ -43,12 +41,12 @@ crossly-buyer offers make --listingSlug vintage-levis-501 --amountCents 4500
 ## Signing in
 
 ```bash
-crossly-buyer login --token crossly_oat_…   # stored with 0600 permissions at ~/.crossly/buyer-auth.json
+crossly-buyer login --token <access token>   # stored with 0600 permissions at ~/.crossly/buyer-auth.json
 crossly-buyer whoami
 crossly-buyer logout
 ```
 
-`CROSSLY_BUYER_TOKEN` in the environment takes precedence over the stored file, so CI needs no file and a shell can override a stale token without logging out. The buyer CLI keeps its token in its own file, separate from the seller CLI's, so the two never overwrite each other. A seller PAT is refused at `login`, not at first use.
+`login` takes a buyer OAuth access token (the JWT Crossly's authorization server, Atlas, issues for `buyer:*` scopes: see [Authentication](https://crossly.net/shop/docs/authentication)); it does not run a browser sign-in itself. `CROSSLY_BUYER_TOKEN` in the environment takes precedence over the stored file, so CI needs no file and a shell can override a stale token without logging out. The buyer CLI keeps its token in its own file, separate from the seller CLI's, so the two never overwrite each other. A seller PAT is refused at `login`, not at first use.
 
 ## For scripts and agents
 

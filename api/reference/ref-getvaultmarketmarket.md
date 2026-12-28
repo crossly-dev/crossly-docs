@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/vault-markets/market`** — One book key (variantId:condition:gradeKey): its mark and history, lending depth and borrow rate, open interest and live auctions.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -18,17 +20,17 @@
 | `mark` | object | yes |  |
 | `mark.bookKey` | string | yes |  |
 | `mark.markCents` | number | no |  |
-| `mark.source` | string | yes |  |
+| `mark.source` | string | yes | One of: `none` \| `ask` \| `mid` \| `last` \| `bid` \| `twap` \| `implied`. |
 | `mark.change24hBps` | number | no |  |
 | `mark.change7dBps` | number | no |  |
 | `mark.at` | string | yes |  |
-| `mark.quality` | string | yes |  |
+| `mark.quality` | string | yes | One of: `none` \| `C` \| `A` \| `B`. |
 | `mark.confidenceBps` | number | no |  |
 | `mark.usableForRisk` | boolean | yes |  |
 | `mark.seasoned` | boolean | yes |  |
 | `markRead` | object | yes |  |
 | `markRead.cents` | number | no |  |
-| `markRead.quality` | string | yes |  |
+| `markRead.quality` | string | yes | One of: `none` \| `C` \| `A` \| `B`. |
 | `markRead.confidenceBps` | number | no |  |
 | `markRead.asOf` | string | no |  |
 | `markRead.source` | string | yes |  |
@@ -44,7 +46,7 @@
 | `history` | GetVaultMarketMarketResponseHistory[] | yes |  |
 | `history.day` | string | yes |  |
 | `history.cents` | number | no |  |
-| `history.quality` | string | yes |  |
+| `history.quality` | string | yes | One of: `none` \| `C` \| `A` \| `B`. |
 | `lending` | object | yes |  |
 | `lending.stock` | number | yes |  |
 | `lending.lent` | number | yes |  |
@@ -53,7 +55,7 @@
 | `lending.utilBps` | number | yes |  |
 | `lending.aprBps` | number | yes |  |
 | `tier` | object | yes |  |
-| `tier.tier` | string | yes |  |
+| `tier.tier` | string | yes | One of: `thin` \| `closed` \| `standard` \| `deep`. |
 | `tier.shortInitialBps` | number | yes | Short collateral to open, over the mark (proceeds included). |
 | `tier.shortMaintenanceBps` | number | yes |  |
 | `tier.longMaintenanceEquityBps` | number | yes | A leveraged long's maintenance equity share. |
@@ -62,7 +64,7 @@
 | `tier.trades30d` | number | yes |  |
 | `tier.vaultUnits` | number | yes |  |
 | `tier.counterparties30d` | number | yes |  |
-| `tier.liquidityTier` | string | no |  |
+| `tier.liquidityTier` | string | no | One of: `C` \| `A` \| `B` \| `D`. |
 | `tier.shortable` | boolean | yes |  |
 | `tier.leverable` | boolean | yes |  |
 | `openInterest` | object | yes |  |
@@ -70,7 +72,7 @@
 | `openInterest.longs` | number | yes |  |
 | `auctions` | GetVaultMarketMarketResponseAuctions[] | yes |  |
 | `auctions.id` | string | yes |  |
-| `auctions.kind` | string | yes |  |
+| `auctions.kind` | string | yes | One of: `buy_in` \| `sell_off`. |
 | `auctions.endsAt` | string | yes |  |
 | `label` | string | yes |  |
 | `skuId` | string | yes |  |
@@ -129,7 +131,7 @@
     "aprBps": 0
   },
   "tier": {
-    "tier": "closed",
+    "tier": "thin",
     "shortInitialBps": 0,
     "shortMaintenanceBps": 0,
     "longMaintenanceEquityBps": 0,
@@ -175,6 +177,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -190,6 +194,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -205,6 +211,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -220,6 +228,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -235,6 +245,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -250,6 +262,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/docs/world-nft-capabilities](https://crossly.net/docs/world-nft-capabilities)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 A collection declares **capabilities**: what holding one of its tokens lets you do in Crossly World. Holders get them while they hold the token, and they go away the moment it's sold. The same applies to COSM designs: the subject is `chain: "cosm"` with the design id as the address.
 
 Creators, holders and Crossly can all declare. A creator's declaration wins over a holder's. Anything with content, such as models, clips or quests, is reviewed first.

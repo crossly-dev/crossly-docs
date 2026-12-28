@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/shop/help/live-shows](https://crossly.net/shop/help/live-shows)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/shop/help/llms.txt](https://crossly.net/shop/help/llms.txt).
+
 Sellers go live on Crossly to show items up close, answer questions and sell in real time. Open **[Lives](https://crossly.net/shop/live)** from the section bar to see who's live now and who's coming up.
 
 ## Before the show

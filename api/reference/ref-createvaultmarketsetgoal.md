@@ -7,6 +7,8 @@
 
 **`POST https://crossly.net/api/v1/vault-markets/set-goals`** — Start a goal on a catalogue set (category, brandSlug, modelSlug from the set search), optionally with a target: one condition, and any grade, ungraded, or one exact grade. One live goal per set.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -15,36 +17,37 @@
 
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
-| `id` | string | yes |  |
-| `createdAt` | string | yes |  |
-| `status` | string | yes |  |
-| `category` | string | yes |  |
-| `total` | number | yes |  |
-| `title` | string | yes |  |
-| `completedAt` | string | no |  |
 | `options` | object | yes |  |
 | `options.conditions` | string[] | yes |  |
 | `options.grades` | string[] | yes |  |
-| `href` | string | yes |  |
-| `brandSlug` | string | yes |  |
+| `status` | string | yes | One of: `active` \| `archived` \| `complete`. |
+| `id` | string | yes |  |
+| `createdAt` | string | yes |  |
+| `category` | string | yes |  |
+| `title` | string | yes |  |
 | `target` | object | yes |  |
 | `target.text` | string | yes |  |
 | `target.condition` | string | no |  |
-| `target.gradeMode` | string | yes |  |
+| `target.gradeMode` | string | yes | One of: `any` \| `exact` \| `ungraded`. |
 | `target.gradeKey` | string | no |  |
-| `held` | number | yes |  |
+| `completedAt` | string | no |  |
+| `total` | number | yes |  |
+| `href` | string | yes |  |
+| `brandSlug` | string | yes |  |
 | `progress` | string | yes |  |
+| `missing` | number | yes |  |
+| `held` | number | yes |  |
 | `modelSlug` | string | yes |  |
 | `basket` | object | no |  |
 | `basket.id` | string | yes |  |
 | `basket.goalId` | string | yes |  |
 | `basket.clientBasketId` | string | yes |  |
-| `basket.status` | string | yes |  |
+| `basket.status` | string | yes | One of: `completed` \| `cancelled` \| `ended` \| `working`. |
 | `basket.endReason` | string | no |  |
 | `basket.budgetCents` | number | yes |  |
 | `basket.maxBpsOverMark` | number | yes |  |
 | `basket.feeBoundBps` | number | yes |  |
-| `basket.funding` | string | yes |  |
+| `basket.funding` | string | yes | One of: `card` \| `custodian`. |
 | `basket.source` | string | yes |  |
 | `basket.committedCents` | number | yes |  |
 | `basket.spentCents` | number | yes |  |
@@ -64,7 +67,7 @@
 | `basket.legs.markCents` | number | no |  |
 | `basket.legs.limitCents` | number | yes |  |
 | `basket.legs.orderId` | string | no |  |
-| `basket.legs.status` | string | yes |  |
+| `basket.legs.status` | string | yes | One of: `pending` \| `cancelled` \| `rejected` \| `filled` \| `working`. |
 | `basket.legs.error` | string | no |  |
 | `basket.legs.filledCents` | number | no |  |
 | `pieces` | GetVaultMarketSetGoalResponsePieces[] | yes |  |
@@ -80,7 +83,6 @@
 | `pieces.skuId` | string | yes |  |
 | `pieces.title` | string | yes |  |
 | `pieces.imageUrl` | string | no |  |
-| `missing` | number | yes |  |
 | `complete` | boolean | yes |  |
 | `setFound` | boolean | yes |  |
 | `priced` | number | yes |  |
@@ -90,13 +92,6 @@
 
 ```json
 {
-  "id": "string",
-  "createdAt": "string",
-  "status": "active",
-  "category": "string",
-  "total": 0,
-  "title": "string",
-  "completedAt": "string",
   "options": {
     "conditions": [
       "string"
@@ -105,16 +100,24 @@
       "string"
     ]
   },
-  "href": "string",
-  "brandSlug": "string",
+  "status": "active",
+  "id": "string",
+  "createdAt": "string",
+  "category": "string",
+  "title": "string",
   "target": {
     "text": "string",
     "condition": "string",
     "gradeMode": "any",
     "gradeKey": "string"
   },
-  "held": 0,
+  "completedAt": "string",
+  "total": 0,
+  "href": "string",
+  "brandSlug": "string",
   "progress": "string",
+  "missing": 0,
+  "held": 0,
   "modelSlug": "string",
   "basket": {
     "id": "string",
@@ -170,7 +173,6 @@
       "imageUrl": "string"
     }
   ],
-  "missing": 0,
   "complete": true,
   "setFound": true,
   "priced": 0,
@@ -189,6 +191,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -204,6 +208,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -219,6 +225,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -234,6 +242,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -249,6 +259,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -264,6 +276,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/docs/api-reference-data](https://crossly.net/docs/api-reference-data)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 `/v1/categories` and `/v1/brands` expose Crossly's canonical taxonomy. They exist so any third-party UI that builds a listing form can render the same category and brand pickers the dashboard does, without forking the data.
 
 Both endpoints serve from constants built into the API — there's no database hit, no per-user state, and no platform-specific category IDs (those aren't exposed yet). Responses are deterministic per server build.

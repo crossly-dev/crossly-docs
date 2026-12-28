@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/shop/help/ways-to-pay](https://crossly.net/shop/help/ways-to-pay)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/shop/help/llms.txt](https://crossly.net/shop/help/llms.txt).
+
 Payments on Crossly Shop are processed by Stripe. Crossly never sees your full card number, and sellers never see your payment details at all.
 
 ## At checkout

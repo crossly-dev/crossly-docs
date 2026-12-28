@@ -3,11 +3,9 @@
 
 > Read this page on crossly.net: **[crossly.net/shop/docs/sdk](https://crossly.net/shop/docs/sdk)**, the always-current version.
 
-`@crossly/buyer-sdk` is the official TypeScript client for the Buyer API. It wraps the most-used endpoints with types, refuses the wrong kind of token before sending anything, and turns API errors into one error class you can branch on.
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/shop/docs/llms.txt](https://crossly.net/shop/docs/llms.txt).
 
-:::hint{style="info" title="Not on npm yet"}
-The buyer SDK, CLI and MCP server are unreleased; `npm install` will 404 until the first publish. To use them now, build from source in the Crossly monorepo. The API itself is live, so anything here also works with plain `fetch`.
-:::
+`@crossly/buyer-sdk` is the official TypeScript client for the Buyer API. It wraps the most-used endpoints with types, refuses the wrong kind of token before sending anything, and turns API errors into one error class you can branch on.
 
 ```bash
 npm install @crossly/buyer-sdk
@@ -21,7 +19,7 @@ import { createBuyerClient } from '@crossly/buyer-sdk';
 const crossly = createBuyerClient({ token: process.env.CROSSLY_BUYER_TOKEN! });
 ```
 
-The token must be a buyer OAuth token (`crossly_oat_…`). Passing a seller PAT (`crossly_pat_…`) throws at construction with a message that says so, instead of failing later with an unexplained 401. The base URL defaults to `https://crossly.net/api`; override it with `baseUrl`.
+The token must be a buyer OAuth access token: the JWT Crossly's authorization server (Atlas) issues for `buyer:*` scopes, see [Authentication](https://crossly.net/shop/docs/authentication). The SDK does not refresh it for you; refresh at `https://crossly.net/atlas/oauth2/token` and build a new client with the new token. Passing a seller PAT (`crossly_pat_…`) throws at construction with a message that says so, instead of failing later with an unexplained 401. The base URL defaults to `https://crossly.net/api`; override it with `baseUrl`.
 
 ## Resources
 

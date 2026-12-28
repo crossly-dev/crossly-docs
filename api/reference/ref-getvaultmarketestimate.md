@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/vault-markets/estimates/{bookKey}`** — The Crossly Estimate for a book key — a model, not a price. Method (own trades, index-adjusted last trade, grade ratio), cents with 68% and 95% bands, High/Medium/Low from the walk-forward backtest's FSD, and n. Hidden (`available: false`) under 50 backtested trades or when FSD > 0.30. Never used for margin, loans or settlement.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Parameters
 
 | Name | In | Type | Required | Description |
@@ -26,7 +28,7 @@
 | `available` | boolean | yes | False: no number is shown, only `reason` (and `why`). |
 | `reason` | string | no |  |
 | `why` | string | no |  |
-| `method` | string | no |  |
+| `method` | string | no | One of: `own_trades` \| `index_adjusted` \| `grade_ratio`. |
 | `cents` | number | no |  |
 | `band68` | object | no |  |
 | `band68.lowCents` | number | yes |  |
@@ -34,7 +36,7 @@
 | `band95` | object | no |  |
 | `band95.lowCents` | number | yes |  |
 | `band95.highCents` | number | yes |  |
-| `confidence` | string | no |  |
+| `confidence` | string | no | One of: `High` \| `Medium` \| `Low`. |
 | `fsd` | number | no |  |
 | `backtestN` | number | yes | Backtested trades behind the FSD, for this method, category and liquidity bucket. |
 | `n` | number | yes | Observations behind the estimate itself. |
@@ -84,6 +86,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -99,6 +103,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -114,6 +120,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -129,6 +137,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -144,6 +154,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -159,6 +171,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

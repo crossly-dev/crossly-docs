@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/vault-markets/agent/drafts`** — Limit orders the shopping agent drafted for you, newest first. A draft places nothing: send its orderBody to POST /api/v1/vault-markets/pro/orders to place it.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -19,17 +21,17 @@
 | `data.id` | string | yes |  |
 | `data.bookKey` | string | yes |  |
 | `data.title` | string | yes |  |
-| `data.side` | string | yes |  |
+| `data.side` | string | yes | One of: `buy` \| `sell`. |
 | `data.quantity` | number | yes |  |
 | `data.limitCents` | number | yes |  |
 | `data.notionalCents` | number | yes |  |
-| `data.funding` | string | yes |  |
+| `data.funding` | string | yes | One of: `vault` \| `card` \| `custodian`. |
 | `data.cardLabel` | string | no |  |
 | `data.markCents` | number | no |  |
 | `data.bestBidCents` | number | no |  |
 | `data.bestAskCents` | number | no |  |
 | `data.marketable` | boolean | yes | Fills at once at up to the limit (a buy at or over the lowest ask, a sell at or under the best bid). |
-| `data.status` | string | yes |  |
+| `data.status` | string | yes | One of: `expired` \| `cancelled` \| `rejected` \| `drafted` \| `placing` \| `placed`. |
 | `data.orderId` | string | no |  |
 | `data.rejectReason` | string | no |  |
 | `data.expiresAt` | string | yes |  |
@@ -37,12 +39,12 @@
 | `data.marketHref` | string | yes |  |
 | `data.orderBody` | object | yes |  |
 | `data.orderBody.bookKey` | string | yes |  |
-| `data.orderBody.side` | string | yes |  |
+| `data.orderBody.side` | string | yes | One of: `buy` \| `sell`. |
 | `data.orderBody.type` | string | yes |  |
 | `data.orderBody.tif` | string | yes |  |
 | `data.orderBody.quantity` | number | yes |  |
 | `data.orderBody.limitCents` | number | yes |  |
-| `data.orderBody.funding` | string | no |  |
+| `data.orderBody.funding` | string | no | One of: `card` \| `custodian`. |
 | `data.orderBody.stripePaymentMethodId` | string | no |  |
 | `data.orderBody.clientOrderId` | string | yes |  |
 | `data.completeWith` | string | yes |  |
@@ -65,7 +67,7 @@
       "quantity": 0,
       "limitCents": 0,
       "notionalCents": 0,
-      "funding": "card",
+      "funding": "vault",
       "cardLabel": "string",
       "markCents": 0,
       "bestBidCents": 0,
@@ -113,6 +115,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -128,6 +132,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -143,6 +149,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -158,6 +166,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -173,6 +183,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -188,6 +200,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

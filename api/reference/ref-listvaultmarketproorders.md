@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/vault-markets/pro/orders`** — Your orders: open (default) or done, optionally on one book key, or only those booked to one sub-account (`subaccountId`).
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -17,16 +19,16 @@
 | --- | --- | --- | --- |
 | `data` | ListVaultMarketProOrdersItem[] | yes | The rows. |
 | `data.waitsForCall` | object | no | On a call-mode key (tier B / C, or an A key mid-call) the opening order rests for the next call and can only fill at its uncross: which call, and a plain-words note for the position view. Null on a continuous key. |
-| `data.waitsForCall.kind` | string | yes |  |
+| `data.waitsForCall.kind` | string | yes | One of: `daily` \| `open` \| `buy_in` \| `sell_off` \| `reopen` \| `periodic`. |
 | `data.waitsForCall.closesAt` | string | yes | The call's published close (the real one is up to a few seconds either side). |
 | `data.waitsForCall.note` | string | yes |  |
 | `data.id` | string | yes |  |
 | `data.clientOrderId` | string | no |  |
 | `data.source` | string | yes |  |
 | `data.bookKey` | string | yes |  |
-| `data.side` | string | yes |  |
-| `data.type` | string | yes |  |
-| `data.tif` | string | yes |  |
+| `data.side` | string | yes | One of: `buy` \| `sell`. |
+| `data.type` | string | yes | One of: `limit` \| `market` \| `stop` \| `stop_limit`. |
+| `data.tif` | string | yes | One of: `gtc` \| `gtd` \| `ioc` \| `fok`. |
 | `data.postOnly` | boolean | yes |  |
 | `data.quantity` | number | yes |  |
 | `data.filledQuantity` | number | yes |  |
@@ -34,7 +36,7 @@
 | `data.limitCents` | number | no |  |
 | `data.stopCents` | number | no |  |
 | `data.displayQuantity` | number | no |  |
-| `data.algo` | string | no |  |
+| `data.algo` | string | no | One of: `twap` \| `vwap`. |
 | `data.algoEndsAt` | string | no |  |
 | `data.funding` | string | yes |  |
 | `data.status` | string | yes |  |
@@ -56,7 +58,7 @@
   "data": [
     {
       "waitsForCall": {
-        "kind": "open",
+        "kind": "daily",
         "closesAt": "string",
         "note": "string"
       },
@@ -105,6 +107,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -120,6 +124,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -135,6 +141,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -150,6 +158,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -165,6 +175,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -180,6 +192,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

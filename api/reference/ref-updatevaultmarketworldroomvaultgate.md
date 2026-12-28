@@ -7,6 +7,8 @@
 
 **`PUT https://crossly.net/api/v1/vault-markets/world/rooms/{id}/vault-gate`** — Set the vault-holder door on your own room (its collection rooms follow): visitors must hold minValueCents (cents, at reliable A/B marks) and/or minUnits units in the Crossly vault, mode any (either) or all (both), optionally only one product (scope kind product, ref the catalogue product id), bullion family (bullion, the family slug) or category (category, the slug). Send null to open it again. Returns `{ gate }`. Moves no money.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Parameters
 
 | Name | In | Type | Required | Description |
@@ -24,9 +26,9 @@
 | `gate` | object | no |  |
 | `gate.minValueCents` | number | no |  |
 | `gate.minUnits` | number | no |  |
-| `gate.mode` | string | yes | 'any': either threshold opens the door (like the lounge); 'all': both are needed. Only matters when both are set. |
+| `gate.mode` | string | yes | 'any': either threshold opens the door (like the lounge); 'all': both are needed. Only matters when both are set. One of: `all` \| `any`. |
 | `gate.scope` | object | no |  |
-| `gate.scope.kind` | string | yes |  |
+| `gate.scope.kind` | string | yes | One of: `category` \| `product` \| `bullion`. |
 | `gate.scope.ref` | string | yes | product: the catalogue sku id; bullion: the family slug; category: the category slug. |
 | `gate.scope.label` | string | no |  |
 
@@ -35,7 +37,7 @@
   "gate": {
     "minValueCents": 0,
     "minUnits": 0,
-    "mode": "any",
+    "mode": "all",
     "scope": {
       "kind": "category",
       "ref": "string",
@@ -54,6 +56,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -69,6 +73,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -84,6 +90,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -99,6 +107,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -114,6 +124,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -129,6 +141,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

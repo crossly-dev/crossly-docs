@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/vault/attestations`** — Vault attestations: independent physical counts, the insurance certificate (with a warning when insured value in the vault exceeds its aggregate or per-occurrence limit), SOC 1 Type II and SOC 2 reports. Each carries its signed document.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -18,7 +20,7 @@
 | `latest` | object | yes |  |
 | `latest.other` | object | no |  |
 | `latest.other.id` | string | yes |  |
-| `latest.other.kind` | string | yes |  |
+| `latest.other.kind` | string | yes | One of: `other` \| `physical_count` \| `insurance_certificate` \| `soc1_type2` \| `soc2`. |
 | `latest.other.title` | string | yes |  |
 | `latest.other.firm` | string | no |  |
 | `latest.other.periodStart` | string | no |  |
@@ -41,7 +43,7 @@
 | `latest.other.withdrawnReason` | string | no |  |
 | `latest.physical_count` | object | no |  |
 | `latest.physical_count.id` | string | yes |  |
-| `latest.physical_count.kind` | string | yes |  |
+| `latest.physical_count.kind` | string | yes | One of: `other` \| `physical_count` \| `insurance_certificate` \| `soc1_type2` \| `soc2`. |
 | `latest.physical_count.title` | string | yes |  |
 | `latest.physical_count.firm` | string | no |  |
 | `latest.physical_count.periodStart` | string | no |  |
@@ -64,7 +66,7 @@
 | `latest.physical_count.withdrawnReason` | string | no |  |
 | `latest.insurance_certificate` | object | no |  |
 | `latest.insurance_certificate.id` | string | yes |  |
-| `latest.insurance_certificate.kind` | string | yes |  |
+| `latest.insurance_certificate.kind` | string | yes | One of: `other` \| `physical_count` \| `insurance_certificate` \| `soc1_type2` \| `soc2`. |
 | `latest.insurance_certificate.title` | string | yes |  |
 | `latest.insurance_certificate.firm` | string | no |  |
 | `latest.insurance_certificate.periodStart` | string | no |  |
@@ -87,7 +89,7 @@
 | `latest.insurance_certificate.withdrawnReason` | string | no |  |
 | `latest.soc1_type2` | object | no |  |
 | `latest.soc1_type2.id` | string | yes |  |
-| `latest.soc1_type2.kind` | string | yes |  |
+| `latest.soc1_type2.kind` | string | yes | One of: `other` \| `physical_count` \| `insurance_certificate` \| `soc1_type2` \| `soc2`. |
 | `latest.soc1_type2.title` | string | yes |  |
 | `latest.soc1_type2.firm` | string | no |  |
 | `latest.soc1_type2.periodStart` | string | no |  |
@@ -110,7 +112,7 @@
 | `latest.soc1_type2.withdrawnReason` | string | no |  |
 | `latest.soc2` | object | no |  |
 | `latest.soc2.id` | string | yes |  |
-| `latest.soc2.kind` | string | yes |  |
+| `latest.soc2.kind` | string | yes | One of: `other` \| `physical_count` \| `insurance_certificate` \| `soc1_type2` \| `soc2`. |
 | `latest.soc2.title` | string | yes |  |
 | `latest.soc2.firm` | string | no |  |
 | `latest.soc2.periodStart` | string | no |  |
@@ -133,7 +135,7 @@
 | `latest.soc2.withdrawnReason` | string | no |  |
 | `attestations` | GetVaultAttestationResponseAttestations[] | yes |  |
 | `attestations.id` | string | yes |  |
-| `attestations.kind` | string | yes |  |
+| `attestations.kind` | string | yes | One of: `other` \| `physical_count` \| `insurance_certificate` \| `soc1_type2` \| `soc2`. |
 | `attestations.title` | string | yes |  |
 | `attestations.firm` | string | no |  |
 | `attestations.periodStart` | string | no |  |
@@ -353,6 +355,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -368,6 +372,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -383,6 +389,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -398,6 +406,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -413,6 +423,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -428,6 +440,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

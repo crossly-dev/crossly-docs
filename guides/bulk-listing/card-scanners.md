@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/card-scanners](https://crossly.net/guides/card-scanners)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 If you list trading cards in volume, a scanner is the biggest speed-up available. Instead of photographing cards one at a time, you feed a stack through and get a clean, cropped image of every card. Crossly then identifies, prices and drafts them in a [Bulk market listing](https://crossly.net/guides/bulk-market-listing) batch.
 
 There are two kinds of machine, and Crossly handles them differently:
@@ -92,7 +94,7 @@ Scanner imports don't use AI or your monthly photo-read allowance.
 
 :::expandablegroup
 :::expandable{title="Do I need an AI key for scanned images?"}
-Yes, for image files. Crossly identifies each scanned card with your own AI provider's vision model, set up in **Settings → AI**, and each card uses one photo read from your monthly allowance. CSV exports from card-sorting machines don't need AI.
+Yes, for image files. Crossly identifies each scanned card with your own AI provider's vision model, connected under **AI providers** in **Settings → Integrations**, and each card uses one photo read from your monthly allowance. CSV exports from card-sorting machines don't need AI.
 :::
 
 :::expandable{title="Can Crossly pair my front and back scans automatically?"}

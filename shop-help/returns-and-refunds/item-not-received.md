@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/shop/help/item-not-received](https://crossly.net/shop/help/item-not-received)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/shop/help/llms.txt](https://crossly.net/shop/help/llms.txt).
+
 Parcels run late sometimes. Here's what to do, and what Crossly already does for you.
 
 ## First, check the order

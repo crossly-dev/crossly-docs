@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/vault-markets/risk-stats/{bookKey}`** — Risk statistics for a book key (weekly returns from A-quality marks only) or an index slug (its closes): annualised volatility raw and Geltner-desmoothed (labelled), max drawdown and beta to the Composite. Needs 26 weekly returns, else no numbers.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Parameters
 
 | Name | In | Type | Required | Description |
@@ -26,7 +28,7 @@
 | `insufficient` | boolean | yes |  |
 | `reason` | string | no |  |
 | `n` | number | yes | Weekly returns behind the numbers. |
-| `source` | string | yes |  |
+| `source` | string | yes | One of: `a_marks` \| `index_levels`. |
 | `annualisedVolBps` | number | no |  |
 | `desmoothedVolBps` | number | no | Geltner-desmoothed (AR(1)) — labelled as such wherever shown. |
 | `desmoothingPhi` | number | no |  |
@@ -39,7 +41,7 @@
 | `lastWeek` | string | no |  |
 | `methodVersion` | number | yes |  |
 | `target` | string | yes |  |
-| `kind` | string | yes |  |
+| `kind` | string | yes | One of: `key` \| `index`. |
 
 ```json
 {
@@ -75,6 +77,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -90,6 +94,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -105,6 +111,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -120,6 +128,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -135,6 +145,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -150,6 +162,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

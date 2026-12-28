@@ -7,6 +7,15 @@
 
 **`GET https://crossly.net/api/v1/buyer/market/purchase-options`** — Before you bid or buy: whether the lowest ask is vault stock (keep it vaulted, or pay fastShipCents to rush it), and the grading runs a raw card can go straight to (pass gradeWith on the bid).
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/shop/docs/llms.txt](https://crossly.net/shop/docs/llms.txt).
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| `variantId` | query | string | yes |  |
+| `condition` | query | string | no |  |
+
 ### Responses
 
 **200** — OK
@@ -52,6 +61,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -67,6 +78,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -82,6 +95,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -97,6 +112,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -112,6 +129,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -127,6 +146,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -138,14 +159,14 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
 **cURL**
 
 ```curl
-curl -X GET "https://crossly.net/api/v1/buyer/market/purchase-options" \
+curl -X GET "https://crossly.net/api/v1/buyer/market/purchase-options?variantId=<variantId>" \
   -H "Authorization: Bearer $CROSSLY_API_KEY"
 ```
 
 **TypeScript**
 
 ```typescript
-const res = await fetch('https://crossly.net/api/v1/buyer/market/purchase-options', {
+const res = await fetch('https://crossly.net/api/v1/buyer/market/purchase-options?variantId=<variantId>', {
   method: 'GET',
   headers: {
     'Authorization': 'Bearer $CROSSLY_API_KEY',
@@ -161,7 +182,7 @@ import requests
 
 res = requests.request(
     "GET",
-    "https://crossly.net/api/v1/buyer/market/purchase-options",
+    "https://crossly.net/api/v1/buyer/market/purchase-options?variantId=<variantId>",
     headers={
     "Authorization": "Bearer $CROSSLY_API_KEY",
     },
@@ -181,7 +202,7 @@ import (
 )
 
 func main() {
-	req, _ := http.NewRequest("GET", "https://crossly.net/api/v1/buyer/market/purchase-options", nil)
+	req, _ := http.NewRequest("GET", "https://crossly.net/api/v1/buyer/market/purchase-options?variantId=<variantId>", nil)
 	req.Header.Set("Authorization", "Bearer $CROSSLY_API_KEY")
 	res, _ := http.DefaultClient.Do(req)
 	defer res.Body.Close()
@@ -195,7 +216,7 @@ func main() {
 ```php
 <?php
 $ch = curl_init();
-curl_setopt($ch, CURLOPT_URL, 'https://crossly.net/api/v1/buyer/market/purchase-options');
+curl_setopt($ch, CURLOPT_URL, 'https://crossly.net/api/v1/buyer/market/purchase-options?variantId=<variantId>');
 curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'GET');
 curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
 curl_setopt($ch, CURLOPT_HTTPHEADER, ['Authorization: Bearer $CROSSLY_API_KEY']);
@@ -210,7 +231,7 @@ echo $response;
 require 'net/http'
 require 'uri'
 
-uri = URI('https://crossly.net/api/v1/buyer/market/purchase-options')
+uri = URI('https://crossly.net/api/v1/buyer/market/purchase-options?variantId=<variantId>')
 req = Net::HTTP::Get.new(uri)
 req['Authorization'] = 'Bearer $CROSSLY_API_KEY'
 res = Net::HTTP.start(uri.hostname, uri.port, use_ssl: uri.scheme == 'https') do |http|
@@ -228,7 +249,7 @@ import java.net.http.HttpRequest.BodyPublishers;
 
 HttpClient client = HttpClient.newHttpClient();
 HttpRequest request = HttpRequest.newBuilder()
-    .uri(URI.create("https://crossly.net/api/v1/buyer/market/purchase-options"))
+    .uri(URI.create("https://crossly.net/api/v1/buyer/market/purchase-options?variantId=<variantId>"))
     .header("Authorization", "Bearer $CROSSLY_API_KEY")
     .GET()
     .build();

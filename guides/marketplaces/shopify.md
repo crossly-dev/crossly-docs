@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/shopify](https://crossly.net/guides/shopify)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 Shopify runs your own online store. Connecting it to Crossly means one inventory feeds your website and every marketplace: list once, publish a Shopify product alongside your crossposts, and when something sells anywhere, it comes down everywhere else, including your store.
 
 Shopify is **live** in Crossly and connects through Shopify's official authorization.

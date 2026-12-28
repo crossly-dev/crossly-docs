@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/shop/help/bidding-in-auctions](https://crossly.net/shop/help/bidding-in-auctions)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/shop/help/llms.txt](https://crossly.net/shop/help/llms.txt).
+
 Some sellers sell by auction instead of a fixed price. Auctions run on their own pages and inside live shows.
 
 ## Before you bid: save a card

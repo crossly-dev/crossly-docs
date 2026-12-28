@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/vault-markets/shares/me`** — Your Vault Shares: shares and percent of each item, cost, implied value at the last price, your subscriptions and the payouts you were sent.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -19,7 +21,7 @@
 | `holdings.series` | object | yes |  |
 | `holdings.series.id` | string | yes |  |
 | `holdings.series.code` | string | yes |  |
-| `holdings.series.status` | string | yes |  |
+| `holdings.series.status` | string | yes | One of: `trading` \| `failed` \| `proposed` \| `qualifying` \| `offering` \| `closing` \| `lockup` \| `exit_pending` \| `wound_up`. |
 | `holdings.series.statusText` | string | yes |  |
 | `holdings.series.venue` | string | yes |  |
 | `holdings.series.practice` | boolean | yes |  |
@@ -64,11 +66,11 @@
 | `holdings.series.rights` | object | yes |  |
 | `holdings.series.href` | string | yes |  |
 | `holdings.series.dropAt` | string | no |  |
-| `holdings.series.allocationMode` | string | yes |  |
+| `holdings.series.allocationMode` | string | yes | One of: `fcfs` \| `pro_rata` \| `lottery`. |
 | `holdings.series.perPersonCapShares` | number | no |  |
 | `holdings.series.allocationWindowEndsAt` | string | no |  |
 | `holdings.series.allocatedAt` | string | no |  |
-| `holdings.series.tradingMode` | string | yes |  |
+| `holdings.series.tradingMode` | string | yes | One of: `continuous` \| `windows`. |
 | `holdings.series.holderCount` | number | no |  |
 | `holdings.series.isOriginator` | boolean | yes |  |
 | `holdings.series.canPostUpdates` | boolean | yes |  |
@@ -113,7 +115,7 @@
 | `gifts.status` | string | yes |  |
 | `gifts.message` | string | no |  |
 | `gifts.venue` | string | yes |  |
-| `gifts.direction` | string | no |  |
+| `gifts.direction` | string | no | One of: `sent` \| `received`. |
 | `gifts.costBasisCents` | number | no |  |
 | `gifts.expiresAt` | string | yes |  |
 | `gifts.acceptedAt` | string | no |  |
@@ -124,21 +126,21 @@
 | `autoInvest.id` | string | yes |  |
 | `autoInvest.venue` | string | yes |  |
 | `autoInvest.practice` | boolean | yes |  |
-| `autoInvest.targetKind` | string | yes |  |
+| `autoInvest.targetKind` | string | yes | One of: `series` \| `basket`. |
 | `autoInvest.basketId` | string | no |  |
 | `autoInvest.targets` | object[] | yes |  |
 | `autoInvest.amountCents` | number | yes |  |
-| `autoInvest.every` | string | yes |  |
+| `autoInvest.every` | string | yes | One of: `weekly` \| `monthly`. |
 | `autoInvest.carryCents` | number | yes |  |
 | `autoInvest.maxPremiumBps` | number | yes |  |
 | `autoInvest.rebalance` | boolean | yes |  |
-| `autoInvest.status` | string | yes |  |
+| `autoInvest.status` | string | yes | One of: `active` \| `paused` \| `cancelled`. |
 | `autoInvest.nextRunAt` | string | no |  |
 | `autoInvest.lastRunAt` | string | no |  |
 | `autoInvest.createdAt` | string | yes |  |
 | `autoInvest.note` | string | yes |  |
 | `venue` | object | yes |  |
-| `venue.mode` | string | yes |  |
+| `venue.mode` | string | yes | One of: `self` \| `partner` \| `paper`. |
 | `venue.live` | boolean | yes |  |
 | `venue.missing` | string[] | yes |  |
 | `venue.issuer` | string | no |  |
@@ -154,7 +156,7 @@
       "series": {
         "id": "string",
         "code": "string",
-        "status": "proposed",
+        "status": "trading",
         "statusText": "string",
         "venue": "string",
         "practice": true,
@@ -279,7 +281,7 @@
         {}
       ],
       "amountCents": 0,
-      "every": "monthly",
+      "every": "weekly",
       "carryCents": 0,
       "maxPremiumBps": 0,
       "rebalance": true,
@@ -314,6 +316,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -329,6 +333,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -344,6 +350,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -359,6 +367,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -374,6 +384,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -389,6 +401,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

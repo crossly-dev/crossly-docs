@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/world/decor/mine`** — Decor you hold AND decor you have minted to your wallet, newest first: ownershipId, cosmeticId, sku, name, surface, slot, tier, acquiredVia, bound, editionNumber of maxSupply, mintState (held | minting | minted), mintAddress, mintable, and what it unlocks. meta.available, meta.mint.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -20,7 +22,7 @@
 | `data.cosmeticId` | string | yes |  |
 | `data.sku` | string | yes |  |
 | `data.name` | string | yes |  |
-| `data.surface` | string | yes |  |
+| `data.surface` | string | yes | One of: `home` \| `shop` \| `street` \| `avatar` \| `stall`. |
 | `data.slot` | string | yes |  |
 | `data.tier` | string | yes |  |
 | `data.acquiredVia` | string | yes |  |
@@ -32,7 +34,7 @@
 | `data.tint` | string | no |  |
 | `data.unlocksKey` | string | no |  |
 | `data.unlocksValue` | string | no |  |
-| `data.mintState` | string | yes |  |
+| `data.mintState` | string | yes | One of: `held` \| `minting` \| `minted`. |
 | `data.mintAddress` | string | no |  |
 | `data.mintable` | boolean | yes | Can be minted now: held, unbound, and the mint service is on. |
 | `pagination` | object | no | Present only when the endpoint pages. Absent — not null — when it returns everything. |
@@ -88,6 +90,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -103,6 +107,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -118,6 +124,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -133,6 +141,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -148,6 +158,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -163,6 +175,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

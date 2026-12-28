@@ -7,6 +7,8 @@
 
 **`POST https://crossly.net/api/v1/vault-markets/alert-prefs/test`** — Send yourself one test alert of a `kind` through your own switches. Returns `{ sent, kind, plan }`, where plan says per channel: send, off, quiet (held by quiet hours) or unavailable.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -16,24 +18,24 @@
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
 | `sent` | boolean | yes |  |
-| `kind` | string | yes |  |
+| `kind` | string | yes | One of: `fill` \| `account` \| `price` \| `follow` \| `auction` \| `prediction` \| `option_expiry` \| `margin_call` \| `adl` \| `p2p_loan` \| `market_open` \| `receipt_token` \| `set_goal` \| `share_offering` \| `share_vote` \| `option_settlement` \| `prediction_odds`. |
 | `plan` | object | yes |  |
-| `plan.email` | string | yes |  |
-| `plan.push` | string | yes |  |
-| `plan.webhook` | string | yes |  |
-| `plan.telegram` | string | yes |  |
-| `plan.terminal` | string | yes |  |
+| `plan.email` | string | yes | One of: `off` \| `unavailable` \| `send` \| `quiet`. |
+| `plan.push` | string | yes | One of: `off` \| `unavailable` \| `send` \| `quiet`. |
+| `plan.webhook` | string | yes | One of: `off` \| `unavailable` \| `send` \| `quiet`. |
+| `plan.telegram` | string | yes | One of: `off` \| `unavailable` \| `send` \| `quiet`. |
+| `plan.terminal` | string | yes | One of: `off` \| `unavailable` \| `send` \| `quiet`. |
 
 ```json
 {
   "sent": true,
-  "kind": "price",
+  "kind": "fill",
   "plan": {
-    "email": "unavailable",
-    "push": "unavailable",
-    "webhook": "unavailable",
-    "telegram": "unavailable",
-    "terminal": "unavailable"
+    "email": "off",
+    "push": "off",
+    "webhook": "off",
+    "telegram": "off",
+    "terminal": "off"
   }
 }
 ```
@@ -47,6 +49,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -62,6 +66,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -77,6 +83,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -92,6 +100,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -107,6 +117,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -122,6 +134,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

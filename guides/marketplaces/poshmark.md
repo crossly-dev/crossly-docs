@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/poshmark](https://crossly.net/guides/poshmark)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 Poshmark is a social fashion marketplace: buyers follow closets, sellers share listings to keep them at the top of feeds, and every sale ships on a prepaid label that Poshmark provides. It rewards activity more than almost any other marketplace, which is why Crossly supports more of its day-to-day chores than anywhere else.
 
 Poshmark is **live** in Crossly. It connects through the Crossly browser extension using your own Poshmark login, and once connected, all the work (publishing, edits, delisting, sale checks) runs on Crossly's servers. You don't need to keep a tab open.

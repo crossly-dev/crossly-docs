@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/facebook](https://crossly.net/guides/facebook)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 Facebook Marketplace is the biggest local-selling marketplace there is. It's free to list, buyers browse by location, and many items sell for local pickup, though Marketplace also supports shipped sales in many categories.
 
 Facebook Marketplace is **live** in Crossly. It connects through the Crossly browser extension with your own Facebook login; listing, edits, delisting and sale checks then run on Crossly's servers.

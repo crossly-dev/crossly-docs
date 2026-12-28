@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/offers](https://crossly.net/guides/offers)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 Offers are where a lot of resale money is made or lost. Answer too slowly and the offer expires; accept too quickly and a 20% fee plus a shipping label can eat your margin. Crossly collects offers from your marketplaces into one list, shows what each one would really pay you, and can answer them for you within rules you set.
 
 ## Where offers appear

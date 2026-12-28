@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/crossly-sales-tax](https://crossly.net/guides/crossly-sales-tax)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 When a buyer checks out on Crossly's own marketplace, Crossly is the **marketplace facilitator**. In most US states, a marketplace facilitator that is registered there collects the sales tax from the buyer and pays it to the state, so the seller doesn't have to.
 
 Crossly only collects where it is **registered to collect**. Where it isn't registered yet, it collects no sales tax on the sale. This page explains what that means for you and where to see it.

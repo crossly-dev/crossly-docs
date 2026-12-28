@@ -7,11 +7,35 @@
 
 **`POST https://crossly.net/api/v1/world/spaces/{slug}/events`** — As host or co-host, put an event on: title, kind, optional about, ISO start and end with offset.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Parameters
 
 | Name | In | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | `slug` | path | string | yes |  |
+
+### Request body (`application/json`)
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `title` | string | yes |  |
+| `kind` | string | yes | One of: `live_sale` \| `meetup` \| `trade_night` \| `tournament` \| `show_and_tell` \| `drive` \| `slab_reveal`. |
+| `startsAt` | string | yes |  |
+| `endsAt` | string | yes |  |
+| `about` | string | no |  |
+| `clubOnly` | boolean | no |  |
+
+```json
+{
+  "title": "string",
+  "kind": "live_sale",
+  "startsAt": "string",
+  "endsAt": "string",
+  "about": "string",
+  "clubOnly": true
+}
+```
 
 ### Responses
 
@@ -23,11 +47,11 @@
 | --- | --- | --- | --- |
 | `data` | object | yes |  |
 | `data.id` | string | yes |  |
+| `data.kind` | string | yes |  |
 | `data.createdAt` | string | yes |  |
 | `data.title` | string | yes |  |
 | `data.endsAt` | string | yes |  |
 | `data.cancelledAt` | string | no |  |
-| `data.kind` | string | yes |  |
 | `data.startsAt` | string | yes |  |
 | `data.createdBy` | string | no |  |
 | `data.about` | string | no |  |
@@ -39,11 +63,11 @@
 {
   "data": {
     "id": "string",
+    "kind": "string",
     "createdAt": "2024-01-01T00:00:00Z",
     "title": "string",
     "endsAt": "2024-01-01T00:00:00Z",
     "cancelledAt": "2024-01-01T00:00:00Z",
-    "kind": "string",
     "startsAt": "2024-01-01T00:00:00Z",
     "createdBy": "string",
     "about": "string",
@@ -63,6 +87,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -78,6 +104,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -93,6 +121,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -108,6 +138,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -123,6 +155,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -138,6 +172,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -150,7 +186,9 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
 
 ```curl
 curl -X POST "https://crossly.net/api/v1/world/spaces/{slug}/events" \
-  -H "Authorization: Bearer $CROSSLY_API_KEY"
+  -H "Authorization: Bearer $CROSSLY_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"title":"string","kind":"live_sale","startsAt":"string","endsAt":"string","about":"string","clubOnly":true}'
 ```
 
 **TypeScript**
@@ -160,7 +198,9 @@ const res = await fetch('https://crossly.net/api/v1/world/spaces/{slug}/events',
   method: 'POST',
   headers: {
     'Authorization': 'Bearer $CROSSLY_API_KEY',
+    'Content-Type': 'application/json',
   },
+  body: JSON.stringify({"title":"string","kind":"live_sale","startsAt":"string","endsAt":"string","about":"string","clubOnly":true}),
 });
 const data = await res.json();
 ```
@@ -175,7 +215,9 @@ res = requests.request(
     "https://crossly.net/api/v1/world/spaces/{slug}/events",
     headers={
     "Authorization": "Bearer $CROSSLY_API_KEY",
+    "Content-Type": "application/json",
     },
+    json={"title": "string", "kind": "live_sale", "startsAt": "string", "endsAt": "string", "about": "string", "clubOnly": True},
 )
 data = res.json()
 ```
@@ -189,11 +231,13 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"strings"
 )
 
 func main() {
-	req, _ := http.NewRequest("POST", "https://crossly.net/api/v1/world/spaces/{slug}/events", nil)
+	req, _ := http.NewRequest("POST", "https://crossly.net/api/v1/world/spaces/{slug}/events", strings.NewReader(`{"title":"string","kind":"live_sale","startsAt":"string","endsAt":"string","about":"string","clubOnly":true}`))
 	req.Header.Set("Authorization", "Bearer $CROSSLY_API_KEY")
+	req.Header.Set("Content-Type", "application/json")
 	res, _ := http.DefaultClient.Do(req)
 	defer res.Body.Close()
 	body, _ := io.ReadAll(res.Body)
@@ -209,7 +253,8 @@ $ch = curl_init();
 curl_setopt($ch, CURLOPT_URL, 'https://crossly.net/api/v1/world/spaces/{slug}/events');
 curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'POST');
 curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-curl_setopt($ch, CURLOPT_HTTPHEADER, ['Authorization: Bearer $CROSSLY_API_KEY']);
+curl_setopt($ch, CURLOPT_HTTPHEADER, ['Authorization: Bearer $CROSSLY_API_KEY', 'Content-Type: application/json']);
+curl_setopt($ch, CURLOPT_POSTFIELDS, '{"title":"string","kind":"live_sale","startsAt":"string","endsAt":"string","about":"string","clubOnly":true}');
 $response = curl_exec($ch);
 curl_close($ch);
 echo $response;
@@ -224,6 +269,8 @@ require 'uri'
 uri = URI('https://crossly.net/api/v1/world/spaces/{slug}/events')
 req = Net::HTTP::Post.new(uri)
 req['Authorization'] = 'Bearer $CROSSLY_API_KEY'
+req['Content-Type'] = 'application/json'
+req.body = '{"title":"string","kind":"live_sale","startsAt":"string","endsAt":"string","about":"string","clubOnly":true}'
 res = Net::HTTP.start(uri.hostname, uri.port, use_ssl: uri.scheme == 'https') do |http|
   http.request(req)
 end
@@ -241,7 +288,8 @@ HttpClient client = HttpClient.newHttpClient();
 HttpRequest request = HttpRequest.newBuilder()
     .uri(URI.create("https://crossly.net/api/v1/world/spaces/{slug}/events"))
     .header("Authorization", "Bearer $CROSSLY_API_KEY")
-    .method("POST", BodyPublishers.noBody())
+    .header("Content-Type", "application/json")
+    .method("POST", BodyPublishers.ofString("{\"title\":\"string\",\"kind\":\"live_sale\",\"startsAt\":\"string\",\"endsAt\":\"string\",\"about\":\"string\",\"clubOnly\":true}"))
     .build();
 HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
 System.out.println(response.body());

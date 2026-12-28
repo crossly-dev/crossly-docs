@@ -3,24 +3,26 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/ai-listing-tools](https://crossly.net/guides/ai-listing-tools)**, the always-current version.
 
-Crossly's AI tools fill in listing details from your photos, write and rewrite descriptions, tailor each marketplace's tab, and even generate product photos. They all run on **your own AI provider key**: you add a key from a provider such as OpenAI, Anthropic or Google in **Settings → AI**, and each AI request is billed to that provider account, not added to your Crossly bill.
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
+Crossly's AI tools fill in listing details from your photos, write and rewrite descriptions, tailor each marketplace's tab, and even generate product photos. They all run on **your own AI provider key**: you add a key from a provider such as OpenAI, Anthropic or Google in **Settings → Integrations**, and each AI request is billed to that provider account, not added to your Crossly bill.
 
 [Magic List](https://crossly.net/guides/magic-list) and [Bulk market listing](https://crossly.net/guides/bulk-market-listing) use the same key and have their own guides.
 
 ## Set up your AI key
 
 :::stepper
-::step{title="Get a key from a provider"}
-Create an API key on your chosen provider's website. Each provider in Crossly has a **Get key** link that opens the right page.
+::step{title="Pick your provider"}
+Go to **Settings → Integrations** and click **Connect AI provider**. Pick your provider from the list.
 ::
-::step{title="Add it to Crossly"}
-Go to **Settings → AI**. Under **Provider keys**, open **Add a provider key…** and pick your provider. Paste the key.
+::step{title="Paste and test the key"}
+Create an API key on your provider's website (the **Where to get a key** link under the key field opens the right page). Paste it in **API key**, optionally give it a **Name**, and click **Test key**. When the provider accepts it, you move on to the next step. If it refuses, the reason shows under the field.
 ::
-::step{title="Test and save"}
-Click **Test**. You'll see **Key works**, or **Invalid key or endpoint unreachable**. Then click **Save**. Your first saved key becomes the **global default**, which every AI feature uses unless you choose otherwise.
+::step{title="Choose scopes and priority, then save"}
+Under **Scopes and priority**, leave **All AI features** ticked to let this key serve everything, or pick single features instead. Each ticked scope gets a priority (**Primary**, **Fallback 1**…) and an optional model. Click **Save**. Your first key is **Primary** for all features, and each key you add later backs up the ones before it.
 ::
-::step{title="Check the actions list"}
-Scroll to **Actions**. Each row is an AI feature with a status badge. A provider name means the feature is ready to use. **Needs vision provider** or **No provider available** means it isn't.
+::step{title="Check AI routing"}
+The key now has its own row under **AI providers**. Below the rows, open **AI routing** to see which provider serves each feature, in order. A feature that can't run says why, for example **None of these providers can read photos.**
 ::
 :::
 
@@ -35,37 +37,42 @@ Scroll to **Actions**. Each row is an AI feature with a status badge. A provider
 | OpenRouter | Yes | No |
 | Groq | No | No |
 | Together AI | No | Yes |
-| Custom (Ollama, vLLM) | Only if you tick **Vision capable** | No |
+| Custom endpoint (Ollama, vLLM, LiteLLM) | Only if you enter a **Vision model** | No |
 
-Many of Crossly's best tools read your photos, so pick at least one provider that supports vision. Each saved key shows **Text + Vision** or **Text only**.
+Many of Crossly's best tools read your photos, so pick at least one provider that supports vision.
 
-**Custom (Ollama, vLLM)** is for your own model: enter its **Base URL** and **Text model** (and optionally a **Vision model (opt)**).
+**Custom endpoint** is for your own model behind any OpenAI-compatible endpoint: enter its **Base URL** and **Text model**, optionally a **Vision model**, and switch on **Supports JSON mode** if it does.
 
-## Settings → AI, section by section
+## Where each AI control lives
 
-### Provider keys
+Everything AI is in **Settings → Integrations**, in the **AI providers** section. AI keys belong to the store, so each of your stores has its own.
 
-Every key you've added, with **Text + Vision** or **Text only** and which one is the **global default**. Use the trash icon to remove a key.
+### AI providers: your keys
+
+Each key is one row with its provider, a status (**Connected**, **Failing** or **Needs attention**), chips for the scopes it serves (such as **All** or **Listing copy**) and when it was last used. A key that serves nothing says **Serves nothing: pick scopes in Edit.**
+
+- **Edit** opens the key: rename it, **Replace key** (the new key is tested when you save), **Test again**, change its **Scopes and priority**, and switch the **Features that run on their own** on or off.
+- **Disconnect** removes the key. The features it served move to the next key in their order; with no key left, AI features stay off.
+
+To add another provider, click **Connect AI provider** again. One store holds one key per provider.
+
+### AI routing: which provider serves each feature
+
+**AI routing** sits under the key rows (it appears once you have a key). It lists every AI feature in groups: **Listing copy**, **Photo + vision**, **Magic List**, **Support**, **Workflows**, **Images**, **Creator + Worlds** and **Ads, branding + store copy**. Each group shows how many of its features are on. Each feature shows its provider chain (for example "OpenAI → Anthropic") and has an on/off switch.
+
+Click a feature to edit it:
+
+- **On**: switch the feature on or off. Features that run on their own say so.
+- **Provider order**: the feature's own keys, first to last. Move them up or down, remove one, or **Add a key**. If one fails, the next is tried. After them come the keys that serve **All AI features**, shown but edited from each key's **Edit**.
+- **Model** (optional): used for every step that has no model of its own. Leave it blank for each provider's default.
 
 ### AI images
 
-"Generates listing photos from the item's details (listing form → Add image → Generate with AI), on your own key." Image generation is chosen separately from your text provider, because some providers write well but can't draw.
+Image generation is the **AI images** feature in the **Images** group of **AI routing**. It's routed separately from text features, because some providers write well but can't draw. With no key of its own it uses your main provider if that can make images, otherwise the first image-capable key you saved. To pin a provider, put its key in the feature's **Provider order** (or tick **AI images** in that key's scopes), and set a **Model** if you want one. If none of your keys can make images, the feature says which providers to add.
 
-- **Image provider.** **Automatic** uses your main provider if it can make images, otherwise the first image-capable key you saved. Or pick a provider to always use it.
-- **Model** (optional). Leave it blank for the provider's default.
-- Click **Save**.
+### The features
 
-If none of your keys can make images, Crossly tells you which providers to add.
-
-### Actions
-
-Each AI feature gets its own row, grouped as **Listing copy**, **Photo + vision**, **Magic List** and **Support**. For each one you can:
-
-- switch it on or off,
-- choose a **Primary provider** (or **Use global default**),
-- **Add fallback…** providers. "If the primary fails (no key, rate limit, error), each provider in this list is tried in order."
-
-| Action | What it does |
+| Feature | What it does |
 | --- | --- |
 | **Title enhancement** | Rewrites listing titles with search keywords. |
 | **Description rewrite** | Writes buyer-friendly descriptions with bullet points and keywords. |
@@ -81,43 +88,32 @@ Each AI feature gets its own row, grouped as **Listing copy**, **Photo + vision*
 | **Magic List draft synthesis** | Builds the [Magic List](https://crossly.net/guides/magic-list) draft from your matches. |
 | **Magic List photo aspect extraction** | Reads size, brand and material off your Magic List photos. |
 | **In-app help Q&A** | Answers questions about Crossly from its help guides. |
-| **Inbox triage + suggested replies** | Classifies every incoming buyer message (intent, urgency, scam score) and drafts a one-click reply. It's **on by default** and runs automatically on each message with your AI key; switch it off here to stop it. See [Unified inbox](https://crossly.net/guides/unified-inbox). |
+| **Inbox triage + suggested replies** | Classifies every incoming buyer message (intent, urgency, scam score) and drafts a one-click reply. It's **on by default** and runs automatically on each message with your AI key; switch it off in **AI routing** to stop it. See [Unified inbox](https://crossly.net/guides/unified-inbox). |
 
-Every action is on by default. Most only run when you click a button; inbox triage and listing translation run on their own, so switch those off if you don't want them using your key. Turning an action off makes its button report that it "is disabled in Settings → AI."
+**AI routing** lists more features than this table, such as workflow AI steps, the Crossly World AI attendant and ad copy. Almost every feature is on by default; **Magic List automatic drafts (AI write-up)** stays off until you switch it on. Most only run when you click a button. Inbox triage, listing translation and Magic List automatic drafts run on their own, so switch those off (in **AI routing**, or under **Features that run on their own** in a key's **Edit**) if you don't want them using your key. Turning a feature off makes its button report that it "is off in Settings › Integrations."
+
+### Your own AI key, for personal tools
+
+Personal tools such as the Creator Studio assistant can use a key of your own instead of your store's. Add it in **Settings → Integrations → AI → Your personal key** with **Connect AI provider**. Without one, they use your default store's AI keys.
 
 ## AI in the listing form
 
 Open any listing in the [listing form](https://crossly.net/guides/creating-listings). These tools only fill the form. Nothing is published until you save and publish.
 
-### Auto-fill from photos
+### Fill with AI
 
-Once you've added **two or more photos**, an **Auto-fill from photos** button appears under them. Crossly reads all your photos and fills category, brand, condition, size, material, style, pattern, department, gender, item type, colours and tags, plus a suggested title, description and price.
+There is one **Fill with AI** button for the whole form, at the top of **Item Details**. It fills everything below it: category, subcategory, brand, condition, size, material, style, pattern, department, gender, item type, size system, colours, tags, the title, the description and the package weight and dimensions. With photos and a vision-capable provider it reads your photos too (up to four).
 
-- Title, description and price are only filled if they're empty, so your own writing is never replaced.
-- Other fields can be replaced. When that happens you'll see **AI overwrote filled fields** naming them, with "Undo with Ctrl/Cmd+Z."
-- It needs a vision-capable provider. Without one, the button is greyed out with "AI vision is disabled — this needs a vision-capable provider in Settings → AI."
+When you click it, it asks how to fill:
+
+- **Fill missing only** (the default): only empty fields are filled. Nothing you typed changes, and a field you cleared on purpose stays empty.
+- **Overwrite**: everything the AI is confident about is written, including fields you filled. The dialog lists the fields you typed that would be replaced. A typed title is improved with keywords buyers search for; your description is polished, or written from scratch if you tick **Write the description from scratch**.
+
+Price is never overwritten (an empty price gets a suggestion). The toast afterwards names what was filled and anything it replaced, with "Undo with Ctrl/Cmd+Z." A weight is only required where a label is priced from the package (a calculated shipping policy, or a marketplace prepaid label such as Whatnot, Vinted, Mercari or Depop), so check the estimate there. See [Creating listings](https://crossly.net/guides/creating-listings).
 
 ### Guess category from photo
 
-With at least one photo, **Guess category from photo** picks the category from your first photo and fills any other details it's confident about that you left empty. It needs a vision-capable provider.
-
-### Fill with AI (per section)
-
-The **Item Details** and **Package Details** sections each have a **Fill with AI** button in the top-right corner. It fills only that section, using what's already in the form:
-
-- **Item Details:** category, subcategory, brand, size, material, style, pattern, department, gender, item type and size system.
-- **Package Details:** weight and dimensions. A weight is only required where a label is priced from the package (a calculated shipping policy, or a marketplace prepaid label such as Whatnot, Vinted, Mercari or Depop), so check the estimate there. See [Creating listings](https://crossly.net/guides/creating-listings).
-
-Empty fields fill quietly ("Section filled"). If it changes something you'd already entered, the toast lists what it overwrote.
-
-### Description: write or rewrite
-
-Next to **Description**:
-
-- With an empty description, the button reads **Write with AI** and writes one from the item's brand, condition and category.
-- With text already there, the **AI** button offers **Generate new** ("Fresh from brand, condition & category") or **Rewrite** ("Polish the text you already have").
-
-There's no separate title button in the form. Titles are written by **Auto-fill from photos** (when the title is empty) and by Magic List.
+With at least one photo, **Guess category from photo** (next to **Photo Studio** at the top of the photos) picks the category from your first photo and fills any other details it's confident about that you left empty. It needs a vision-capable provider.
 
 ### Rewrite for one marketplace
 
@@ -159,11 +155,11 @@ Click **Generate**. Then choose **Use image** to add it, or **Try again**.
 
 Generated photos are marked with an **AI** chip in your photo grid, and "Listings with generated photos show buyers an 'AI images' label." Restaging your real photo is the safest choice: buyers expect to see the actual item, and marketplaces have their own rules about AI-generated images.
 
-If no image-capable key is set up you'll see **Add an image-capable AI key**, with an **Open AI settings** button.
+If no image-capable key is set up you'll see **Add an image-capable AI key**, with an **Open AI providers** button that takes you to **Settings → Integrations**.
 
 ### Removing a background
 
-Background removal isn't an AI-key feature. Open a photo with **Edit photo** and click **Remove Background**. It runs in your browser and doesn't use your AI provider. See [Photos](https://crossly.net/guides/inventory-photos).
+Background removal isn't an AI-key feature. Open a photo with **Edit photo** (Photo Studio) and use **Remove background** or **Replace background**. It runs in Photo Studio, provided by snapnedit, and doesn't use your AI provider. See [Photos](https://crossly.net/guides/inventory-photos).
 
 ## Listing translation
 
@@ -173,10 +169,12 @@ When **Listing translation** is on and you have a text-capable key, Crossly tran
 
 | You see | Fix |
 | --- | --- |
-| "No AI provider is configured" or "Connect an AI provider in Settings → AI" | Add a key under **Provider keys**. |
-| **Vision not available**, or "Provider doesn't support vision" | Add a vision-capable key, or set a vision-capable **Primary provider** for that action. |
-| "No API key saved for [provider]" | That action is set to a provider you've removed. Pick another in **Actions**. |
-| "[Feature] is disabled in Settings → AI" | Switch that action back on in **Actions**. |
+| "No AI provider is configured" or "Connect an AI provider in Settings › Integrations" | Click **Connect AI provider** in **Settings → Integrations** and add a key. |
+| **Vision not available**, "Provider doesn't support vision" or "doesn't support image analysis" | Add a vision-capable key, or put one first in that feature's **Provider order** in **AI routing**. |
+| "No key serves this. Add it to a key's scopes." | No key covers that feature. Open a key's **Edit** and tick the feature (or **All AI features**) under **Scopes and priority**. |
+| "No API key saved for [provider], your image provider" | AI images is set to a provider whose key you removed. Add that key again, or pick another in the **AI images** feature's **Provider order**. |
+| "[Feature] is off in Settings › Integrations" | Switch that feature back on in **AI routing**. |
+| "Your AI provider rejected the saved key" | The key row shows **Failing**. Open **Edit**, paste a new key in **Replace key** and save. |
 
 ## FAQ
 
@@ -186,15 +184,15 @@ AI requests run on your own provider key, so the provider bills you for usage. M
 :::
 
 :::expandable{title="Is my AI key safe?"}
-Crossly stores your key encrypted and uses it only for the AI actions you have switched on.
+Crossly stores your key encrypted and uses it only for the AI features you have switched on.
 :::
 
 :::expandable{title="Can I use different providers for different jobs?"}
-Yes. Set a **Primary provider** and fallbacks per action under **Actions**, and choose a separate provider for **AI images**.
+Yes. Give each key the scopes it should serve with a priority (**Primary**, **Fallback 1**…), or click a feature in **AI routing** and set its **Provider order**. **AI images** is routed the same way, separately from text.
 :::
 
 :::expandable{title="Will AI overwrite what I typed?"}
-Your title, description and price are never replaced by **Auto-fill from photos**, and **Magic Fill** never overwrites a set field. **Fill with AI** and auto-fill can replace other fields, and always tell you which ones. Press Ctrl/Cmd+Z to undo.
+**Fill with AI** only replaces what you typed when you pick **Overwrite**, never replaces a price, and always tells you which fields it changed; **Magic Fill** never overwrites a set field. Press Ctrl/Cmd+Z to undo.
 :::
 :::
 

@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/vault-markets/follows/copy-watch/alerts`** — Your copy-watch alerts, newest first: who, bid or ask, quantity, limit price, market, and whether it still rests. Page with `before`.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -17,7 +19,12 @@
 | --- | --- | --- | --- |
 | `data` | ListVaultMarketFollowCopyWatchAlertsItem[] | yes | The rows. |
 | `data.id` | string | yes |  |
-| `data.side` | string | yes |  |
+| `data.by` | object | yes |  |
+| `data.by.handle` |  | yes |  |
+| `data.by.displayName` | string | yes |  |
+| `data.by.avatarUrl` |  | no |  |
+| `data.by.profileUrl` |  | yes |  |
+| `data.side` | string | yes | One of: `buy` \| `sell`. |
 | `data.quantity` | number | yes |  |
 | `data.limitCents` | number | no |  |
 | `data.bookKey` | string | yes |  |
@@ -42,6 +49,12 @@
   "data": [
     {
       "id": "string",
+      "by": {
+        "handle": {},
+        "displayName": "string",
+        "avatarUrl": {},
+        "profileUrl": {}
+      },
       "side": "buy",
       "quantity": 0,
       "limitCents": 0,
@@ -76,6 +89,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -91,6 +106,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -106,6 +123,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -121,6 +140,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -136,6 +157,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -151,6 +174,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

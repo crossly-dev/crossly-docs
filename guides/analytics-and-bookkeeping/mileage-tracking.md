@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/mileage-tracking](https://crossly.net/guides/mileage-tracking)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 Resellers drive a lot: thrift stores, estate sales, the post office, the storage unit. In the US, business miles are deductible at the IRS standard mileage rate, and for many resellers it's one of the biggest deductions they have. Crossly keeps a simple mileage log and adds the deduction to your [Schedule C summary](https://crossly.net/guides/schedule-c-tax) automatically.
 
 :::hint{style="warning" title="Not tax advice"}

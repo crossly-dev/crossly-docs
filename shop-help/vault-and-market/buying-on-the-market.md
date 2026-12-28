@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/shop/help/buying-on-the-market](https://crossly.net/shop/help/buying-on-the-market)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/shop/help/llms.txt](https://crossly.net/shop/help/llms.txt).
+
 The **[Market](https://crossly.net/shop/market)** is where collectibles, sneakers and other catalogued items trade on a live order book, like a stock exchange for things. Instead of one seller's listing, each product has many sellers asking and many buyers bidding, and the prices meet in the middle.
 
 ## Reading a product page

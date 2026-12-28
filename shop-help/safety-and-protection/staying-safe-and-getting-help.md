@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/shop/help/staying-safe-and-getting-help](https://crossly.net/shop/help/staying-safe-and-getting-help)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/shop/help/llms.txt](https://crossly.net/shop/help/llms.txt).
+
 ## Know who you're buying from
 
 Seller badges on stores and listings are earned, not bought:

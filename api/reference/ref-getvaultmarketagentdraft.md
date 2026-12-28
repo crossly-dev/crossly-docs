@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/vault-markets/agent/drafts/{id}`** — One drafted order: item, side, units, limit (cents), the book when drafted, status, and the orderBody that places it.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Parameters
 
 | Name | In | Type | Required | Description |
@@ -24,17 +26,17 @@
 | `id` | string | yes |  |
 | `bookKey` | string | yes |  |
 | `title` | string | yes |  |
-| `side` | string | yes |  |
+| `side` | string | yes | One of: `buy` \| `sell`. |
 | `quantity` | number | yes |  |
 | `limitCents` | number | yes |  |
 | `notionalCents` | number | yes |  |
-| `funding` | string | yes |  |
+| `funding` | string | yes | One of: `vault` \| `card` \| `custodian`. |
 | `cardLabel` | string | no |  |
 | `markCents` | number | no |  |
 | `bestBidCents` | number | no |  |
 | `bestAskCents` | number | no |  |
 | `marketable` | boolean | yes | Fills at once at up to the limit (a buy at or over the lowest ask, a sell at or under the best bid). |
-| `status` | string | yes |  |
+| `status` | string | yes | One of: `expired` \| `cancelled` \| `rejected` \| `drafted` \| `placing` \| `placed`. |
 | `orderId` | string | no |  |
 | `rejectReason` | string | no |  |
 | `expiresAt` | string | yes |  |
@@ -42,12 +44,12 @@
 | `marketHref` | string | yes |  |
 | `orderBody` | object | yes |  |
 | `orderBody.bookKey` | string | yes |  |
-| `orderBody.side` | string | yes |  |
+| `orderBody.side` | string | yes | One of: `buy` \| `sell`. |
 | `orderBody.type` | string | yes |  |
 | `orderBody.tif` | string | yes |  |
 | `orderBody.quantity` | number | yes |  |
 | `orderBody.limitCents` | number | yes |  |
-| `orderBody.funding` | string | no |  |
+| `orderBody.funding` | string | no | One of: `card` \| `custodian`. |
 | `orderBody.stripePaymentMethodId` | string | no |  |
 | `orderBody.clientOrderId` | string | yes |  |
 | `completeWith` | string | yes |  |
@@ -61,7 +63,7 @@
   "quantity": 0,
   "limitCents": 0,
   "notionalCents": 0,
-  "funding": "card",
+  "funding": "vault",
   "cardLabel": "string",
   "markCents": 0,
   "bestBidCents": 0,
@@ -99,6 +101,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -114,6 +118,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -129,6 +135,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -144,6 +152,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -159,6 +169,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -174,6 +186,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

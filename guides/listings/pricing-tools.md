@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/pricing-tools](https://crossly.net/guides/pricing-tools)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 Pricing is the biggest lever a reseller has: too high and an item sits, too low and you leave money on the table, and different fees on each marketplace mean the same price nets different amounts. Crossly gives you data while you price, control over per-marketplace prices, and automations that move prices for you within limits you set.
 
 ## While you're pricing: data on the listing form
@@ -26,7 +28,7 @@ Each listing gets a letter grade on the Listings page for how complete and buyer
 Fees vary a lot: Poshmark takes 20% on most sales, Mercari 10%, Vinted charges the seller nothing. You can reflect that:
 
 - **Per listing**: on the Crosslister form, **Price per marketplace** sets a different price for specific marketplaces. On a marketplace's tab, **Use main price** reverts to the shared price.
-- **Across your catalogue**: channel price rules in **Settings → Channels** apply a markup or adjustment per marketplace automatically. See [Multi-quantity and channels](https://crossly.net/guides/multi-quantity-and-channels).
+- **Across your catalogue**: channel price rules in **Settings → Policies → Pricing** apply a markup or adjustment per marketplace automatically. See [Multi-quantity and channels](https://crossly.net/guides/multi-quantity-and-channels).
 - **Per site on eBay**: copies of an item on other eBay sites keep their own price and currency ([eBay](https://crossly.net/guides/ebay)).
 
 ### Price gap warning
@@ -70,9 +72,9 @@ Safety settings on every repricer:
 
 Every repricing decision, including deciding not to move, is recorded with its reason.
 
-## Auto-bump after sales
+## Bump similar listings after a sale
 
-In **Settings → Shipping**, **Auto-bump after sales**: "When one of your items sells, automatically bump up the price (up to 5%, capped at the sale price) on similar listings still live across other platforms." It's off by default, and bumps only fire when the other listing is priced below the sold one and shares the same brand.
+The workflow template **After a sale, bump similar brand+category listings** (**Automations → Templates**): when one of your items sells, your other live listings of the same brand and category that are priced below the sale go up 5%, never above what it sold for. It replaced the old **Auto-bump after sales** switch; see [Smart actions](https://crossly.net/guides/smart-actions).
 
 ## Cost and profit
 

@@ -3,15 +3,19 @@
 
 > Read this page on crossly.net: **[crossly.net/docs/api-app-directory](https://crossly.net/docs/api-app-directory)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 Crossly has two public app directories: [Seller apps](https://crossly.net/seller-apps) for people who sell on Crossly, and [Buyer apps](https://crossly.net/buyer-apps) for people who shop it. [crossly.net/apps](https://crossly.net/apps) shows both. Every OAuth app you register has a profile page you design yourself. The app is in a directory only when you switch on **Listed publicly** and Crossly has approved its listing.
 
 Listing is optional. An unlisted app still works for anyone you send to your install link. Listing is how sellers and shoppers find it.
 
 ## Where to manage it
 
-Register an app under **Settings → API & webhooks → OAuth apps → New app** (`/settings/developers/apps/new`). The create page has five sections: Basics, Access, Redirects & credentials, Profile & listing, and Review & create. Your draft saves in your browser as you type. To submit the app for review as soon as it is created, switch on **List it in the directory** in the Profile & listing section.
+Register an app under **Settings → API & developers → Your OAuth apps → New app** (`/settings/api/apps/new`). The create page starts with the **owning store**, then five sections: Basics, Access, Redirects & credentials, Profile & listing, and Review & create. Your draft saves in your browser as you type. To submit the app for review as soon as it is created, switch on **List it in the directory** in the Profile & listing section.
 
-After you create the app, open it from the same list (`/settings/developers/apps/:id`). The **Profile & listing** tab holds the profile editor and the **Listed publicly** switch. On a wide screen the editor shows a live preview next to the form. On a narrow one you switch between **Edit** and **Preview**. The preview uses the same component as the public page, so what you see is what gets published.
+**A store owns the app.** Every app belongs to one of your stores, and what it earns (its share of take-home on Crossly Shop sales) pays out to that store: its own Stripe payout account once the store has connected one, otherwise the account of the business owner, and its store wallet for CBX. You can register apps for any store you own, or for a teammate's store where your role has the `apps:write` permission. The store is shown on the app's page and in the Owning store card on its Earnings tab, where you can move the app to another store of the same business. Unpaid earnings move with it; the client id, secret, connected sellers and webhooks do not change. An app made before stores owned apps, by an account with no store, keeps working and keeps earning, but its payouts are held until you choose the store that owns it. The API has the same controls: `GET /v1/developer/apps?storefrontId=`, `POST /v1/developer/apps` with `storefrontId`, and `PUT /v1/developer/apps/{id}/store`.
+
+After you create the app, open it from the same list (`/settings/api/apps/:id`). The **Profile & listing** tab holds the profile editor and the **Listed publicly** switch. On a wide screen the editor shows a live preview next to the form. On a narrow one you switch between **Edit** and **Preview**. The preview uses the same component as the public page, so what you see is what gets published.
 
 Credentials, redirect URIs, scopes and revenue-share terms are not part of the profile. They live on the **Credentials** and **Access** tabs. [Authentication](https://crossly.net/docs/api-authentication#oauth-apps) covers registration and the OAuth flow.
 
@@ -94,7 +98,7 @@ The public profile has:
 - Your screenshots and demo video, the **About** section, **Pricing**, and **Setup & docs**.
 - **The install card,** sticky on desktop: the Install button and the host it opens, then the developer, category, listing date and your support and legal links.
 
-**Connected state.** When someone who is signed in already has your app connected (a live, unrevoked grant), the install card shows **Connected since `<date>`** instead of the Install button. It also shows a **Manage in connected apps** link, which goes to Settings → API & webhooks for a seller, or to `/shop/settings/connected-apps` from the buyer directory.
+**Connected state.** When someone who is signed in already has your app connected (a live, unrevoked grant), the install card shows **Connected since `<date>`** instead of the Install button. It also shows a **Manage in connected apps** link, which goes to Settings → API & developers for a seller, or to `/shop/settings/connected-apps` from the buyer directory.
 
 The directories have search (by name, tagline, category or developer), category filters, a featured shelf, and three sorts: `popular` (live installs, the default), `newest` and `verified`.
 
@@ -110,7 +114,7 @@ Changing the terms affects **new installs only**. Each seller's terms are saved 
 
 ## From code: v1, SDK and MCP
 
-The profile and the switch have API equivalents. They need a **personal access token you mint for yourself**: `apps:read` to read, `apps:write` to edit or list. Third-party apps can never be granted either scope. `:appId` is the app's id, the one in `/settings/developers/apps/:id`, not its `client_id`. As in the dashboard, these calls cannot create an app or change its credentials, redirect URIs, scopes or revenue-share terms.
+The profile and the switch have API equivalents. They need a **personal access token you mint for yourself**: `apps:read` to read, `apps:write` to edit or list. Third-party apps can never be granted either scope. `:appId` is the app's id, the one in `/settings/api/apps/:id`, not its `client_id`. As in the dashboard, these calls cannot create an app or change its credentials, redirect URIs, scopes or revenue-share terms.
 
 | Call | Scope | Does |
 | --- | --- | --- |
@@ -222,7 +226,7 @@ For example, you could ask an agent: "Set my LabelBot app's tagline to 'Shipping
 - [Authentication](https://crossly.net/docs/api-authentication): registering an OAuth app and the authorization flow
 - [Scopes](https://crossly.net/docs/api-scopes): what each scope chip on your profile means
 - [App review](https://crossly.net/docs/app-review): verification and the review-gated scopes
-- [Testing your app in the sandbox](https://crossly.net/docs/api-app-sandbox)
+- [Sandbox](https://crossly.net/docs/api-app-sandbox)
 
 ---
 

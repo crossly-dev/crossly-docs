@@ -1,11 +1,13 @@
 <!-- Synced from https://crossly.net/docs/ref-getshowroomcatalog.md by scripts/sync.mjs. Do not edit here: open an issue instead. -->
-# Everything a showroom can be made of: fixture displays (kind, slots per unit), room sizes, themes, surfaces, shopfronts, facades, sign styles and fonts, window moods.
+# Everything a showroom can be made of: fixture displays (kind, slots per unit), room sizes, themes, surfaces, shopfronts, facades, sign styles and fonts, window moods, and `holders`: every fixture holder with `owned` (free, or a premium one you bought in the in-world cosmetics market; an unowned premium holder is refused with holder_not_owned).
 
 > Read this page on crossly.net: **[crossly.net/docs/ref-getshowroomcatalog](https://crossly.net/docs/ref-getshowroomcatalog)**, the always-current version.
 
-## Everything a showroom can be made of: fixture displays (kind, slots per unit), room sizes, themes, surfaces, shopfronts, facades, sign styles and fonts, window moods.
+## Everything a showroom can be made of: fixture displays (kind, slots per unit), room sizes, themes, surfaces, shopfronts, facades, sign styles and fonts, window moods, and `holders`: every fixture holder with `owned` (free, or a premium one you bought in the in-world cosmetics market; an unowned premium holder is refused with holder_not_owned).
 
-**`GET https://crossly.net/api/v1/showroom/catalog`** — Everything a showroom can be made of: fixture displays (kind, slots per unit), room sizes, themes, surfaces, shopfronts, facades, sign styles and fonts, window moods.
+**`GET https://crossly.net/api/v1/showroom/catalog`** — Everything a showroom can be made of: fixture displays (kind, slots per unit), room sizes, themes, surfaces, shopfronts, facades, sign styles and fonts, window moods, and `holders`: every fixture holder with `owned` (free, or a premium one you bought in the in-world cosmetics market; an unowned premium holder is refused with holder_not_owned).
+
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
 
 ### Responses
 
@@ -20,7 +22,7 @@
 | `data.fixtures.display` | string | yes |  |
 | `data.fixtures.label` | string | yes |  |
 | `data.fixtures.tagline` | string | yes |  |
-| `data.fixtures.type` | string | yes |  |
+| `data.fixtures.type` | string | yes | One of: `table` \| `bin` \| `case` \| `shelf` \| `wall` \| `rack`. |
 | `data.fixtures.slotsPerUnit` | number | yes |  |
 | `data.fixtures.unitLabel` | string | yes |  |
 | `data.fixtures.containerKey` | string | no |  |
@@ -36,6 +38,13 @@
 | `data.signStyles` | string[] | yes |  |
 | `data.signFonts` | string[] | yes |  |
 | `data.windowMoods` | string[] | yes |  |
+| `data.holders` | GetShowroomCatalogResponseDataHolders[] | yes | Every holder with whether this seller may use it (free, or a premium one they bought in the in-world cosmetics market). The signed-in catalog routes fill in what this seller owns; the bare catalog marks only the free ones owned (a builder's holder picker). |
+| `data.holders.owned` | boolean | yes |  |
+| `data.holders.key` | string | yes | The model key, also the cosmetics SKU's unlock value: a `('prop', key)` entitlement. |
+| `data.holders.label` | string | yes |  |
+| `data.holders.kind` | string | yes | One of: `table` \| `bin` \| `case` \| `shelf` \| `wall` \| `plinth` \| `rack` \| `mannequin`. |
+| `data.holders.fits` | GetShowroomCatalogResponseDataHoldersFitsItem[] | yes | The fixture types (fixtureTypeOf) this holder can carry. |
+| `data.holders.free` | boolean | yes | Free holders need nothing owned; the rest are bought in the in-world cosmetics market. |
 
 ```json
 {
@@ -79,6 +88,18 @@
     ],
     "windowMoods": [
       "string"
+    ],
+    "holders": [
+      {
+        "owned": true,
+        "key": "string",
+        "label": "string",
+        "kind": "table",
+        "fits": [
+          "table"
+        ],
+        "free": true
+      }
     ]
   }
 }
@@ -93,6 +114,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -108,6 +131,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -123,6 +148,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -138,6 +165,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -153,6 +182,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -168,6 +199,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

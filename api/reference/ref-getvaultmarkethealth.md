@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/vault-markets/health`** — Portfolio health of your vault holdings at Crossly marks: concentration by single item, category, grade and grader (shares, HHI on 0 to 10000, its band and effective number of holdings), value by liquidity tier, the stress grid (each category and everything down 10, 20 and 30 percent), value by mark quality, plain observations, and the held items a what-if can run on. Information only, not advice.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -28,7 +30,7 @@
 | `concentration.totalCents` | number | yes |  |
 | `concentration.singleItem` | object | yes |  |
 | `concentration.singleItem.hhi` | number | yes |  |
-| `concentration.singleItem.band` | string | yes |  |
+| `concentration.singleItem.band` | string | yes | One of: `moderate` \| `spread` \| `empty` \| `concentrated`. |
 | `concentration.singleItem.bandText` | string | yes |  |
 | `concentration.singleItem.effectiveCount` | number | no |  |
 | `concentration.singleItem.largestShareBps` | number | yes |  |
@@ -36,25 +38,25 @@
 | `concentration.byCategory` | object | yes |  |
 | `concentration.byCategory.groups` | object[] | yes |  |
 | `concentration.byCategory.hhi` | number | yes |  |
-| `concentration.byCategory.band` | string | yes |  |
+| `concentration.byCategory.band` | string | yes | One of: `moderate` \| `spread` \| `empty` \| `concentrated`. |
 | `concentration.byCategory.effectiveCount` | number | no |  |
 | `concentration.byCategory.largestShareBps` | number | yes |  |
 | `concentration.byGrade` | object | yes |  |
 | `concentration.byGrade.groups` | object[] | yes |  |
 | `concentration.byGrade.hhi` | number | yes |  |
-| `concentration.byGrade.band` | string | yes |  |
+| `concentration.byGrade.band` | string | yes | One of: `moderate` \| `spread` \| `empty` \| `concentrated`. |
 | `concentration.byGrade.effectiveCount` | number | no |  |
 | `concentration.byGrade.largestShareBps` | number | yes |  |
 | `concentration.byGrader` | object | yes |  |
 | `concentration.byGrader.groups` | object[] | yes |  |
 | `concentration.byGrader.hhi` | number | yes |  |
-| `concentration.byGrader.band` | string | yes |  |
+| `concentration.byGrader.band` | string | yes | One of: `moderate` \| `spread` \| `empty` \| `concentrated`. |
 | `concentration.byGrader.effectiveCount` | number | no |  |
 | `concentration.byGrader.largestShareBps` | number | yes |  |
 | `liquidity` | object | yes |  |
 | `liquidity.totalCents` | number | yes |  |
 | `liquidity.tiers` | GetVaultMarketHealthResponseLiquidityTiers[] | yes |  |
-| `liquidity.tiers.tier` | string | yes |  |
+| `liquidity.tiers.tier` | string | yes | One of: `C` \| `A` \| `B` \| `D` \| `unclassified`. |
 | `liquidity.tiers.label` | string | yes |  |
 | `liquidity.tiers.explainer` | string | yes |  |
 | `liquidity.tiers.items` | number | yes |  |
@@ -85,7 +87,7 @@
 | `marks.parts.shareBps` | number | yes |  |
 | `marks.parts.label` | string | yes |  |
 | `marks.parts.text` | string | yes |  |
-| `marks.parts.quality` | string | yes |  |
+| `marks.parts.quality` | string | yes | One of: `none` \| `C` \| `A` \| `B`. |
 | `marks.reliableShareBps` | number | yes |  |
 | `marks.unmarkedUnits` | number | yes |  |
 | `notes` | string[] | yes |  |
@@ -97,19 +99,19 @@
 | `items.grade` | string | yes |  |
 | `items.units` | number | yes |  |
 | `items.markCents` | number | no |  |
-| `items.quality` | string | yes |  |
-| `items.tier` | string | yes |  |
+| `items.quality` | string | yes | One of: `none` \| `C` \| `A` \| `B`. |
+| `items.tier` | string | yes | One of: `C` \| `A` \| `B` \| `D` \| `unclassified`. |
 | `items.valueCents` | number | yes |  |
 | `hedges` | object | yes |  |
 | `hedges.protectivePuts` | GetVaultMarketHealthResponseHedgesProtectivePuts[] | yes |  |
-| `hedges.protectivePuts.kind` | string | yes |  |
+| `hedges.protectivePuts.kind` | string | yes | One of: `protective_put` \| `covered_call`. |
 | `hedges.protectivePuts.bookKey` | string | yes |  |
 | `hedges.protectivePuts.symbol` | string | yes |  |
 | `hedges.protectivePuts.qtyMilli` | number | yes |  |
 | `hedges.protectivePuts.strikeCents` | number | yes |  |
 | `hedges.protectivePuts.expiryDay` | string | yes |  |
 | `hedges.coveredCalls` | GetVaultMarketHealthResponseHedgesProtectivePuts[] | yes |  |
-| `hedges.coveredCalls.kind` | string | yes |  |
+| `hedges.coveredCalls.kind` | string | yes | One of: `protective_put` \| `covered_call`. |
 | `hedges.coveredCalls.bookKey` | string | yes |  |
 | `hedges.coveredCalls.symbol` | string | yes |  |
 | `hedges.coveredCalls.qtyMilli` | number | yes |  |
@@ -292,6 +294,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -307,6 +311,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -322,6 +328,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -337,6 +345,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -352,6 +362,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -367,6 +379,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

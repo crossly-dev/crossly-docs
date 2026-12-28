@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/brickowl](https://crossly.net/guides/brickowl)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 Brick Owl is a LEGO marketplace with lower fees than BrickLink, which is why many LEGO sellers run both. Like BrickLink, each lot attaches to an item in Brick Owl's catalogue.
 
 Brick Owl is **live** in Crossly and has the lightest connection of any marketplace: one API key from your own account.

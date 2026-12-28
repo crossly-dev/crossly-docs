@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/grailed](https://crossly.net/guides/grailed)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 Grailed is the marketplace for menswear, streetwear and designer fashion. Buyers search by designer first, so the designer field matters more here than anywhere else, and Grailed enforces a few rules (closed style lists, one-way price drops) that catch sellers out.
 
 Grailed is **live** in Crossly and connects through the Crossly browser extension with your own Grailed login. Publishing, edits, delisting and sale checks run on Crossly's servers once you're connected.

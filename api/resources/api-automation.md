@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/docs/api-automation](https://crossly.net/docs/api-automation)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 Automation rules let your store run itself. Every rule is a **(trigger, optional condition, action)** triple — "when X happens, optionally filtered by Y, do Z." Rules run continuously in the background and don't require the dashboard to be open.
 
 The user-facing concept is documented in [Automation rules](https://crossly.net/guides/automation-rules). This page is the API reference for the underlying CRUD.
@@ -287,11 +289,13 @@ The community recipe library at [github.com/crossly-dev/crossly-automations](htt
 
 These are wrapped by `crossly.automation.exportRule()` / `exportRules()` / `importRecipes()` / `validateRecipe()` in the SDK.
 
+Exports download as `<rule-name>.crossly-recipe.json` (one recipe) and `crossly-automations-<date>.crossly-recipes.json` (a bundle). Keep those suffixes when you save or share recipes: the schemas are registered in [SchemaStore](https://www.schemastore.org/json/), so VS Code, JetBrains IDEs, Neovim, Zed and other editors validate and autocomplete these files with no setup. Each file also carries a `$schema` key ([recipe](https://crossly.net/schemas/automation-recipe-v1.json), [bundle](https://crossly.net/schemas/automation-recipe-bundle-v1.json)), and the [Crossly VS Code extension](https://github.com/crossly-dev/crossly-vscode) adds hover docs and snippets.
+
 ## Behavior notes
 
 - **Vacation mode** pauses every rule for the user. Toggle it in Settings → Policies — there's no per-rule vacation override
 - **Rate limiting per platform** is enforced under the hood. If a rule would exceed the platform cap, actions defer to the next window — you'll see this as a yellow "queued" indicator in the dashboard's automation timeline
-- **Audit log** lives at `/automation/log` in the dashboard, and over the API at `GET /api/v1/automation/runs` (`automation:read`; filter with `?ruleId=` or `?chainId=`, `limit` up to 500, default 100; SDK `crossly.automation.listRuns()`). Failed runs are kept for 90 days
+- **Audit log** lives in the dashboard at `/automation?tab=runs` (the Runs tab), and over the API at `GET /api/v1/automation/runs` (`automation:read`; filter with `?ruleId=` or `?chainId=`, `limit` up to 500, default 100; SDK `crossly.automation.listRuns()`). Failed runs are kept for 90 days
 
 ## Related
 

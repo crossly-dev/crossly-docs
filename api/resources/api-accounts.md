@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/docs/api-accounts](https://crossly.net/docs/api-accounts)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 Crossly's platform integrations split across two tracks (see [Platforms overview](https://crossly.net/guides/platform-overview)):
 
 - **Accounts** — the cookie track. One row per cookie-platform login (Poshmark, Mercari, Depop, Grailed, Vinted, Whatnot, Facebook, Vestiaire, OfferUp, Curtsy). The seller signs in on the marketplace and clicks **Connect** in the browser extension, which hands that session to Crossly; after that every publish, delist and sale check runs on Crossly's servers. Multiple accounts per platform are supported up to a hard cap of 20 per platform.
@@ -216,14 +218,18 @@ This does not touch OAuth connections: disconnect those with `DELETE /v1/connect
 
 | Endpoint | What it does |
 | --- | --- |
-| `GET /v1/oauth/{platform}/init` | The authorize URL to send the seller to for an API marketplace (`{ url }`; WooCommerce needs `?siteUrl=`, Shopify `?shop=`). A request-only marketplace answers `{ status: "request_only", requestUrl, message }` instead. |
+| `GET /v1/oauth/{platform}/init` | The authorize URL to send the seller to for an API marketplace (`{ url }`; WooCommerce needs `?siteUrl=`, Shopify `?shop=`). Walmart (own Seller Center keys) answers `{ status: "own_credentials", connectWith, docsUrl, message }` instead; an own-app marketplace without a saved app answers 400 `own_app_required`. |
 | `DELETE /v1/connections/by-id/{id}` | Disconnect one OAuth connection. |
-| `POST /v1/connections/{platform}/request` | Ask for access to a request-only marketplace. |
+| `GET /v1/platforms` | Every marketplace with its availability (`connect`, `own_app`, `coming_soon`), capability chips and whether it takes more than one account. |
+| `GET /v1/connections/own-apps` | The marketplaces that take your own developer app, and what you saved (never the secrets). |
+| `PUT /v1/connections/own-apps/{platform}` | Save your own developer app for an own-app marketplace (`clientId`, `clientSecret`, `params`, `secretParams`). |
+| `DELETE /v1/connections/own-apps/{platform}` | Remove it; connections made with it are ended. |
 | `POST /v1/connections/cardnexus/api-key`, `POST /v1/connections/lightspeed_x/token` | Connect a marketplace that uses a personal key or token instead of OAuth. |
 | `GET /v1/connection-health` | Health of every connected account, with a plain-English diagnosis. |
 | `POST /v1/platform-accounts/{platform}/connect`, `…/disconnect` | Revive or start a cookie-platform connection; archive every account on a platform. |
 | `POST /v1/platform-accounts/refresh-status` | Re-check every cookie account's session now. |
-| `POST /v1/platform-accounts/{platform}/history-import` | Set how far back to backfill order history and active listings, and run it. |
+| `POST /v1/platform-accounts/{platform}/history-import` | Set how far back to backfill order history and active listings, and run it. Pass `accountId` to set it for one account (the window is per account); without it every account still waiting for its first import gets it. |
+| `GET`/`PUT /v1/channel-accounts/{accountId}/history-import` | One account's order-history import window (`days`: `null` all time, `0` none, N days; `chosen: false` = never chosen). A PUT on an account that has not imported yet runs its import now. |
 | `GET /v1/connections/email`, `POST`/`PATCH`/`DELETE /v1/connections/email/imap…`, `POST /v1/connections/email/imap/test` | Mailboxes for email sale detection (Starter and up). |
 | `GET /v1/connections/policy-management`, `PUT /v1/connections/policy-management/{connectionId}` | Whether Crossly manages an eBay or Etsy account's business policies. |
 

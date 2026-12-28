@@ -1,11 +1,13 @@
 <!-- Synced from https://crossly.net/docs/ref-getvaultmarketpartnerme.md by scripts/sync.mjs. Do not edit here: open an issue instead. -->
-# Your Vault Drop-off Partnership (null when you never applied): status, partner code, fee share and cap, totals and batches.
+# Your Vault Drop-off Partnership (null when you never applied): status, partner code, fee share and cap, finder profile, totals and batches; and whether your one-time ID check is done.
 
 > Read this page on crossly.net: **[crossly.net/docs/ref-getvaultmarketpartnerme](https://crossly.net/docs/ref-getvaultmarketpartnerme)**, the always-current version.
 
-## Your Vault Drop-off Partnership (null when you never applied): status, partner code, fee share and cap, totals and batches.
+## Your Vault Drop-off Partnership (null when you never applied): status, partner code, fee share and cap, finder profile, totals and batches; and whether your one-time ID check is done.
 
-**`GET https://crossly.net/api/v1/vault-markets/partners/me`** — Your Vault Drop-off Partnership (null when you never applied): status, partner code, fee share and cap, totals and batches.
+**`GET https://crossly.net/api/v1/vault-markets/partners/me`** — Your Vault Drop-off Partnership (null when you never applied): status, partner code, fee share and cap, finder profile, totals and batches; and whether your one-time ID check is done.
+
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
 
 ### Responses
 
@@ -19,7 +21,7 @@
 | `partnership.partner` | object | yes |  |
 | `partnership.partner.id` | string | yes |  |
 | `partnership.partner.userId` | string | yes |  |
-| `partnership.partner.status` | string | yes |  |
+| `partnership.partner.status` | string | yes | One of: `approved` \| `rejected` \| `applied` \| `suspended`. |
 | `partnership.partner.shopName` | string | yes |  |
 | `partnership.partner.address` | object | no |  |
 | `partnership.partner.website` | string | no |  |
@@ -30,6 +32,10 @@
 | `partnership.partner.appliedAt` | string | yes |  |
 | `partnership.partner.decidedAt` | string | no |  |
 | `partnership.partner.decisionNote` | string | no |  |
+| `partnership.partner.postalCode` | string | no |  |
+| `partnership.partner.hours` | object | no |  |
+| `partnership.partner.services` | string[] | yes |  |
+| `partnership.partner.listed` | boolean | yes |  |
 | `partnership.totals` | object | yes |  |
 | `partnership.totals.unitsBroughtIn` | number | yes |  |
 | `partnership.totals.firstSales` | number | yes |  |
@@ -42,6 +48,9 @@
 | `partnership.batches.trackingCode` | string | no |  |
 | `partnership.batches.labelError` | string | no |  |
 | `partnership.batches.createdAt` | string | yes |  |
+| `identity` | object | yes |  |
+| `identity.verified` | boolean | yes |  |
+| `identity.status` | string | no |  |
 
 ```json
 {
@@ -49,7 +58,7 @@
     "partner": {
       "id": "string",
       "userId": "string",
-      "status": "applied",
+      "status": "approved",
       "shopName": "string",
       "address": {},
       "website": "string",
@@ -59,7 +68,13 @@
       "capCents": 0,
       "appliedAt": "string",
       "decidedAt": "string",
-      "decisionNote": "string"
+      "decisionNote": "string",
+      "postalCode": "string",
+      "hours": {},
+      "services": [
+        "string"
+      ],
+      "listed": true
     },
     "totals": {
       "unitsBroughtIn": 0,
@@ -77,6 +92,10 @@
         "createdAt": "string"
       }
     ]
+  },
+  "identity": {
+    "verified": true,
+    "status": "string"
   }
 }
 ```
@@ -90,6 +109,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -105,6 +126,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -120,6 +143,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -135,6 +160,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -150,6 +177,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -165,6 +194,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

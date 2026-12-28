@@ -1,0 +1,194 @@
+<!-- Synced from https://crossly.net/docs/ref-world-part-2.md by scripts/sync.mjs. Do not edit here: open an issue instead. -->
+# World (part 2)
+
+> Read this page on crossly.net: **[crossly.net/docs/ref-world-part-2](https://crossly.net/docs/ref-world-part-2)**, the always-current version.
+
+Endpoints in World (part 2).
+
+- [The stands of your shop (its primary showroom's visible fixtures, in order): index (what a drop's world.boothSpotIndex stores), name, display, units and capacity, whether another of your drops already stands there (takenBy) and priceCents (null: your own place costs nothing extra).](https://crossly.net/docs/ref-getworldstandshop) — GET /v1/world/stands/shop
+- [The stands of one of your places: kind plot (the showroom standing on it; none = no stands) or showroom. Same fields as /api/v1/world/stands/shop.](https://crossly.net/docs/ref-getworldstand) — GET /v1/world/stands/{kind}/{id}
+- [Search this store's in-stock items (title, brand, SKU) to put on a fixture or in a window slot; each with listed / passport / multi_unit badges.](https://crossly.net/docs/ref-listshowroomitemsearch) — GET /v1/showrooms/{id}/item-search
+- [A showroom's billing: included, active (paid through), past due or cancelled, and the rails a payment can use.](https://crossly.net/docs/ref-getshowroombilling) — GET /v1/showrooms/{id}/billing
+- [The plots a showroom stands on, and the plots your store owns or rents that it could stand on.](https://crossly.net/docs/ref-getshowroomplacement) — GET /v1/showrooms/{id}/placement
+- [Stand a showroom on a plot your store owns or rents (403 when it does not; 409 when another showroom stands there).](https://crossly.net/docs/ref-createshowroomplacement) — POST /v1/showrooms/{id}/placement
+- [Take a showroom off a plot (the plot stays yours).](https://crossly.net/docs/ref-deleteshowroomplacement) — DELETE /v1/showrooms/{id}/placement/{plotId}
+- [Conventions open to sellers now or soon: title, room, dates, and how to get a table (invite, free, fee or revenue share).](https://crossly.net/docs/ref-listworldconventions) — GET /v1/world/conventions
+- [Host a convention in one of your rooms: title, dates, tables and how sellers get one (invite, free, a fee in cents, or a revenue share in basis points).](https://crossly.net/docs/ref-createworldconvention) — POST /v1/world/conventions
+- [Conventions you host and conventions you are exhibiting at.](https://crossly.net/docs/ref-listworldconventionmine) — GET /v1/world/conventions/mine
+- [One convention. 404 for an unknown or malformed id alike.](https://crossly.net/docs/ref-getworldconvention) — GET /v1/world/conventions/{id}
+- [The host roster: who applied, who was invited, who is coming (by shop handle). Host only; 404 otherwise.](https://crossly.net/docs/ref-listworldconventionexhibitors) — GET /v1/world/conventions/{id}/exhibitors
+- [Open, start, end or cancel a convention you host.](https://crossly.net/docs/ref-updateworldconventionstatus) — PUT /v1/world/conventions/{id}/status
+- [Invite a seller (by shop handle) to a convention you host.](https://crossly.net/docs/ref-createworldconventioninvite) — POST /v1/world/conventions/{id}/invite
+- [Ask for a table at a convention.](https://crossly.net/docs/ref-createworldconventionapply) — POST /v1/world/conventions/{id}/apply
+- [Accept: your own invitation (no body), or, as host, an application (username).](https://crossly.net/docs/ref-createworldconventionaccept) — POST /v1/world/conventions/{id}/accept
+- [Withdraw your table or decline your invitation; as host, decline someone (username).](https://crossly.net/docs/ref-createworldconventionwithdraw) — POST /v1/world/conventions/{id}/withdraw
+- [As host, record that a seller (username) paid their table fee off-platform. Moves no money.](https://crossly.net/docs/ref-createworldconventionpaid) — POST /v1/world/conventions/{id}/paid
+- [Which Worlds payment rails are on now: cash (card), CBX, or both.](https://crossly.net/docs/ref-getworldrail) — GET /v1/world/rails
+- [The Convention Center halls for rent: size, floor, booths, price per day, and the days already taken (from, to).](https://crossly.net/docs/ref-listworldvenues) — GET /v1/world/venues
+- [What a hall costs for those days (startsOn, endsOn), the full-refund date, and whether it is free.](https://crossly.net/docs/ref-getworldvenuequote) — GET /v1/world/venues/{id}/quote
+- [Create a convention in full: venue + days (rented and paid now on the rail), hours, theme, booth tiers and prices, application or open booking, seller limits, promotion. Full-access token and Idempotency-Key required.](https://crossly.net/docs/ref-createworldconventionfull) — POST /v1/world/conventions/full
+- [Cancel a hall rental: the whole rent back until 7 days before the first day, nothing after.](https://crossly.net/docs/ref-createworldvenuebookingcancel) — POST /v1/world/venue-bookings/{id}/cancel
+- [A convention you organise: its settings, booth tiers, every seller (status, booth, fee, paid, checked in) and the venue.](https://crossly.net/docs/ref-getworldconventionmanage) — GET /v1/world/conventions/{id}/manage
+- [The status page: sellers, booths filled per tier, walk-ins, sales of brought listings, booth fees paid and owed.](https://crossly.net/docs/ref-getworldconventionstatuspage) — GET /v1/world/conventions/{id}/status-page
+- [Approve (terms frozen, a booth assigned) or decline an application: { exhibitorId, decision }.](https://crossly.net/docs/ref-createworldconventionsellerdecide) — POST /v1/world/conventions/{id}/sellers/decide
+- [Move an accepted seller to another booth of their tier (swaps with whoever is there): { exhibitorId, boothKey }.](https://crossly.net/docs/ref-createworldconventionsellerassign) — POST /v1/world/conventions/{id}/sellers/assign
+- [The hall design (booths, stage, signs, entrance, kiosk), its version and any problems.](https://crossly.net/docs/ref-getworldconventionhall) — GET /v1/world/conventions/{id}/hall
+- [Save the hall design: { doc, expectedVersion }. Refused on overlaps, narrow aisles, too many booths or a booth with a seller removed.](https://crossly.net/docs/ref-updateworldconventionhall) — PUT /v1/world/conventions/{id}/hall
+- [Apply for a booth tier (or book it at once in open mode): { tierId, note?, categories? }.](https://crossly.net/docs/ref-createworldconventionboothapply) — POST /v1/world/conventions/{id}/booths/apply
+- [Pay your booth fee to the organiser on a Worlds rail: { rail: "cash" | "cbx" }. Once per booth. Full-access token and Idempotency-Key required.](https://crossly.net/docs/ref-createworldconventionboothfee) — POST /v1/world/conventions/{id}/booth-fee
+- [Check in: the organiser names { exhibitorId }; an exhibitor checks themselves in with {}.](https://crossly.net/docs/ref-createworldconventioncheckin) — POST /v1/world/conventions/{id}/check-in
+- [Pick what your booth shows: { listingIds } — any of your live listings, up to the tier’s capacity.](https://crossly.net/docs/ref-updateworldconventionmybooth) — PUT /v1/world/conventions/{id}/my-booth
+- [A convention from the exhibitor side: tiers with price, size, capacity and booths left, the rails that pay now, and your own booth (status, fee, paid, checked in, listings).](https://crossly.net/docs/ref-getworldconventionexhibit) — GET /v1/world/conventions/{id}/exhibit
+- [Convention messages you may read: the organiser all of them (?with=<userId> for one seller), an exhibitor theirs and the broadcasts.](https://crossly.net/docs/ref-listworldconventionmessages) — GET /v1/world/conventions/{id}/messages
+- [Send a convention message: { body, toUserId? }. The organiser writes to one seller or every seller; an exhibitor writes to the organiser.](https://crossly.net/docs/ref-createworldconventionmessage) — POST /v1/world/conventions/{id}/messages
+- [What is for sale in a public room: price, condition and stock, with market references. 404 when no such room is shared.](https://crossly.net/docs/ref-listworldplaceoffers) — GET /v1/world/places/{slug}/offers
+- [The shop whose public room this is (username and name), or null.](https://crossly.net/docs/ref-getworldplaceseller) — GET /v1/world/places/{slug}/seller
+- [The owner's bundle deals mapped onto this room's items (itemIds null = any N from the shop). The discount is decided at checkout.](https://crossly.net/docs/ref-listworldplacebundles) — GET /v1/world/places/{slug}/bundles
+- [The owner's next drop (name, cover, time, live) and how many people are waiting in the room.](https://crossly.net/docs/ref-getworldplacedrop) — GET /v1/world/places/{slug}/drop
+- [Items in this room open to trades, each with its trade post path.](https://crossly.net/docs/ref-listworldplacetrades) — GET /v1/world/places/{slug}/trades
+- [The owner's live sale: their stream and the lot on the block, or null.](https://crossly.net/docs/ref-getworldplacelive) — GET /v1/world/places/{slug}/live
+- [The shop's pet kind, or null.](https://crossly.net/docs/ref-getworldplaceshoppet) — GET /v1/world/places/{slug}/shop-pet
+- [The owner's collection rooms: one per category, brand and model they collect.](https://crossly.net/docs/ref-listworldplacecollections) — GET /v1/world/places/{slug}/collections
+- [One collection room: every piece of the set, owned or missing. 404 for an unknown room or set.](https://crossly.net/docs/ref-getworldplacecollection) — GET /v1/world/places/{slug}/collections/{category}/{brand}/{model}
+- [How many people looked at one item in this room today.](https://crossly.net/docs/ref-getworldplaceiteminterest) — GET /v1/world/places/{slug}/items/{itemId}/interest
+- [What you have that someone here wants, and what is here that you want: matched on catalog ids.](https://crossly.net/docs/ref-listworldplaceradar) — GET /v1/world/places/{slug}/radar
+- [The open trade tables in a place: who is sitting and what is laid on the mat.](https://crossly.net/docs/ref-listworldplacetradetables) — GET /v1/world/places/{slug}/trade-tables
+- [The Trade Floor's wall of wants, its authentication desk and its Vault Markets ticker (vaultMovers: bookKey, name, label, units, markCents, change24hBps; only the trade-floor place has them).](https://crossly.net/docs/ref-getworldplaceboard) — GET /v1/world/places/{slug}/boards
+- [Redeem an invite code (dashes optional); returns the room it opens.](https://crossly.net/docs/ref-createspatialinviteaccept) — POST /v1/spatial/invites/accept
+- [Rooms other people let you into.](https://crossly.net/docs/ref-listspatialsharedwithme) — GET /v1/spatial/shared-with-me
+- [What your held NFTs unlock in Crossly World: each token with the capabilities its collection declared (wear, display, emote, gate, ...). Holding is your verified wallets (their synced tokens); the capabilities of a transferred token go within five minutes.](https://crossly.net/docs/ref-getworldcapability) — GET /v1/world/capabilities
+- [The capability kinds of spec crossly.nft-capabilities/1: what each does, whether only the creator of the collection may declare it, whether it needs review, and which clients honour it.](https://crossly.net/docs/ref-getworldcapabilitycatalogue) — GET /v1/world/capabilities/catalogue
+- [Your capability declarations, in every review state (pending, live, rejected with the note from the reviewer).](https://crossly.net/docs/ref-listworldcapabilitydeclarations) — GET /v1/world/capabilities/declarations
+- [The live capability declaration of a collection (404 when it has none).](https://crossly.net/docs/ref-getworldcollectioncapability) — GET /v1/world/collections/{chain}/{contract}/capabilities
+- [Declare what the tokens of a collection can do (the whole declaration, spec crossly.nft-capabilities/1). As its creator (launched on Crossly or claimed) any kind; as a holder, cosmetic kinds only. Replaces your previous declaration; pending if it names an uploaded asset or an always-reviewed kind.](https://crossly.net/docs/ref-updateworldcollectioncapability) — PUT /v1/world/collections/{chain}/{contract}/capabilities
+- [Withdraw your declaration for a collection.](https://crossly.net/docs/ref-deleteworldcollectioncapability) — DELETE /v1/world/collections/{chain}/{contract}/capabilities
+- [Reserve one of your listings for holders of a collection you declared a holders_only perk for (or release it). Checkout refuses anybody else.](https://crossly.net/docs/ref-updateworldlistingholdersonly) — PUT /v1/world/listings/{id}/holders-only
+- [What you wear from your NFTs and COSM copies: your pick per avatar slot (head, body, legs, feet, back) and what the room sees.](https://crossly.net/docs/ref-getworldcapabilitywear) — GET /v1/world/capabilities/wear
+- [Wear a held token on an avatar slot (refId from GET /v1/world/capabilities), or pass refId null to take it off. Its collection must declare a wear capability for that slot.](https://crossly.net/docs/ref-updateworldcapabilitywear) — PUT /v1/world/capabilities/wear
+- [Open skill contests on Crossly World games, soonest ending first: entry mode (free, sponsored, paid) and prizes.](https://crossly.net/docs/ref-listworldcontests) — GET /v1/world/contests
+- [Set up a skill contest on a game placed in your place: title, game (its instance id), entry { mode, feeCents? }, prizes by place, funder, window, attempts. Paid entry needs the operator to allow it where it runs.](https://crossly.net/docs/ref-createworldcontest) — POST /v1/world/contests
+- [Your contest entries (best score, attempts used, payment state) and prizes (granted, or owed until their gate opens).](https://crossly.net/docs/ref-getworldcontestmine) — GET /v1/world/contests/mine
+- [The standings of a contest now: best score first (or lowest, for a time game), ties to whoever got there first.](https://crossly.net/docs/ref-listworldconteststandings) — GET /v1/world/contests/{id}/standings
+- [Enter a contest. Free and sponsored contests take you in at once; a paid one answers a client secret to pay the entry fee.](https://crossly.net/docs/ref-createworldcontestjoin) — POST /v1/world/contests/{id}/join
+- [Read the fee of a paid entry back from Stripe and settle it (safe to repeat).](https://crossly.net/docs/ref-createworldcontestentrysettlepayment) — POST /v1/world/contests/entries/{id}/settle-payment
+- [The Game Directory: every live, reviewed game package with its players, places, rewards, contests and the piece people place.](https://crossly.net/docs/ref-listworldgames) — GET /v1/world/games
+- [Your game packages, each with its latest version and review state.](https://crossly.net/docs/ref-listworldgamepackages) — GET /v1/world/games/packages
+- [Submit a game package version for review: files as { path, base64 } (game.json, thumb.png, logic/, scene/, audio/, images/). Checked like the CLI, assets quarantined, the entry document dry-run, then reviewed by a person.](https://crossly.net/docs/ref-createworldgamepackage) — POST /v1/world/games/packages
+- [One of your game packages with every version, its review state and decision note.](https://crossly.net/docs/ref-getworldgamepackage) — GET /v1/world/games/packages/{id}
+- [Delete a Classic game: unpublished, then a tombstone restorable for 30 days.](https://crossly.net/docs/ref-deleteworldgamepackage) — DELETE /v1/world/games/packages/{id}
+- [Store sales of one of your game packages, newest first: item, price paid, edition, when. Never who bought. Cursor-paged: pass pagination.nextCursor back as ?cursor=.](https://crossly.net/docs/ref-listworldgamepackagereceipts) — GET /v1/world/games/packages/{id}/receipts
+- [Rewards you won in games: granted, or recorded as unfunded for COSM and CBX (a game prints no value).](https://crossly.net/docs/ref-listworldgamerewards) — GET /v1/world/games/rewards
+- [A fresh game package from a template (table, arena, object; collection is an NFT capability declaration), as { path, base64 } files: the world-kit init, for an agent with no local kit. ?id=my-game&name=My Game.](https://crossly.net/docs/ref-getworldgametemplate) — GET /v1/world/games/templates/{kind}
+- [Validate a game package exactly as a submission is checked (the shared intake report, your version still free) without storing, uploading or queuing anything: world-kit validate for an agent. Same files body as submit.](https://crossly.net/docs/ref-createworldgamepackagecheck) — POST /v1/world/games/packages/check
+- [A live game leaderboard, this week and all time, by its manifest scoring (wins, best points, or best time). Only people who chose to be named show by name. scoring is null for a game that keeps no board.](https://crossly.net/docs/ref-getworldgameleaderboard) — GET /v1/world/games/{id}/leaderboard
+- [Rate a game you played, 1 to 5 stars (rating again replaces it). Only players the runner recorded in that game can rate it.](https://crossly.net/docs/ref-createworldgamerating) — POST /v1/world/games/{id}/rating
+- [Report a game: reason broken | unfair | offensive | scam | other, optional detail. Staff review it; the creator is told the reason, never who.](https://crossly.net/docs/ref-createworldgamereport) — POST /v1/world/games/{id}/report
+- [One live game: its manifest, its store items and which you own.](https://crossly.net/docs/ref-getworldgame) — GET /v1/world/games/{id}
+- [Buy an item or pass from a game store: answers a client secret for the payment; the item is yours once it succeeds.](https://crossly.net/docs/ref-createworldgamestorecheckout) — POST /v1/world/games/{id}/store/{item}/checkout
+- [Restore a deleted Classic game within 30 days (it comes back unpublished).](https://crossly.net/docs/ref-createworldgamepackagerestore) — POST /v1/world/games/packages/{id}/restore
+- [Every version of one of your Classic games: draft, pending, approved, rejected, withdrawn or cancelled, which one is live, its documents and report.](https://crossly.net/docs/ref-getworldgamepackageversion) — GET /v1/world/games/packages/{id}/versions
+- [Send a draft version (uploaded with submit: false) to review: the same static check, sandbox dry run and human review as an upload. Starter seller plan or higher.](https://crossly.net/docs/ref-createworldgamepackageversionsubmit) — POST /v1/world/games/packages/{id}/versions/{semver}/submit
+- [Make an approved version the one every placed copy runs (rollback or roll-forward; running copies restart on it) and list the game again if it was unpublished. Body { version }. Starter seller plan or higher.](https://crossly.net/docs/ref-createworldgamepackagepublish) — POST /v1/world/games/packages/{id}/publish
+- [Take a Classic game off the Game Directory and the Carnival Plaza launcher, its store off sale. Copies people already placed keep running. Needs no plan: a lapsed creator can always take a game down.](https://crossly.net/docs/ref-createworldgamepackageunpublish) — POST /v1/world/games/packages/{id}/unpublish
+- [Play stats for one of your Classic games: 30-day totals, the daily series the launcher ranks on (uniques, sessions, playtime, first-play bounces, D1/D7/D28), its ranking score, test impressions and players right now. ?days=1-90.](https://crossly.net/docs/ref-getworldgamepackagestat) — GET /v1/world/games/packages/{id}/stats
+- [The Carnival Plaza launcher: portals for Classic games, Crossly's own card games and the Commons card tables, each with players right now, your friends inside, its ranking score (published weights, retention-weighted, first-play bounce negative) and where Play goes. Twelve ring slots: friends' pick, new & rising (guaranteed test impressions), then the top, first-party capped at 25%.](https://crossly.net/docs/ref-getworldlauncher) — GET /v1/worlds/launcher
+- [Unblock somebody (by the block id from GET /v1/world/blocks).](https://crossly.net/docs/ref-deleteworldblock) — DELETE /v1/world/blocks/{id}
+- [Who is banned from a place you own (your boutique or home).](https://crossly.net/docs/ref-listworldplacebans) — GET /v1/world/places/{slug}/bans
+- [Lift a ban from a place you own; they can walk in again right away.](https://crossly.net/docs/ref-deleteworldplaceban) — DELETE /v1/world/places/{slug}/bans/{userId}
+- [Your world controls settings (look sensitivity, invert look, stick size, left-handed, camera distance, reduced camera motion, tap-to-walk, haptics) and whether you have seen the controls tutorial.](https://crossly.net/docs/ref-getworldcontrol) — GET /v1/world/controls
+- [Save your world controls settings to the account (any subset of prefs; out-of-range values take the default) and/or mark the controls tutorial seen.](https://crossly.net/docs/ref-updateworldcontrol) — PUT /v1/world/controls
+- [Your trades and each item progress through the authentication gate (verified or failed).](https://crossly.net/docs/ref-listworldtrademine) — GET /v1/world/trades/mine
+- [Your job postings, with their upcoming shifts.](https://crossly.net/docs/ref-listworldstaffpostings) — GET /v1/world/staff/postings
+- [Post a job: a showroom, stall or convention, pay, recurrence and rules.](https://crossly.net/docs/ref-createworldstaffposting) — POST /v1/world/staff/postings
+- [One of your postings, with its shifts.](https://crossly.net/docs/ref-getworldstaffposting) — GET /v1/world/staff/postings/{id}
+- [Replace a posting; its future unstaffed shifts are re-made.](https://crossly.net/docs/ref-updateworldstaffposting) — PUT /v1/world/staff/postings/{id}
+- [Open, pause or close a posting.](https://crossly.net/docs/ref-createworldstaffpostingstatus) — POST /v1/world/staff/postings/{id}/status
+- [Who applied to your postings, with their worker reputation.](https://crossly.net/docs/ref-listworldstaffapplicants) — GET /v1/world/staff/applicants
+- [Accept or decline an application.](https://crossly.net/docs/ref-createworldstaffapplicationdecide) — POST /v1/world/staff/applications/{id}/decide
+- [Your scheduled seats and who is on them.](https://crossly.net/docs/ref-listworldstaffshifts) — GET /v1/world/staff/shifts
+- [Take a worker off a seat that has not started.](https://crossly.net/docs/ref-deleteworldstaffassignment) — DELETE /v1/world/staff/assignments/{id}
+- [Rate the worker of one of your seats.](https://crossly.net/docs/ref-createworldstaffassignmentrateworker) — POST /v1/world/staff/assignments/{id}/rate-worker
+- [Your employer reputation, rated by the people who worked your public jobs.](https://crossly.net/docs/ref-getworldstaffreputation) — GET /v1/world/staff/reputation
+- [The showrooms, stalls and conventions a job can be posted at, and the pay rails that are live.](https://crossly.net/docs/ref-listworldstaffplaces) — GET /v1/world/staff/places
+- [Everyone working for you: your Settings team and public workers, with their seats.](https://crossly.net/docs/ref-listworldstaffpeople) — GET /v1/world/staff/people
+- [Where you work: your seats, applications and your teams’ open jobs.](https://crossly.net/docs/ref-getworldworkmine) — GET /v1/world/work/mine
+- [Apply for a job.](https://crossly.net/docs/ref-createworldworkpostingapply) — POST /v1/world/work/postings/{id}/apply
+- [Rate the employer of a public-job shift you worked: paid on time, job as described, conduct.](https://crossly.net/docs/ref-createworldworkassignmentrateemployer) — POST /v1/world/work/assignments/{id}/rate-employer
+- [What your shifts paid, by rail.](https://crossly.net/docs/ref-getworldworkearning) — GET /v1/world/work/earnings
+- [Your AI attendant and whether your AI key is connected.](https://crossly.net/docs/ref-getworldattendant) — GET /v1/world/attendant
+- [Create or replace your AI attendant (BYOK: switching it on needs your AI key).](https://crossly.net/docs/ref-updateworldattendant) — PUT /v1/world/attendant
+- [Your AI attendant’s usage log.](https://crossly.net/docs/ref-listworldattendantusage) — GET /v1/world/attendant/usage
+- [One test answer from your AI attendant, on your own AI key (409 ai_key_required without one).](https://crossly.net/docs/ref-createworldattendanttestchat) — POST /v1/world/attendant/test-chat
+- [Withdraw a street request you made that has not been founded yet.](https://crossly.net/docs/ref-deletespatialstreetrequest) — DELETE /v1/spatial/streets/requests/{id}
+- [Who may open a shop on a street you own (open, apply or invite).](https://crossly.net/docs/ref-updatespatialstreetowned) — PATCH /v1/spatial/streets/owned/{id}
+- [Street applications and invitations: yours, and those waiting on streets you own.](https://crossly.net/docs/ref-getspatialstreetadmission) — GET /v1/spatial/streets/admissions
+- [Ask to open your shop on a street whose owner reviews applications.](https://crossly.net/docs/ref-createspatialstreetapply) — POST /v1/spatial/streets/{slug}/apply
+- [Invite a shop (by its slug) to open on a street you own.](https://crossly.net/docs/ref-createspatialstreetinvite) — POST /v1/spatial/streets/{slug}/invite
+- [Accept a street admission: an application to a street your store owns, or an invitation to your store shop. Seats the shop.](https://crossly.net/docs/ref-createspatialstreetadmissionaccept) — POST /v1/spatial/streets/admissions/{id}/accept
+- [Decline a street admission: an application to a street your store owns, or an invitation to your store shop.](https://crossly.net/docs/ref-createspatialstreetadmissiondecline) — POST /v1/spatial/streets/admissions/{id}/decline
+- [Take back a street admission your store sent: its shop application, or an invitation from its street.](https://crossly.net/docs/ref-createspatialstreetadmissionwithdraw) — POST /v1/spatial/streets/admissions/{id}/withdraw
+- [Plots on a street offered for lease: weekly rent in CENTS and terms.](https://crossly.net/docs/ref-listspatialstreetleases) — GET /v1/spatial/streets/{slug}/leases
+- [The decor on a street you may dress, and what you can place.](https://crossly.net/docs/ref-getspatialstreetdecor) — GET /v1/spatial/streets/{slug}/decor
+- [Dress a street you own with decor you hold (validated against your inventory).](https://crossly.net/docs/ref-updatespatialstreetdecor) — PUT /v1/spatial/streets/{slug}/decor
+- [Withdraw a lease offer nobody has accepted yet.](https://crossly.net/docs/ref-createspatialpropertyleasewithdraw) — POST /v1/spatial/property/leases/{id}/withdraw
+- [Dress the booth of a stall you booked (decor you hold).](https://crossly.net/docs/ref-updateworldstallbookingbooth) — PUT /v1/world/stalls/bookings/{id}/booth
+- [Where your shop stands, and the district theme your stock fits.](https://crossly.net/docs/ref-getspatialshopneighbourhood) — GET /v1/spatial/shop/neighbourhood
+- [The room catalogue: every space profile (what it holds, how it is sorted, its containers) and the warehouse units.](https://crossly.net/docs/ref-getspatialspace) — GET /v1/spatial/spaces
+- [Tell a room owner you would buy one of their items (once per person per item; they see the count). Moves no money.](https://crossly.net/docs/ref-createworldplaceitemwant) — POST /v1/world/places/{slug}/items/{itemId}/want
+- [Plots and streets for sale or rent in the Worlds Market.](https://crossly.net/docs/ref-listworldmarket) — GET /v1/world/market
+- [One plot or street in the Market: price, renders, neighbours, foot traffic, history.](https://crossly.net/docs/ref-getworldmarket) — GET /v1/world/market/{kind}/{id}
+- [The street's for-sale and for-rent boards.](https://crossly.net/docs/ref-listworldmarketstreetsigns) — GET /v1/world/market/streets/{slug}/signs
+- [Promoted places in Crossly World: boosted showrooms and conventions (Sponsored, labelled "Promoted"), with the token to send when one is opened.](https://crossly.net/docs/ref-listworldpromoted) — GET /v1/world/promoted
+- [Which rails (card, CBX) can pay in the world right now.](https://crossly.net/docs/ref-getworldbillingrail) — GET /v1/world/billing/rails
+- [Buy a plot or a street.](https://crossly.net/docs/ref-createworldmarketbuy) — POST /v1/world/market/{kind}/{id}/buy
+- [Rent a plot offered for lease.](https://crossly.net/docs/ref-createworldmarketplotrent) — POST /v1/world/market/plot/{id}/rent
+- [List a plot for sale or rent, or a street for sale.](https://crossly.net/docs/ref-createworldmarketlisting) — POST /v1/world/market/listings
+- [Withdraw a plot or street from the Market.](https://crossly.net/docs/ref-deleteworldmarketlisting) — DELETE /v1/world/market/listings/{kind}/{id}/{mode}
+- [Plot numbers on the street you are trespassed from.](https://crossly.net/docs/ref-getworldstreettrespassbarrier) — GET /v1/world/streets/{slug}/trespass-barriers
+- [Plots your store owns or rents.](https://crossly.net/docs/ref-listworldpropertyplots) — GET /v1/world/property/plots
+- [One plot of yours: showroom, rental, value, upkeep.](https://crossly.net/docs/ref-getworldpropertyplot) — GET /v1/world/property/plots/{plotId}
+- [Stand one of your showrooms on a plot you own or rent.](https://crossly.net/docs/ref-createworldpropertyplotshowroom) — POST /v1/world/property/plots/{plotId}/showroom
+- [Take the showroom off a plot.](https://crossly.net/docs/ref-deleteworldpropertyplotshowroom) — DELETE /v1/world/property/plots/{plotId}/showroom
+- [A presigned upload for a plot's photo (WebP/PNG/JPEG, up to 4 MB): PUT the image to uploadUrl with the same Content-Type and exact Content-Length, then store publicUrl with PUT .../photo.](https://crossly.net/docs/ref-createworldpropertyplotphotouploadurl) — POST /v1/world/property/plots/{plotId}/photo/upload-url
+- [Store a plot's photo: an image of its frontage you uploaded through POST .../photo/upload-url, a render (buildKey must be the plot's current one) or an in-world capture.](https://crossly.net/docs/ref-updateworldpropertyplotphoto) — PUT /v1/world/property/plots/{plotId}/photo
+- [Plots you rent out.](https://crossly.net/docs/ref-listworldpropertyrentals) — GET /v1/world/property/rentals
+- [One plot you rent out, with its payments.](https://crossly.net/docs/ref-getworldpropertyrental) — GET /v1/world/property/rentals/{leaseId}
+- [Plots you rent.](https://crossly.net/docs/ref-listworldpropertyrenting) — GET /v1/world/property/renting
+- [One plot you rent, with its payments.](https://crossly.net/docs/ref-getworldpropertyrenting) — GET /v1/world/property/renting/{leaseId}
+- [Turn weekly autopay on or off (card leases).](https://crossly.net/docs/ref-updateworldpropertyrenting) — PATCH /v1/world/property/renting/{leaseId}
+- [People your store has banned, owner-wide or from one showroom.](https://crossly.net/docs/ref-listworldpropertytrespassed) — GET /v1/world/property/trespassed
+- [Ban someone owner-wide or from one showroom.](https://crossly.net/docs/ref-createworldpropertytrespassed) — POST /v1/world/property/trespassed
+- [Lift a ban.](https://crossly.net/docs/ref-deleteworldpropertytrespassed) — DELETE /v1/world/property/trespassed/{userId}
+- [A street your store owns: tenants, applications, upkeep, look, fund, and the owning `store`.](https://crossly.net/docs/ref-getworldstreetowned) — GET /v1/world/streets/owned/{id}
+- [Set your store's street theme.](https://crossly.net/docs/ref-updateworldstreetownedtheme) — PUT /v1/world/streets/owned/{id}/theme
+- [Pay your store's street upkeep forward.](https://crossly.net/docs/ref-createworldstreetownedupkeeppay) — POST /v1/world/streets/owned/{id}/upkeep/pay
+- [Your Crossly World at a glance: shop and addresses, property, staff and shifts, conventions, stalls, 30-day visitors and money.](https://crossly.net/docs/ref-getworldmanageoverview) — GET /v1/world/manage/overview
+- [Who came to your world shop over 7, 30 or 90 days: the funnel, attention by day, most-looked and most-wanted items.](https://crossly.net/docs/ref-getworldmanagevisitor) — GET /v1/world/manage/visitors
+- [World money over 7, 30 or 90 days: plot purchases, maintenance, rent, deed sales, staff wages, shifts and stalls, in and out.](https://crossly.net/docs/ref-getworldmanageledger) — GET /v1/world/manage/ledger
+- [Plots offered for lease on every street, cheapest first: address, weekly rent and maintenance in CENTS.](https://crossly.net/docs/ref-listspatialleases) — GET /v1/spatial/leases
+- [Start a party with you as leader (up to 8 members).](https://crossly.net/docs/ref-createworldparty) — POST /v1/world/parties
+- [Invite a friend (userId) to your party.](https://crossly.net/docs/ref-createworldpartyinvite) — POST /v1/world/parties/{id}/invite
+- [Accept a party invite.](https://crossly.net/docs/ref-createworldpartyinviteaccept) — POST /v1/world/parties/invites/{inviteId}/accept
+- [Decline a party invite.](https://crossly.net/docs/ref-createworldpartyinvitedecline) — POST /v1/world/parties/invites/{inviteId}/decline
+- [Leave your party (the lead passes on if you led it).](https://crossly.net/docs/ref-createworldpartyleave) — POST /v1/world/parties/{id}/leave
+- [As leader, remove a member (userId).](https://crossly.net/docs/ref-createworldpartykick) — POST /v1/world/parties/{id}/kick
+- [As leader, pass the lead to a member (userId).](https://crossly.net/docs/ref-createworldpartyleader) — POST /v1/world/parties/{id}/leader
+- [Add a listing (listingId, or its shop slug) to the party wishlist; answers the wishlist.](https://crossly.net/docs/ref-createworldpartywishlist) — POST /v1/world/parties/{id}/wishlist
+- [Take a listing you added off the party wishlist; answers the wishlist.](https://crossly.net/docs/ref-deleteworldpartywishlist) — DELETE /v1/world/parties/{id}/wishlist/{listingId}
+- [Thumb a wishlist listing up or down (null clears your vote); answers the wishlist.](https://crossly.net/docs/ref-createworldpartywishlistvote) — POST /v1/world/parties/{id}/wishlist/{listingId}/vote
+- [Your party chat: the recent lines. 404 when this is not your party.](https://crossly.net/docs/ref-getworldpartychat) — GET /v1/world/parties/{id}/chat
+- [Say something in your party chat (up to 2000 characters).](https://crossly.net/docs/ref-createworldpartychat) — POST /v1/world/parties/{id}/chat
+- [Rearrange a home you co-build (never adding the owner bought pieces).](https://crossly.net/docs/ref-updateworldhomelayoutbyslug) — PUT /v1/world/homes/{slug}/layout
+- [Sign a home guestbook (one short line).](https://crossly.net/docs/ref-createworldhomeguestbook) — POST /v1/world/homes/{slug}/guestbook
+- [As the home owner, hide a guestbook entry.](https://crossly.net/docs/ref-deleteworldhomeguestbook) — DELETE /v1/world/homes/{slug}/guestbook/{id}
+- [Report a guestbook entry to moderation.](https://crossly.net/docs/ref-createworldhomeguestbookreport) — POST /v1/world/homes/{slug}/guestbook/{id}/report
+- [Ask a home owner whether they would sell a piece you saw there (an item or a decor piece).](https://crossly.net/docs/ref-createworldhomeask) — POST /v1/world/homes/{slug}/ask
+- [Pack Break: your open pack of five real market pieces, or a fresh one. No prices until you pick.](https://crossly.net/docs/ref-creategamepackbreak) — POST /v1/games/pack-break
+- [Pick the pull you think is worth the most: every lowest open ask is revealed, and a win earns a fee-back coupon.](https://crossly.net/docs/ref-creategamepackbreakpick) — POST /v1/games/pack-break/{id}/pick
+- [Your fee-back coupons from house-game wins: Bucks paid out of the fee on your next market purchase.](https://crossly.net/docs/ref-listgamecoupons) — GET /v1/games/coupons
+- [Whether you may claim a plot on a neighbourhood street (its top sellers by recent sales), and why not.](https://crossly.net/docs/ref-getworldneighbourhoodclaim) — GET /v1/world/neighbourhoods/{slug}/claim
+- [A street's fund: the CBX property payments on its plots over the last four weeks, and the street events it unlocked.](https://crossly.net/docs/ref-getworldstreetfund) — GET /v1/world/streets/{slug}/fund
+
+---
+
+<sub>Source: [https://crossly.net/docs/ref-world-part-2](https://crossly.net/docs/ref-world-part-2). This repository mirrors the published Crossly docs; corrections are welcome as [issues](https://github.com/crossly-dev/crossly-docs/issues/new/choose).</sub>

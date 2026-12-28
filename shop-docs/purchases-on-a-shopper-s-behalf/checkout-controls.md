@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/shop/docs/checkout-controls](https://crossly.net/shop/docs/checkout-controls)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/shop/docs/llms.txt](https://crossly.net/shop/docs/llms.txt).
+
 Most of the Buyer API cannot spend money. Offers propose a price, cart quotes price a basket, and the person completes checkout on Crossly. One group of endpoints is different: they charge a card the shopper already saved, without the shopper present. This page is about that group, and about the fences around it.
 
 :::hint{style="warning" title="Default to not buying"}

@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/relisting-and-refreshing](https://crossly.net/guides/relisting-and-refreshing)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 Many marketplaces show newer listings higher in search and feeds. An item that's been sitting for 60 days can often sell within days of being relisted, with no price change at all. Relisting means taking the listing down and publishing it again as a new listing, which Crossly can do for you on one marketplace, many marketplaces, or a whole catalogue on a schedule.
 
 ## When relisting helps

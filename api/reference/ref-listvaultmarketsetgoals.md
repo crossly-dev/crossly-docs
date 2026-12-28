@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/vault-markets/set-goals`** — Your set goals: the set, the target a piece must meet, pieces held of the total (from your vault), and the working basket bid.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -16,26 +18,26 @@
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
 | `data` | ListVaultMarketSetGoalsItem[] | yes | The rows. |
+| `data.status` | string | yes | One of: `active` \| `archived` \| `complete`. |
 | `data.id` | string | yes |  |
 | `data.createdAt` | string | yes |  |
-| `data.status` | string | yes |  |
 | `data.category` | string | yes |  |
-| `data.total` | number | yes |  |
 | `data.title` | string | yes |  |
-| `data.completedAt` | string | no |  |
-| `data.href` | string | yes |  |
-| `data.brandSlug` | string | yes |  |
 | `data.target` | object | yes |  |
 | `data.target.text` | string | yes |  |
 | `data.target.condition` | string | no |  |
-| `data.target.gradeMode` | string | yes |  |
+| `data.target.gradeMode` | string | yes | One of: `any` \| `exact` \| `ungraded`. |
 | `data.target.gradeKey` | string | no |  |
-| `data.held` | number | yes |  |
+| `data.completedAt` | string | no |  |
+| `data.total` | number | yes |  |
+| `data.href` | string | yes |  |
+| `data.brandSlug` | string | yes |  |
 | `data.progress` | string | yes |  |
+| `data.held` | number | yes |  |
 | `data.modelSlug` | string | yes |  |
 | `data.basket` | object | no |  |
 | `data.basket.id` | string | yes |  |
-| `data.basket.status` | string | yes |  |
+| `data.basket.status` | string | yes | One of: `completed` \| `cancelled` \| `ended` \| `working`. |
 | `data.basket.budgetCents` | number | yes |  |
 | `data.basket.committedCents` | number | yes |  |
 | `data.basket.spentCents` | number | yes |  |
@@ -56,23 +58,23 @@
 {
   "data": [
     {
+      "status": "active",
       "id": "string",
       "createdAt": "string",
-      "status": "active",
       "category": "string",
-      "total": 0,
       "title": "string",
-      "completedAt": "string",
-      "href": "string",
-      "brandSlug": "string",
       "target": {
         "text": "string",
         "condition": "string",
         "gradeMode": "any",
         "gradeKey": "string"
       },
-      "held": 0,
+      "completedAt": "string",
+      "total": 0,
+      "href": "string",
+      "brandSlug": "string",
       "progress": "string",
+      "held": 0,
       "modelSlug": "string",
       "basket": {
         "id": "string",
@@ -108,6 +110,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -123,6 +127,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -138,6 +144,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -153,6 +161,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -168,6 +178,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -183,6 +195,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

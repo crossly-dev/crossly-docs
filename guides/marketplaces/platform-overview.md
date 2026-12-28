@@ -3,7 +3,9 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/platform-overview](https://crossly.net/guides/platform-overview)**, the always-current version.
 
-Crossly lists to 43 marketplaces. Before you can crosspost to one, you connect your account on it once, in **Settings → Platforms**. This guide explains how connecting works, what each marketplace card shows, and the settings you can set per marketplace. Every marketplace also has its own guide (linked in the table below) with its fields, quirks and troubleshooting.
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
+Crossly lists to 44 marketplaces. Before you can crosspost to one, you connect your account on it once, in **Settings → Platforms**. This guide explains how connecting works, what each marketplace card shows, and the settings you can set per marketplace. Every marketplace also has its own guide (linked in the table below) with its fields, quirks and troubleshooting.
 
 ## Three ways a marketplace connects
 
@@ -21,49 +23,49 @@ Whatever the connection type, the work itself (publishing, edits, delisting, che
 
 | Marketplace | Status | Connects with | Fee estimate |
 | --- | --- | --- | --- |
-| [eBay](https://crossly.net/guides/ebay) | Live | Sign in | 13.25% + $0.30 |
-| [Etsy](https://crossly.net/guides/etsy) | By request | Sign in (or your own app) | 6.5% + $0.20 listing fee |
-| [Shopify](https://crossly.net/guides/shopify) | Live | Sign in | 2.9% + $0.30 |
-| [WooCommerce](https://crossly.net/guides/woocommerce) | Live | One-click or keys | No platform fee |
-| [StockX](https://crossly.net/guides/stockx) | By request | Sign in | About 12% |
-| [TikTok Shop](https://crossly.net/guides/tiktok-shop) | By request | Sign in | About 5% + processing |
-| [Instagram Shop](https://crossly.net/guides/instagram-shop) | By request | Sign in | No platform fee |
-| [Google Shopping](https://crossly.net/guides/google-shopping) | Beta | Sign in with Google | Free listings |
-| [Reverb](https://crossly.net/guides/reverb) | Live | Personal access token | 5% + 2.7% + $0.25 |
-| [Bonanza](https://crossly.net/guides/bonanza) | Live | Sign in | 3.5% + $0.25 |
-| [BigCommerce](https://crossly.net/guides/bigcommerce) | Live | Store API token | No platform fee |
-| [Wix Stores](https://crossly.net/guides/wix) | By request | Sign in | No platform fee |
-| [Discogs](https://crossly.net/guides/discogs) | Live | Sign in or token | 8% |
-| [TCGplayer](https://crossly.net/guides/tcgplayer) | By request | Your own key pair | 10.25% |
-| [Mana Pool](https://crossly.net/guides/manapool) | Live | Email + access token | 5% + 2.9% + $0.30 |
-| [Cardmarket](https://crossly.net/guides/cardmarket) | Live | Four app keys | 5% (euros) |
-| [BrickLink](https://crossly.net/guides/bricklink) | Live | Consumer keys | 3% |
-| [OnBuy](https://crossly.net/guides/onbuy) | Beta | Seller keys | About 9% |
-| [Allegro](https://crossly.net/guides/allegro) | Beta | Sign in | About 11% |
-| [Trade Me](https://crossly.net/guides/trademe) | Beta | Sign in | 7.9% (tapering) |
-| [Kaufland](https://crossly.net/guides/kaufland) | Beta | Seller keys | About 12% |
-| [Brick Owl](https://crossly.net/guides/brickowl) | Live | API key | 2.5% |
-| [Square](https://crossly.net/guides/square) | Live | Access token | 2.9% + $0.30 |
-| [GoDaddy](https://crossly.net/guides/godaddy) | Beta | Store ID + token | About 2.3% + $0.30 |
-| [Squarespace](https://crossly.net/guides/squarespace) | Live | Developer API key | No platform fee |
-| [Amazon](https://crossly.net/guides/amazon) | By request | Sign in | About 15% |
-| [Walmart Marketplace](https://crossly.net/guides/walmart) | By request | Seller Center keys | About 12% |
-| [Poshmark](https://crossly.net/guides/poshmark) | Live | Browser extension | $2.95 under $15, else 20% |
-| [Mercari](https://crossly.net/guides/mercari) | Live | Browser extension | 10% |
-| [Facebook Marketplace](https://crossly.net/guides/facebook) | Live | Browser extension | $0.40 at $8 or less, else 5% |
-| [Depop](https://crossly.net/guides/depop) | Live | Browser extension | 10% |
-| [Grailed](https://crossly.net/guides/grailed) | Live | Browser extension | 9% + processing |
-| [Vinted](https://crossly.net/guides/vinted) | Live | Browser extension | 0% (buyer pays) |
-| [Whatnot](https://crossly.net/guides/whatnot) | Live | Browser extension | 8% |
-| [Vestiaire Collective](https://crossly.net/guides/vestiaire) | Live | Browser extension | About 12% |
-| [OfferUp](https://crossly.net/guides/offerup) | Live | Browser extension | 12.9% (shipped) |
-| [Curtsy](https://crossly.net/guides/curtsy) | Live | Browser extension | 12.5% + $0.50 |
-| [POIZON](https://crossly.net/guides/poizon) | Live | App Key + Secret | About 10% |
-| [Alias (GOAT & Stadium Goods)](https://crossly.net/guides/alias) | Live | Access token | About 12% + $5 |
-| [eBid](https://crossly.net/guides/ebid) | Beta | Sign in | About 3% |
-| CardNexus | Beta | API key | 8% (North America), 5% (Europe) |
-| Lightspeed Retail R-Series (in-store POS) | Beta | Sign in | No per-sale fee |
-| Lightspeed Retail X-Series (in-store POS) | Beta | Personal token + store prefix | No per-sale fee |
+| [eBay](https://crossly.net/guides/ebay) | Connect | Sign in | 13.25% + $0.30 |
+| [Etsy](https://crossly.net/guides/etsy) | Connect with your own app | Your own Etsy app | 6.5% + $0.20 listing fee |
+| [Shopify](https://crossly.net/guides/shopify) | Connect | Sign in | 2.9% + $0.30 |
+| [WooCommerce](https://crossly.net/guides/woocommerce) | Connect | One-click or keys | No platform fee |
+| [StockX](https://crossly.net/guides/stockx) | Connect with your own app | Your own StockX app | About 12% |
+| [TikTok Shop](https://crossly.net/guides/tiktok-shop) | Connect with your own app | Your own Partner Center app | About 5% + processing |
+| [Instagram Shop](https://crossly.net/guides/instagram-shop) | Connect with your own app | Your own Meta app | No platform fee |
+| [Google Shopping](https://crossly.net/guides/google-shopping) | Connect with your own app (Beta) | Your own Google Cloud app | Free listings |
+| [Reverb](https://crossly.net/guides/reverb) | Connect | Personal access token | 5% + 2.7% + $0.25 |
+| [Bonanza](https://crossly.net/guides/bonanza) | Connect | Sign in | 3.5% + $0.25 |
+| [BigCommerce](https://crossly.net/guides/bigcommerce) | Connect | Store API token | No platform fee |
+| [Wix Stores](https://crossly.net/guides/wix) | Connect | Sign in | No platform fee |
+| [Discogs](https://crossly.net/guides/discogs) | Connect | Sign in or token | 8% |
+| [TCGplayer](https://crossly.net/guides/tcgplayer) | Connect with your own app | Your own key pair | 10.25% |
+| [Mana Pool](https://crossly.net/guides/manapool) | Connect | Email + access token | 5% + 2.9% + $0.30 |
+| [Cardmarket](https://crossly.net/guides/cardmarket) | Connect | Four app keys | 5% (euros) |
+| [BrickLink](https://crossly.net/guides/bricklink) | Connect | Consumer keys | 3% |
+| [OnBuy](https://crossly.net/guides/onbuy) | Connect (Beta) | Seller keys | About 9% |
+| [Allegro](https://crossly.net/guides/allegro) | Connect with your own app (Beta) | Your own Allegro app | About 11% |
+| [Trade Me](https://crossly.net/guides/trademe) | Connect with your own app (Beta) | Your own Trade Me app | 7.9% (tapering) |
+| [Kaufland](https://crossly.net/guides/kaufland) | Connect (Beta) | Seller keys | About 12% |
+| [Brick Owl](https://crossly.net/guides/brickowl) | Connect | API key | 2.5% |
+| [Square](https://crossly.net/guides/square) | Connect | Access token | 2.9% + $0.30 |
+| [GoDaddy](https://crossly.net/guides/godaddy) | Connect (Beta) | Store ID + token | About 2.3% + $0.30 |
+| [Squarespace](https://crossly.net/guides/squarespace) | Connect | Developer API key | No platform fee |
+| [Amazon](https://crossly.net/guides/amazon) | Connect with your own app | Your own SP-API app | About 15% |
+| [Walmart Marketplace](https://crossly.net/guides/walmart) | Connect with your own app | Seller Center keys | About 12% |
+| [Poshmark](https://crossly.net/guides/poshmark) | Connect | Browser extension | $2.95 under $15, else 20% |
+| [Mercari](https://crossly.net/guides/mercari) | Connect | Browser extension | 10% |
+| [Facebook Marketplace](https://crossly.net/guides/facebook) | Connect | Browser extension | $0.40 at $8 or less, else 5% |
+| [Depop](https://crossly.net/guides/depop) | Connect | Browser extension | 10% |
+| [Grailed](https://crossly.net/guides/grailed) | Connect | Browser extension | 9% + processing |
+| [Vinted](https://crossly.net/guides/vinted) | Connect | Browser extension | 0% (buyer pays) |
+| [Whatnot](https://crossly.net/guides/whatnot) | Connect | Browser extension | 8% |
+| [Vestiaire Collective](https://crossly.net/guides/vestiaire) | Connect | Browser extension | About 12% |
+| [OfferUp](https://crossly.net/guides/offerup) | Connect | Browser extension | 12.9% (shipped) |
+| [Curtsy](https://crossly.net/guides/curtsy) | Coming soon | Browser extension | 12.5% + $0.50 |
+| [POIZON](https://crossly.net/guides/poizon) | Connect | App Key + Secret | About 10% |
+| [Alias (GOAT & Stadium Goods)](https://crossly.net/guides/alias) | Connect | Access token | About 12% + $5 |
+| [eBid](https://crossly.net/guides/ebid) | Connect with your own app (Beta) | Your own eBid app | About 3% |
+| CardNexus | Connect (Beta) | API key | 8% (North America), 5% (Europe) |
+| Lightspeed Retail R-Series (in-store POS) | Connect with your own app (Beta) | Your own Lightspeed API client | No per-sale fee |
+| Lightspeed Retail X-Series (in-store POS) | Connect (Beta) | Personal token + store prefix | No per-sale fee |
 
 Lightspeed registers connect your shop's point of sale, so in-store sales and stock stay in step with your online channels. See [Store sync](https://crossly.net/guides/store-sync).
 
@@ -73,22 +75,32 @@ Crossly's own marketplace, Crossly Shop, is turned on separately from the card a
 
 ## What the statuses mean
 
-- **Live**: connect any time.
-- **Beta**: connect any time. The integration is newer, so check your first listings and orders on the marketplace itself.
-- **By request**: the card shows **Request** instead of Connect, usually because the marketplace is still reviewing Crossly's app. Click **Request**, then **Request access**; the team gets back to you within one business day. For **Etsy** there's also **Use my own app**: register an app on Etsy for your own shop, paste its **App ID / client ID** and **App secret**, then click **Connect** (see [Etsy](https://crossly.net/guides/etsy)). Remove them later from the same dialog; anything connected through that app is disconnected. The **Use my own app** link also appears on TikTok Shop, Instagram Shop, Wix Stores and Amazon, but it doesn't open access there at the moment: use **Request**, and click **Connect** once the card offers it.
-- **Coming soon**: shown but not connectable yet.
+Every marketplace card is in exactly one of three states:
+
+- **Connect**: Crossly's own app or key is approved, or it is a browser-connected marketplace. Click **Connect**.
+- **Connect with your own app**: the marketplace needs a developer app Crossly isn't approved for yet (StockX, TikTok Shop, Instagram Shop, Etsy, TCGplayer, Amazon, Walmart, Google Shopping, Allegro, Trade Me, eBid, Lightspeed R-Series). Click **Connect with your own app**, enter your own app's details (or your own seller keys, for TCGplayer and Walmart) and connect with the full integration on your app. Secrets are stored encrypted and never shown again. Remove the app later from **Your own app** on the card; anything connected through it is disconnected. When Crossly's app is approved, the card switches to a plain **Connect**.
+- **Coming soon**: Crossly can't connect this marketplace yet, so the card has no connect button. Only Curtsy is coming soon today.
+
+A small chip on a card marks what is still settling: **Beta** (connects today; check your first listings and orders on the marketplace itself) or a note such as **Listing paused**, **Orders soon**, **Messages soon** or **Labels soon** when one action the marketplace offers isn't wired in Crossly yet (Instagram Shop orders and messages, TikTok Shop and Wix buyer messages, Amazon label buying). Hover or tap the chip for what works today. The chip disappears as soon as that action is wired.
 
 ## The Platforms page
 
-**Settings → Platforms** lists every marketplace as a card. Connected marketplaces sort to the top, then eBay, then the browser-connected marketplaces, then the other live ones, then By request.
+**Settings → Platforms** has, in order: **Marketplaces**, **Seller wallets**, **RSS / product feeds**, **Email connections**, and **Connect a device** at the bottom.
 
-Each card shows its status (**Connected**, the number of accounts, **Disconnected**, **By request** or **Coming soon**) and one chip per connected account. On each chip:
+Every marketplace card has the same shape: the marketplace's black-and-white logo, its name and chips, one row per connected account (handle, slot, last sync and a status dot), and one action. Connected marketplaces sort to the top, then eBay, then the browser-connected marketplaces, then the other ones you can connect, then **Connect with your own app**, then **Coming soon**.
 
-- **The cog** opens that account's settings (see below).
-- **The star** makes it the **default account** for new listings when you have several.
-- **Remove** disconnects it. A disconnected browser-connected account stays visible with **Reconnect**, so you can sign it back in on the same slot instead of creating a new one.
+Each account row has the same menu:
 
-Below the cards you'll find **Extension health** (whether each browser-connected account still works, not just whether it's set up), [Product feeds](https://crossly.net/guides/product-feeds), [Store sync](https://crossly.net/guides/store-sync), and your email connections for sale-email detection.
+- **Settings** opens that account's settings (see below).
+- **Make default** makes it the **default account** for new listings when you have several.
+- **Reconnect** signs it back in; a disconnected account stays visible so you can reconnect the same slot instead of creating a new one.
+- **Remove** disconnects it.
+
+Where a marketplace takes more than one account, the card has one **Add account** button.
+
+A browser-connected card shows a one-line status when an account needs you, with **Fix** for the detail.
+
+Below the marketplaces you'll find your seller wallets, [Product feeds](https://crossly.net/guides/product-feeds), [Store sync](https://crossly.net/guides/store-sync), and your email connections for sale-email detection.
 
 ### After you connect: importing history
 

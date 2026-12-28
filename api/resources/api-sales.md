@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/docs/api-sales](https://crossly.net/docs/api-sales)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 A `sale` is the moment-of-sale snapshot: the price, the platform fee, the cost-of-goods, the net profit, and how Crossly detected it. Unlike orders, sales are **read-only** — they're an append-only log used by analytics, the Schedule C export, and the [sale cascade](https://crossly.net/guides/sale-detection).
 
 One sale ↔ one order ↔ one decrement of `inventoryItems.quantityAvailable`. The DB transaction that inserts a sale also creates the matching order and updates inventory atomically — see [sale detection](https://crossly.net/guides/sale-detection) for the full cascade.
@@ -17,6 +19,7 @@ Required scope: `sales:read`.
 | `userId` | UUID | Read-only. |
 | `inventoryItemId` | UUID \| null | The inventory row that sold. |
 | `listingId` | UUID \| null | The listing this sale originated from. |
+| `clientReferenceId` | string \| null | **Your** id for that listing ([`clientReferenceId`](https://crossly.net/docs/api-listings#your-own-item-id-clientreferenceid)). `null` when you gave none. |
 | `platformListingId` | UUID \| null | The specific platform-listing row. |
 | `orderId` | UUID \| null | The matching `orders` row (populated in 99% of cases — null only if a `sales` row exists without a corresponding order, which is rare and usually a sync artifact). |
 | `platform` | string | `poshmark`, `mercari`, `ebay`, `etsy`, etc. |
@@ -38,6 +41,7 @@ GET /api/v1/sales?page=1&limit=50
 
 | Param | Notes |
 | --- | --- |
+| `clientReferenceId` | Only sales of the listing carrying **your** id. |
 | `page`, `limit` | See [Pagination](https://crossly.net/docs/api-pagination). Server doesn't yet filter by platform or date at this endpoint — use the analytics endpoints for aggregates, or filter client-side. |
 
 ```bash

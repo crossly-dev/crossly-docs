@@ -7,6 +7,14 @@
 
 **`GET https://crossly.net/api/v1/world/provenance`** — Provenance trails: where in Crossly World your purchases were found, newest first (optionally ?listingIds=a,b -- platform listing ids). data: [{ platformListingId, slug (the listing public slug), kind (room | window | stall | space | drop | auction | worn | agent), place (its name, or null when gone), at, line -- e.g. "Found at The Sneaker Vault, Oct 2026" }]. Yours only.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
+### Parameters
+
+| Name | In | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| `listingIds` | query | string | no |  |
+
 ### Responses
 
 **200** — OK
@@ -18,7 +26,7 @@
 | `data` | ListWorldProvenanceItem[] | yes | The rows. |
 | `data.platformListingId` | string | yes |  |
 | `data.slug` | string | no | The listing's public slug (what an order line carries), or null. |
-| `data.kind` | string | yes |  |
+| `data.kind` | string | yes | One of: `window` \| `auction` \| `room` \| `drop` \| `agent` \| `stall` \| `worn` \| `space`. |
 | `data.place` | string | no | The place's name, resolved (null when it is gone). |
 | `data.at` | string | yes | When it was bought (ISO). |
 | `data.line` | string | yes |  |
@@ -36,7 +44,7 @@
     {
       "platformListingId": "string",
       "slug": "string",
-      "kind": "auction",
+      "kind": "window",
       "place": "string",
       "at": "string",
       "line": "string"
@@ -62,6 +70,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -77,6 +87,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -92,6 +104,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -107,6 +121,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -122,6 +138,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -137,6 +155,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

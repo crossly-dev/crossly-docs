@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/shop/help/buyer-protection](https://crossly.net/shop/help/buyer-protection)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/shop/help/llms.txt](https://crossly.net/shop/help/llms.txt).
+
 Every order paid through Crossly checkout comes with **Crossly buyer protection**: if it doesn't arrive, or isn't as described, you get your money back. There's nothing to buy or switch on.
 
 ## What's covered

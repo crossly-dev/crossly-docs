@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/billing-and-plans](https://crossly.net/guides/billing-and-plans)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 Crossly has five plans: **Free**, **Starter**, **Pro**, **Business** and **Scale**. They differ in how much you can add and crosspost each month, how many automation rules you can run, and how many accounts you can connect on each marketplace. Manage your plan in **Settings → Billing**.
 
 ## What each plan includes
@@ -97,7 +99,7 @@ If you've earned CBX (Crossly's cashback rewards), **Pay your next invoice in CB
 
 ## Referral credit
 
-**Settings → Refer** has **Your Referral Code**. Share it (**Copy Code** or **Copy Link**); when someone signs up with it you earn **$5.00 in subscription credits**. Credits stack and come off your next Crossly subscription invoice automatically. They aren't a discount at a shop checkout and are never paid out as cash, and the friend who signs up doesn't get a credit. The page shows your **Credit Balance**, **Successful Referrals**, **Total Credits Earned** and **Referral History**.
+**Settings → Refer** has your referral code. Share it (**Copy code**, **Copy link** or **Share invite**); when someone signs up with it you earn **20% of what they pay for their Crossly plan in their first 3 months**, as subscription credit (each payment's share is added 7 days after they pay). Credits stack and come off your next Crossly subscription invoice automatically. They aren't a discount at a shop checkout and are never paid out as cash, and the friend who signs up doesn't get a credit. The page shows your **Credit balance** and **Referral history**; sign-up counts and credit earned over time are in **Analytics → Programs → Referrals**.
 
 ## Team members and billing
 

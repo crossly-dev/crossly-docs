@@ -7,6 +7,34 @@
 
 **`POST https://crossly.net/api/v1/vault-markets/grade-to-vault`** — Start Grade to Vault on one item (`source` inventory or vault_unit). With `runId` the grading slot is booked at once (free; your saved card is charged only if the run locks). Nothing is listed until you confirm a price after the grade.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
+### Request body (`application/json`)
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `source` | string | yes | One of: `inventory` \| `vault_unit`. |
+| `inventoryItemId` | string | no |  |
+| `vaultItemId` | string | no |  |
+| `runId` | string | no |  |
+| `declaredValueCents` | number | no | What it is worth, for the grader's tier limit and insurance (a raw vault unit defaults to its mark). |
+| `targetPriceCents` | number | no | The price in mind. Shown again after the grade; never placed without a confirmation. |
+| `prescreen` | boolean | no |  |
+| `missMode` | string | no | One of: `release` \| `roll_over`. |
+
+```json
+{
+  "source": "inventory",
+  "inventoryItemId": "string",
+  "vaultItemId": "string",
+  "runId": "string",
+  "declaredValueCents": 0,
+  "targetPriceCents": 0,
+  "prescreen": true,
+  "missMode": "release"
+}
+```
+
 ### Responses
 
 **200** — OK
@@ -16,10 +44,10 @@
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
 | `id` | string | yes |  |
-| `source` | string | yes |  |
-| `step` | string | yes |  |
+| `source` | string | yes | One of: `inventory` \| `vault_unit`. |
+| `step` | string | yes | One of: `grading` \| `listed` \| `ended` \| `picked` \| `in_vault`. |
 | `stepLabel` | string | yes |  |
-| `nextAction` | string | yes |  |
+| `nextAction` | string | yes | One of: `none` \| `book` \| `ship_to_hub` \| `wait_for_grade` \| `confirm_price`. |
 | `title` | string | no |  |
 | `imageUrl` | string | no |  |
 | `inventoryItemId` | string | no |  |
@@ -147,6 +175,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -162,6 +192,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -177,6 +209,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -192,6 +226,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -207,6 +243,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -222,6 +260,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -234,7 +274,9 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
 
 ```curl
 curl -X POST "https://crossly.net/api/v1/vault-markets/grade-to-vault" \
-  -H "Authorization: Bearer $CROSSLY_API_KEY"
+  -H "Authorization: Bearer $CROSSLY_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"source":"inventory","inventoryItemId":"string","vaultItemId":"string","runId":"string","declaredValueCents":0,"targetPriceCents":0,"prescreen":true,"missMode":"release"}'
 ```
 
 **TypeScript**
@@ -244,7 +286,9 @@ const res = await fetch('https://crossly.net/api/v1/vault-markets/grade-to-vault
   method: 'POST',
   headers: {
     'Authorization': 'Bearer $CROSSLY_API_KEY',
+    'Content-Type': 'application/json',
   },
+  body: JSON.stringify({"source":"inventory","inventoryItemId":"string","vaultItemId":"string","runId":"string","declaredValueCents":0,"targetPriceCents":0,"prescreen":true,"missMode":"release"}),
 });
 const data = await res.json();
 ```
@@ -259,7 +303,9 @@ res = requests.request(
     "https://crossly.net/api/v1/vault-markets/grade-to-vault",
     headers={
     "Authorization": "Bearer $CROSSLY_API_KEY",
+    "Content-Type": "application/json",
     },
+    json={"source": "inventory", "inventoryItemId": "string", "vaultItemId": "string", "runId": "string", "declaredValueCents": 0, "targetPriceCents": 0, "prescreen": True, "missMode": "release"},
 )
 data = res.json()
 ```
@@ -273,11 +319,13 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"strings"
 )
 
 func main() {
-	req, _ := http.NewRequest("POST", "https://crossly.net/api/v1/vault-markets/grade-to-vault", nil)
+	req, _ := http.NewRequest("POST", "https://crossly.net/api/v1/vault-markets/grade-to-vault", strings.NewReader(`{"source":"inventory","inventoryItemId":"string","vaultItemId":"string","runId":"string","declaredValueCents":0,"targetPriceCents":0,"prescreen":true,"missMode":"release"}`))
 	req.Header.Set("Authorization", "Bearer $CROSSLY_API_KEY")
+	req.Header.Set("Content-Type", "application/json")
 	res, _ := http.DefaultClient.Do(req)
 	defer res.Body.Close()
 	body, _ := io.ReadAll(res.Body)
@@ -293,7 +341,8 @@ $ch = curl_init();
 curl_setopt($ch, CURLOPT_URL, 'https://crossly.net/api/v1/vault-markets/grade-to-vault');
 curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'POST');
 curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-curl_setopt($ch, CURLOPT_HTTPHEADER, ['Authorization: Bearer $CROSSLY_API_KEY']);
+curl_setopt($ch, CURLOPT_HTTPHEADER, ['Authorization: Bearer $CROSSLY_API_KEY', 'Content-Type: application/json']);
+curl_setopt($ch, CURLOPT_POSTFIELDS, '{"source":"inventory","inventoryItemId":"string","vaultItemId":"string","runId":"string","declaredValueCents":0,"targetPriceCents":0,"prescreen":true,"missMode":"release"}');
 $response = curl_exec($ch);
 curl_close($ch);
 echo $response;
@@ -308,6 +357,8 @@ require 'uri'
 uri = URI('https://crossly.net/api/v1/vault-markets/grade-to-vault')
 req = Net::HTTP::Post.new(uri)
 req['Authorization'] = 'Bearer $CROSSLY_API_KEY'
+req['Content-Type'] = 'application/json'
+req.body = '{"source":"inventory","inventoryItemId":"string","vaultItemId":"string","runId":"string","declaredValueCents":0,"targetPriceCents":0,"prescreen":true,"missMode":"release"}'
 res = Net::HTTP.start(uri.hostname, uri.port, use_ssl: uri.scheme == 'https') do |http|
   http.request(req)
 end
@@ -325,7 +376,8 @@ HttpClient client = HttpClient.newHttpClient();
 HttpRequest request = HttpRequest.newBuilder()
     .uri(URI.create("https://crossly.net/api/v1/vault-markets/grade-to-vault"))
     .header("Authorization", "Bearer $CROSSLY_API_KEY")
-    .method("POST", BodyPublishers.noBody())
+    .header("Content-Type", "application/json")
+    .method("POST", BodyPublishers.ofString("{\"source\":\"inventory\",\"inventoryItemId\":\"string\",\"vaultItemId\":\"string\",\"runId\":\"string\",\"declaredValueCents\":0,\"targetPriceCents\":0,\"prescreen\":true,\"missMode\":\"release\"}"))
     .build();
 HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
 System.out.println(response.body());

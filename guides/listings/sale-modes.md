@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/sale-modes](https://crossly.net/guides/sale-modes)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 Most listings are simply fixed price. But Crossly also supports auctions, declining-price Dutch auctions, pre-orders, best offers, local pickup, bundles and multi-option (variation) listings. Each only works on the marketplaces that support it, and Crossly switches off the marketplaces that don't so you can't publish something a marketplace would reject.
 
 You choose the mode under **Sale mode** near the top of the Crosslister form: "How this listing sells. Non-conforming platforms will be disabled if you pick an auction mode."

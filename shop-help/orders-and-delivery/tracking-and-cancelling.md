@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/shop/help/tracking-and-cancelling](https://crossly.net/shop/help/tracking-and-cancelling)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/shop/help/llms.txt](https://crossly.net/shop/help/llms.txt).
+
 Every purchase appears in **[Orders](https://crossly.net/shop/orders)**. Filter by **All**, **Not shipped**, **On the way**, **Delivered** or **Returns & problems**, then open an order for details.
 
 ## Order statuses

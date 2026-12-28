@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/shop/help/open-a-case](https://crossly.net/shop/help/open-a-case)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/shop/help/llms.txt](https://crossly.net/shop/help/llms.txt).
+
 If something you bought arrived damaged, isn't what the listing described, is the wrong item, or doesn't seem authentic, open a case. Cases are covered by buyer protection whatever the seller's return policy says.
 
 ## Open a case

@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/browser-extension](https://crossly.net/guides/browser-extension)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 Some marketplaces, including Poshmark, Mercari, Depop, Vinted, Grailed, Whatnot, Vestiaire Collective, Facebook Marketplace, OfferUp and Curtsy, don't offer sellers an official way to connect other apps. Crossly works with them using your own signed-in session. The browser extension is how that session gets from your browser to Crossly.
 
 Once a marketplace is connected, Crossly does the work on its own servers: publishing, editing, delisting, syncing orders, messages and offers. **No marketplace tab needs to stay open, and your computer doesn't need to be on.** The extension's job is small. It hands over your login when you connect, and passes along fresh sessions when the marketplace renews them.
@@ -142,7 +144,7 @@ It also shows whether the extension is reporting in (**Extension active**, or **
 
 The extension has its own Crossly session, the same kind your browser gets when you sign in. Click **Sign in to Crossly** in its popup, or sign in on crossly.net with the extension installed and it signs itself in as you. It never sees your password.
 
-That session is listed under **Settings → Security → Active sessions**. Sign it out there if you've lost a computer that had the extension installed, or click **Sign out** in the popup. Signing out of crossly.net in the same browser signs the extension out too.
+That session is listed under **Settings → Security → Sessions**. Sign it out there if you've lost a computer that had the extension installed, or click **Sign out** in the popup. Signing out of crossly.net in the same browser signs the extension out too.
 
 Updating from version 1.5 or earlier? Sign in once from the popup after the update: the old extension token no longer works.
 

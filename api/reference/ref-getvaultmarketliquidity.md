@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/vault-markets/liquidity/{bookKey}`** — The liquidity score (0-100) of a book key and every component behind it: trades in 30/90 days, distinct counterparties, median days between trades, time-weighted quoted spread, two-sided share and depth within 5% (hourly book snapshots), Amihud and Roll. Each component is a percentile within the category. No score under the data threshold.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Parameters
 
 | Name | In | Type | Required | Description |
@@ -26,15 +28,15 @@
 | `insufficient` | boolean | yes |  |
 | `reason` | string | no |  |
 | `score` | number | no |  |
-| `bucket` | string | no |  |
-| `peerGroup` | string | yes | 'category' when ranked within the key's category, 'all' when against every key. |
+| `bucket` | string | no | One of: `high` \| `mid` \| `low`. |
+| `peerGroup` | string | yes | 'category' when ranked within the key's category, 'all' when against every key. One of: `all` \| `category`. |
 | `peers` | number | yes |  |
 | `components` | GetVaultMarketLiquidityResponseComponents[] | yes |  |
-| `components.name` | string | yes |  |
+| `components.name` | string | yes | One of: `trades30d` \| `trades90d` \| `counterparties90d` \| `medianGapDays` \| `spreadBps` \| `twoSidedShare` \| `depthCents` \| `amihud` \| `rollBps`. |
 | `components.value` | number | no |  |
 | `components.percentile` | number | no |  |
 | `components.weight` | number | yes |  |
-| `components.better` | string | yes |  |
+| `components.better` | string | yes | One of: `high` \| `low`. |
 | `twoSidedHours` | number | yes |  |
 | `methodVersion` | number | yes |  |
 | `bookKey` | string | yes |  |
@@ -48,8 +50,8 @@
   "insufficient": true,
   "reason": "string",
   "score": 0,
-  "bucket": "mid",
-  "peerGroup": "category",
+  "bucket": "high",
+  "peerGroup": "all",
   "peers": 0,
   "components": [
     {
@@ -57,7 +59,7 @@
       "value": 0,
       "percentile": 0,
       "weight": 0,
-      "better": "low"
+      "better": "high"
     }
   ],
   "twoSidedHours": 0,
@@ -77,6 +79,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -92,6 +96,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -107,6 +113,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -122,6 +130,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -137,6 +147,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -152,6 +164,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

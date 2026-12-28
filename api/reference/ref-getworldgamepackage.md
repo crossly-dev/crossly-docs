@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/world/games/packages/{id}`** — One of your game packages with every version, its review state and decision note.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Parameters
 
 | Name | In | Type | Required | Description |
@@ -33,12 +35,13 @@
 | `data.stats.returning` | number | yes |  |
 | `data.stats.retention` | number | no |  |
 | `data.stats.reports` | object | yes |  |
-| `data.stats.stars` | object | yes |  |
+| `data.stats.stars` | object | yes | 1172 ratings: average stars (null before the first) and how many. |
 | `data.id` | string | yes |  |
 | `data.slug` | string | yes |  |
 | `data.name` | string | yes |  |
 | `data.designId` | string | yes |  |
 | `data.createdAt` | string | yes |  |
+| `data.updatedAt` | string | yes |  |
 | `data.unpublishedAt` | string | no |  |
 | `data.versions` | GetWorldGamePackageResponseDataVersions[] | yes |  |
 | `data.versions.id` | string | yes |  |
@@ -85,6 +88,7 @@
     "name": "string",
     "designId": "string",
     "createdAt": "2024-01-01T00:00:00Z",
+    "updatedAt": "2024-01-01T00:00:00Z",
     "unpublishedAt": "2024-01-01T00:00:00Z",
     "versions": [
       {
@@ -109,6 +113,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -124,6 +130,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -139,6 +147,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -154,6 +164,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -169,6 +181,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -184,6 +198,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

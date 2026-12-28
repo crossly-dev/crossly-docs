@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/vault-markets/report`** — The quarterly Crossly Vault Report (`quarter` like 2026-q3; default the latest): index levels, top movers, most-lent markets, grade premiums. Book data only.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -41,7 +43,7 @@
 | `risers.fromCents` | number | no |  |
 | `risers.toCents` | number | no |  |
 | `risers.trades` | number | yes |  |
-| `risers.quality` | string | yes |  |
+| `risers.quality` | string | yes | One of: `none` \| `C` \| `A` \| `B`. |
 | `risers.moveBps` | number | yes |  |
 | `risers.name` | string | no |  |
 | `risers.label` | string | no |  |
@@ -51,7 +53,7 @@
 | `fallers.fromCents` | number | no |  |
 | `fallers.toCents` | number | no |  |
 | `fallers.trades` | number | yes |  |
-| `fallers.quality` | string | yes |  |
+| `fallers.quality` | string | yes | One of: `none` \| `C` \| `A` \| `B`. |
 | `fallers.moveBps` | number | yes |  |
 | `fallers.name` | string | no |  |
 | `fallers.label` | string | no |  |
@@ -81,7 +83,7 @@
 | `printable.sections.heading` | string | yes |  |
 | `printable.sections.lines` | string[] | yes |  |
 | `printable.notes` | string[] | yes | Closing paragraphs, small and grey. |
-| `printable.paper` | string | yes |  |
+| `printable.paper` | string | yes | One of: `letter` \| `a4`. |
 | `printable.table` | object | no |  |
 | `printable.table.columns` | string[] | yes |  |
 | `printable.table.rows` | string[][] | yes |  |
@@ -225,6 +227,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -240,6 +244,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -255,6 +261,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -270,6 +278,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -285,6 +295,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -300,6 +312,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

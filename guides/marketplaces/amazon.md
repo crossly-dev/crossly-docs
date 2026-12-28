@@ -3,16 +3,18 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/amazon](https://crossly.net/guides/amazon)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 Amazon is the biggest marketplace there is, and also the strictest: products live on catalog pages identified by an **ASIN**, every category has a **product type** with required attributes, and some categories need approval before you can sell.
 
-Amazon connects through Amazon's Selling Partner API. It is **by request** in Crossly. Amazon's developer approval is long, so access is opened account by account: request it and the team switches it on for you.
+Amazon connects through Amazon's Selling Partner API. Amazon's developer approval is long and Crossly's own SP-API app is not approved yet, so the card shows **Connect with your own app**: you connect through an SP-API app registered to you and get the full integration on it.
 
 ## At a glance
 
 |  | Amazon in Crossly |
 | --- | --- |
-| How it connects | Sign in with Amazon (official authorization) through Crossly's app |
-| Status | By request |
+| How it connects | Your own SP-API app (LWA client id and secret), then Seller Central's sign-in |
+| Status | Connect with your own app |
 | Listings | Create (new page or match an ASIN), edit, end |
 | Sale detection | Crossly checks Amazon for new orders about every 5 minutes |
 | Orders | Merchant-fulfilled: add tracking, cancel unshipped orders, refund |
@@ -21,12 +23,11 @@ Amazon connects through Amazon's Selling Partner API. It is **by request** in Cr
 
 ## Connect Amazon
 
-- **Request**: click **Request** on the Amazon card in **Settings → Platforms**, then **Request access**. The team replies within one business day.
-- **Once it's switched on**: the card shows **Connect**. Click it, sign in to Seller Central and approve Crossly, and you're returned to **Settings → Platforms** with Amazon connected.
+1. Register as your own SP-API developer in Seller Central's Developer Console (Amazon reviews this, typically weeks) and add the **redirect URI** shown in Crossly's dialog to the app's OAuth Redirect URIs.
+2. On the Amazon card in **Settings → Platforms**, click **Connect with your own app** and paste the app's **LWA client id** and **client secret**.
+3. Click **Save and connect**, sign in to Seller Central and approve, and you're returned to **Settings → Platforms** with Amazon connected.
 
-:::hint{style="info" title="About Use my own app"}
-The Amazon card also offers **Use my own app**, for sellers registered as their own SP-API developer. Connecting Amazon through your own app isn't supported at the moment: the credentials save, but **Connect** won't complete. Request access instead.
-:::
+When Crossly's own SP-API app is approved, the card switches to a plain **Connect**.
 
 ## Listing on Amazon
 

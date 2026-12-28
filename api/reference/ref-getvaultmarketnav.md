@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/vault-markets/nav`** — Mark NAV, bid NAV (the resting bids) and liquidation NAV (the bids at 20% of ADV for 10 days), holding by holding, each with its ASC 820 level, mark quality and source, and your administrator's price when uploaded.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -17,7 +19,7 @@
 | --- | --- | --- | --- |
 | `account` | object | yes |  |
 | `account.accountId` | string | yes |  |
-| `account.kind` | string | yes |  |
+| `account.kind` | string | yes | One of: `individual` \| `subaccount`. |
 | `account.label` | string | yes |  |
 | `account.subaccountId` | string | no |  |
 | `account.entityId` | string | no |  |
@@ -49,7 +51,7 @@
 | `holdings.insuredValueCents` | number | no |  |
 | `holdings.mark` | object | yes |  |
 | `holdings.mark.cents` | number | no |  |
-| `holdings.mark.quality` | string | yes |  |
+| `holdings.mark.quality` | string | yes | One of: `none` \| `C` \| `A` \| `B`. |
 | `holdings.mark.source` | string | yes |  |
 | `holdings.mark.trades` | number | yes |  |
 | `holdings.mark.day` | string | no |  |
@@ -77,7 +79,7 @@
 | `options.positions` | GetVaultMarketNavResponseOptionsPositions[] | yes |  |
 | `options.positions.symbol` | string | yes |  |
 | `options.positions.underlying` | string | yes |  |
-| `options.positions.venue` | string | yes |  |
+| `options.positions.venue` | string | yes | One of: `self` \| `partner`. |
 | `options.positions.qtyMilli` | number | yes |  |
 | `options.positions.markCents` | number | no |  |
 | `options.positions.valueCents` | number | no |  |
@@ -189,6 +191,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -204,6 +208,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -219,6 +225,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -234,6 +242,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -249,6 +259,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -264,6 +276,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

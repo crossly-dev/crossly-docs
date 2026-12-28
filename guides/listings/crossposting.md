@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/crossposting](https://crossly.net/guides/crossposting)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 Crossposting is publishing one listing to several marketplaces at once. You fill the shared details once in the Crosslister form ([Creating listings](https://crossly.net/guides/creating-listings)); Crossly then shapes them for each marketplace (its category, its size list, its condition names, its title length) and publishes. This guide covers choosing marketplaces, the per-marketplace tabs, overrides, publishing and keeping everything in sync afterwards.
 
 ## Step 2: Marketplace Forms

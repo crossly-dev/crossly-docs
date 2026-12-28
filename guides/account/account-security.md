@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/account-security](https://crossly.net/guides/account-security)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 Your Crossly account holds your marketplace connections, your buyers' addresses and, if you sell on Crossly, a route to your payouts. Most of what keeps it safe is in **Settings → Security**. This page walks through all of it.
 
 ## Signing in
@@ -19,6 +21,10 @@ When you create an account with email and password, Crossly emails you a 6-digit
 
 **Verify your email.** If your email isn't confirmed yet, a yellow banner shows at the top of the dashboard. Choose **Send code**, then enter the code from the email and choose **Verify**. Some actions, such as creating listings and crossposting, wait until it's verified.
 
+## Email
+
+**Settings → Security → Email** shows the address you sign in with and whether it's verified. Choose **Verify** to get a code if it isn't. To change it, choose **Change**, enter the new address and choose **Send code**, then enter the code we emailed to it. We tell your old address once it changes, and may ask it for a code of its own first.
+
 ## Password
 
 **Settings → Security → Password**: enter your **Current password**, then the **New password** twice, and choose **Change password**. You stay signed in on this device, and every other device is signed out.
@@ -31,7 +37,7 @@ Before a sensitive change, such as turning two-factor on or off or adding a pass
 
 ## Two-factor authentication
 
-Two-factor sign-in means a stolen password isn't enough to get in. **Settings → Security → Two-factor authentication** offers two second steps. Turn on at least one.
+Two-factor sign-in means a stolen password isn't enough to get in. **Settings → Security** offers two second steps, side by side with **Password**: the **Authenticator app** card and the **Passkeys** card. Turn on at least one.
 
 ### Authenticator app
 
@@ -39,7 +45,7 @@ Use any authenticator app, such as Google Authenticator, 1Password or Authy.
 
 :::stepper
 ::step{title="Start"}
-Under **Authenticator app (TOTP)**, choose **Set up TOTP**.
+On the **Authenticator app** card, choose **Set up TOTP**.
 ::
 ::step{title="Add it to your app"}
 Scan the QR code with your authenticator app, or paste the secret shown beside it.
@@ -80,20 +86,21 @@ Sign in with a **backup code**, then go to **Settings → Security**. Turn the a
 
 **Trusted devices** lists the browsers where you ticked **Trust this device for 30 days**, with when each was trusted and last used. **Forget** one and its next sign-in asks for the second step again. **Forget all** does this for every one.
 
-## Active sessions
+## Sessions
 
-**Active sessions** lists every browser and device signed in to your account, for example _Chrome on Mac_, with when each was last active and how it signed in. Your current session is marked **This device**.
+**Sessions**, at the bottom of Security, lists the 20 most recent browsers and devices signed in to your account, for example _Chrome on Mac_, with when each was last active and how it signed in. Your current session is marked **This device**.
 
-- **Revoke** signs one session out. It loses access within a minute.
-- **Sign out other sessions** ends every session except this one.
+- **Sign out** on a row signs that session out. It loses access within a minute.
+- **Sign out all others** ends every session except this one.
+- **See all sessions** opens the full list: search by device, browser, IP address or place, filter by **Active** or **Expired**, device type and when it was last active, tick several and choose **Sign out selected**.
 
 Do this if you've signed in on a shared or borrowed computer, or if anything looks unfamiliar.
 
-The browser extension signs in with its own session, so it's listed here too. Revoke it if a computer with the extension installed is lost or sold. See [Browser extension](https://crossly.net/guides/browser-extension).
+The browser extension signs in with its own session, so it's listed here too. Sign it out if a computer with the extension installed is lost or sold. See [Browser extension](https://crossly.net/guides/browser-extension).
 
 ## Security emails
 
-Crossly emails you when your account is signed in from a new device, and when your password, two-factor settings or email change. If you didn't make the change, change your password and check **Active sessions** straight away.
+Crossly emails you when your account is signed in from a new device, and when your password, two-factor settings or email change. If you didn't make the change, change your password and check **Sessions** straight away.
 
 ## Approving a device sign-in
 
@@ -103,7 +110,7 @@ Some Crossly tools, such as command-line tools on a server, sign in by showing a
 
 ## Apps with access to your store
 
-**Settings → API & webhooks** shows _what has access to my store_: every app you've connected through Crossly's sign-in screen. Each one shows the developer's name and when it was **Last used**.
+**Settings → API & developers** shows _what has access to my store_: every app you've connected through Crossly's sign-in screen. Each one shows the developer's name and when it was **Last used**.
 
 **Disconnect** an app and its access tokens stop working immediately. Personal access tokens you created yourself are managed on the same tab. See [Personal access tokens](https://crossly.net/guides/personal-access-tokens).
 
@@ -120,8 +127,8 @@ Teammates sign in with their **own** Crossly accounts and work in your store wit
 - [ ] A unique password, stored in a password manager
 - [ ] An authenticator app or a passkey turned on
 - [ ] Backup codes saved offline
-- [ ] No unfamiliar sessions under **Active sessions** or browsers under **Trusted devices**
-- [ ] Only apps you recognise under **Settings → API & webhooks**
+- [ ] No unfamiliar sessions under **Sessions** or browsers under **Trusted devices**
+- [ ] Only apps you recognise under **Settings → API & developers**
 - [ ] Teammates invited, not sharing your login
 
 ## FAQ
@@ -130,7 +137,7 @@ Teammates sign in with their **own** Crossly accounts and work in your store wit
 
 **What happens if I revoke the session I'm using?** Crossly asks _Sign out of this device?_ first. Confirm, and you're signed out of this browser immediately.
 
-**Where did the extension token go?** The extension now signs in with its own session instead of a token. Find it, and sign it out, under **Active sessions**.
+**Where did the extension token go?** The extension now signs in with its own session instead of a token. Find it, and sign it out, under **Sessions**.
 
 **Is a passkey safer than an authenticator app?** Both stop a stolen password on its own from getting in. A passkey can't be typed into a fake site, so it also resists phishing.
 

@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/vault-markets/portfolio`** — Your vault holdings at the market price, with cost and P&L, and units you have out on loan.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -18,7 +20,7 @@
 | `holdings` | GetVaultMarketPortfolioResponseHoldings[] | yes |  |
 | `holdings.bookKey` | string | no |  |
 | `holdings.markCents` | number | no |  |
-| `holdings.markQuality` | string | yes |  |
+| `holdings.markQuality` | string | yes | One of: `none` \| `C` \| `A` \| `B`. |
 | `holdings.markConfidenceBps` | number | no |  |
 | `holdings.pnlCents` | number | no |  |
 | `holdings.onLien` | boolean | yes |  |
@@ -41,10 +43,15 @@
 | `holdings.imageUrl` | string | no |  |
 | `holdings.variantLabel` | string | no |  |
 | `holdings.costCents` | number | no |  |
+| `shares` | object | yes |  |
+| `shares.lines` |  | yes |  |
+| `shares.impliedValueCents` | number | yes |  |
+| `shares.costCents` | number | yes |  |
+| `shares.note` | string | yes |  |
 | `onLoan` | GetVaultMarketPortfolioResponseOnLoan[] | yes |  |
 | `onLoan.feesAccruedCents` | number | yes |  |
 | `onLoan.markCents` | number | no |  |
-| `onLoan.markQuality` | string | yes |  |
+| `onLoan.markQuality` | string | yes | One of: `none` \| `C` \| `A` \| `B`. |
 | `onLoan.id` | string | yes |  |
 | `onLoan.bookKey` | string | yes |  |
 | `onLoan.status` | string | yes |  |
@@ -93,6 +100,12 @@
       "costCents": 0
     }
   ],
+  "shares": {
+    "lines": {},
+    "impliedValueCents": 0,
+    "costCents": 0,
+    "note": "string"
+  },
   "onLoan": [
     {
       "feesAccruedCents": 0,
@@ -130,6 +143,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -145,6 +160,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -160,6 +177,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -175,6 +194,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -190,6 +211,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -205,6 +228,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

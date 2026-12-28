@@ -3,16 +3,18 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/etsy](https://crossly.net/guides/etsy)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 Etsy is the marketplace for handmade goods, vintage items (20 years or older) and craft supplies. Buyers trust its categories and attributes, and Etsy charges a small fee every time a listing is created or renewed, which matters when you crosspost.
 
-Etsy connects through Etsy's official API. It is currently **by request**: Crossly's Etsy app is waiting on Etsy's review. You can either request access, or connect today with an Etsy app registered to your own shop (Etsy approves those automatically).
+Etsy connects through Etsy's official API. Crossly's own Etsy app is still waiting on Etsy's review, so the card shows **Connect with your own app**: you connect today with an Etsy app registered to your own shop (Etsy approves those automatically) and get the full integration.
 
 ## At a glance
 
 |  | Etsy in Crossly |
 | --- | --- |
-| How it connects | Sign in with Etsy (official authorization), via Crossly's app when available or your own Etsy app |
-| Status | By request, or connect now with **Use my own app** |
+| How it connects | Your own Etsy app, then Etsy's sign-in |
+| Status | Connect with your own app |
 | Listings | Create, edit, end, reactivate in place |
 | Sale detection | Checked about every 5 minutes |
 | Orders | Add tracking, cancel (Etsy cancels by refunding), refund, message the buyer |
@@ -22,30 +24,24 @@ Etsy connects through Etsy's official API. It is currently **by request**: Cross
 
 ## Connect Etsy
 
-The Etsy card in **Settings → Platforms** shows either **Connect** (Etsy access is open for your account) or **Request** with a **Use my own app** link.
-
-### Option 1: Request access
-
-Click **Request**, then **Request access**. Crossly's team gets back to you within one business day.
-
-### Option 2: Use your own Etsy app (works today)
+The Etsy card in **Settings → Platforms** shows **Connect with your own app**. (When Crossly's own Etsy app is approved, it switches to a plain **Connect**.)
 
 :::stepper
 ::step{title="Register an app on Etsy"}
 Go to Etsy's developer page (etsy.com/developers/your-apps) and register an app for your shop. Etsy's Seller App tier is approved automatically and only covers your own shop.
 ::
-::step{title="Open Use my own app"}
-On the Etsy card, click **Use my own app**. The **Register an app** link takes you to Etsy's developer page. Paste the app's **Keystring** as **App ID / client ID** and its **Shared Secret** as **App secret**. They're stored encrypted and never shown again.
+::step{title="Enter your app"}
+On the Etsy card, click **Connect with your own app**. The **Register an app** link takes you to Etsy's developer page. Paste the app's **Keystring** as **App ID / client ID** and its **Shared Secret** as **App secret**. They're stored encrypted and never shown again.
 ::
 ::step{title="Connect"}
-You'll see "Credentials saved — Now hit Connect on Etsy to authorize your app." Click **Connect**, approve on Etsy, and you're back in Crossly.
+Click **Save and connect**, approve on Etsy, and you're back in Crossly.
 ::
 ::step{title="Import history"}
 Choose how far back to import (**None** to **All time**).
 ::
 :::
 
-To stop using your own app, open **Use my own app** and click **Remove**. Any connection made with that app is disconnected.
+To stop using your own app, click **Your own app** on the Etsy card and then **Remove**. Any connection made with that app is disconnected.
 
 ## Listing on Etsy
 

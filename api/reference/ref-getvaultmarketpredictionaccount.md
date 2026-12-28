@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/vault-markets/predictions/account`** — Your prediction-market account: the live venue, your account there and the terms you accepted, whether you may trade real money (region, age, self-exclusion) and why not, your self-set limits, and the practice account line.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -16,7 +18,7 @@
 | Field | Type | Required | Description |
 | --- | --- | --- | --- |
 | `venue` | object | yes |  |
-| `venue.mode` | string | yes |  |
+| `venue.mode` | string | yes | One of: `self` \| `partner` \| `paper`. |
 | `venue.live` | boolean | yes |  |
 | `venue.venueName` | string | yes |  |
 | `venue.bookRunBy` | string | yes |  |
@@ -28,7 +30,7 @@
 | `venue.termsVersion` | string | no |  |
 | `venue.practice` | boolean | yes |  |
 | `account` | object | no |  |
-| `account.venue` | string | yes |  |
+| `account.venue` | string | yes | One of: `self` \| `partner`. |
 | `account.status` | string | yes |  |
 | `account.opened` | boolean | yes |  |
 | `account.region` | string | no |  |
@@ -39,7 +41,7 @@
 | `eligibility` | object | no |  |
 | `eligibility.ok` | boolean | yes |  |
 | `eligibility.reason` | string | no |  |
-| `eligibility.code` | string | yes |  |
+| `eligibility.code` | string | yes | One of: `ok` \| `age` \| `region` \| `excluded` \| `age_unknown`. |
 | `limits` | object | yes |  |
 | `limits.dailyLossLimitCents` | number | no | Cents a day the user may lose (realised + fees + cost of contracts bought); null = none set. |
 | `limits.excludedUntil` | string | no | Excluded until (ISO); 'forever' = permanent until a raise after the delay. |
@@ -89,7 +91,7 @@
   "eligibility": {
     "ok": true,
     "reason": "string",
-    "code": "region"
+    "code": "ok"
   },
   "limits": {
     "dailyLossLimitCents": 0,
@@ -120,6 +122,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -135,6 +139,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -150,6 +156,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -165,6 +173,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -180,6 +190,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -195,6 +207,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

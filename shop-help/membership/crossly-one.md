@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/shop/help/crossly-one](https://crossly.net/shop/help/crossly-one)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/shop/help/llms.txt](https://crossly.net/shop/help/llms.txt).
+
 **Crossly One** is Crossly Shop's optional membership for people who buy often, especially collectors. There are two tiers: **Crossly One** and **Crossly One Pro**. Everything on Crossly works without a membership; it adds speed and savings on top.
 
 ## What you get

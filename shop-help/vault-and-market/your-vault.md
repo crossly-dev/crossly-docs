@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/shop/help/your-vault](https://crossly.net/shop/help/your-vault)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/shop/help/llms.txt](https://crossly.net/shop/help/llms.txt).
+
 The Crossly vault stores your items for you. Everything in it has been authenticated, and because Crossly already holds it, you can sell it or give it away and nothing has to ship. Open yours at **[/shop/vault](https://crossly.net/shop/vault)**.
 
 ## Getting items into your vault
@@ -43,7 +45,7 @@ Your public vault profile is **off** by default. At **[/shop/vault/sharing](http
 
 ## Vault Markets
 
-**[Vault Markets](https://crossly.net/shop/vault/markets)** is an advanced trading layer on top of the vault. Identical stored items share one order book with price charts, and owners can opt into tools like lending their items or **Instant Exit** (selling immediately into the best standing bid). Some features need identity verification. You don't need any of it to use the vault; it's there if you want it.
+**[Vault Markets](https://crossly.net/trading)** is an advanced trading layer on top of the vault. Identical stored items share one order book with price charts, and owners can opt into tools like lending their items or **Instant Exit** (selling immediately into the best standing bid). Some features need identity verification. You don't need any of it to use the vault; it's there if you want it.
 
 ---
 

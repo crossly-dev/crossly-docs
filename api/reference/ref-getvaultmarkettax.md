@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/vault-markets/tax`** — Your tax year on the vault markets: units bought and sold with cost, proceeds, gain and term; lending fees, staking interest (estimate), market-maker rewards; closed positions. Links to the CSV and PDF.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -36,23 +38,23 @@
 | `sales.vaultItemId` | string | yes |  |
 | `sales.title` | string | no |  |
 | `sales.bookKey` | string | no |  |
-| `sales.how` | string | yes |  |
+| `sales.how` | string | yes | One of: `buy` \| `sell` \| `pack` \| `donate` \| `gift_in` \| `swap_in` \| `loan_return` \| `grading_in` \| `other_in` \| `swap_out` \| `loan_cash` \| `buyback` \| `gift_out` \| `lent_out` \| `other_out`. |
 | `sales.acquiredAt` | string | no |  |
 | `sales.disposedAt` | string | yes |  |
 | `sales.proceedsCents` | number | yes |  |
 | `sales.basisCents` | number | no | Cost including grading; null = not known. |
 | `sales.gainCents` | number | no |  |
-| `sales.term` | string | no |  |
+| `sales.term` | string | no | One of: `short` \| `long`. |
 | `purchases` | GetVaultMarketTaxResponsePurchases[] | yes |  |
 | `purchases.vaultItemId` | string | yes |  |
 | `purchases.title` | string | no |  |
 | `purchases.at` | string | yes |  |
-| `purchases.how` | string | yes |  |
+| `purchases.how` | string | yes | One of: `buy` \| `sell` \| `pack` \| `donate` \| `gift_in` \| `swap_in` \| `loan_return` \| `grading_in` \| `other_in` \| `swap_out` \| `loan_cash` \| `buyback` \| `gift_out` \| `lent_out` \| `other_out`. |
 | `purchases.costCents` | number | no |  |
 | `giftsOut` | GetVaultMarketTaxResponseGiftsOut[] | yes |  |
 | `giftsOut.vaultItemId` | string | yes |  |
 | `giftsOut.title` | string | no |  |
-| `giftsOut.kind` | string | yes |  |
+| `giftsOut.kind` | string | yes | One of: `donate` \| `gift_out`. |
 | `giftsOut.at` | string | yes |  |
 | `giftsOut.basisCents` | number | no |  |
 | `giftsOut.acquiredAt` | string | no |  |
@@ -73,18 +75,18 @@
 | `positions.entryCents` | number | no |  |
 | `positions.exitCents` | number | no |  |
 | `positions.realizedPnlCents` | number | yes |  |
-| `positions.term` | string | no |  |
+| `positions.term` | string | no | One of: `short` \| `long`. |
 | `options` | object | no | Round 13 fractional options: FIFO disposals, each flagged as a possible Section 1256 contract (options-syn-tax.ts). |
 | `options.disposals` | GetVaultMarketTaxOptionResponseDisposals[] | yes |  |
 | `options.disposals.symbol` | string | yes |  |
+| `options.disposals.position` | string | yes | One of: `short` \| `long`. |
 | `options.disposals.costCents` | number | yes |  |
-| `options.disposals.position` | string | yes |  |
 | `options.disposals.qtyMilli` | number | yes |  |
 | `options.disposals.contractId` | string | yes |  |
 | `options.disposals.proceedsCents` | number | yes |  |
+| `options.disposals.how` | string | yes | One of: `closed` \| `settled`. |
+| `options.disposals.term` | string | yes | One of: `short` \| `long`. |
 | `options.disposals.gainCents` | number | yes |  |
-| `options.disposals.term` | string | yes |  |
-| `options.disposals.how` | string | yes |  |
 | `options.disposals.section1256` | boolean | yes |  |
 | `options.disposals.openedAt` | string | yes |  |
 | `options.disposals.closedAt` | string | yes |  |
@@ -95,7 +97,7 @@
 | `options.totals.section1256` | object | yes |  |
 | `options.openAtYearEnd` | GetVaultMarketTaxOptionResponseOpenAtYearEnd[] | yes |  |
 | `options.openAtYearEnd.symbol` | string | yes |  |
-| `options.openAtYearEnd.position` | string | yes |  |
+| `options.openAtYearEnd.position` | string | yes | One of: `short` \| `long`. |
 | `options.openAtYearEnd.qtyMilli` | number | yes |  |
 | `options.openAtYearEnd.openedAt` | string | yes |  |
 | `options.openAtYearEnd.basisCents` | number | yes |  |
@@ -113,19 +115,19 @@
 | `shares.sales.disposedAt` | string | yes |  |
 | `shares.sales.seriesId` | string | yes |  |
 | `shares.sales.code` | string | yes |  |
-| `shares.sales.how` | string | yes |  |
+| `shares.sales.how` | string | yes | One of: `buy` \| `sell` \| `gift_in` \| `gift_out` \| `subscribe` \| `retained` \| `tod_in` \| `exit` \| `tod_out`. |
 | `shares.sales.shares` | number | yes |  |
 | `shares.sales.proceedsCents` | number | yes |  |
 | `shares.sales.basisCents` | number | no |  |
 | `shares.sales.gainCents` | number | no |  |
-| `shares.sales.term` | string | no |  |
+| `shares.sales.term` | string | no | One of: `short` \| `long`. |
 | `shares.open` | GetVaultMarketTaxResponseSharesOpen[] | yes |  |
 | `shares.open.acquiredAt` | string | no |  |
 | `shares.open.seriesId` | string | yes |  |
 | `shares.open.code` | string | yes |  |
 | `shares.open.shares` | number | yes |  |
 | `shares.open.basisCents` | number | no |  |
-| `shares.open.how` | string | yes |  |
+| `shares.open.how` | string | yes | One of: `buy` \| `sell` \| `gift_in` \| `gift_out` \| `subscribe` \| `retained` \| `tod_in` \| `exit` \| `tod_out`. |
 | `shares.note` | string | yes |  |
 | `predictions` | object | no | Round 13: prediction-market results as the venue reports them (prediction-markets/tax.ts). Real money only. |
 | `predictions.rows` | GetVaultMarketTaxPredictionResponseRows[] | yes |  |
@@ -134,10 +136,10 @@
 | `predictions.rows.ticker` | string | yes |  |
 | `predictions.rows.title` | string | yes |  |
 | `predictions.rows.expiryDay` | string | yes |  |
-| `predictions.rows.venue` | string | yes |  |
+| `predictions.rows.venue` | string | yes | One of: `self` \| `partner`. |
 | `predictions.rows.reportedBy` | string | yes | The venue that reports it, in words. |
-| `predictions.rows.status` | string | yes |  |
-| `predictions.rows.outcome` | string | no |  |
+| `predictions.rows.status` | string | yes | One of: `void` \| `settled`. |
+| `predictions.rows.outcome` | string | no | One of: `void` \| `no` \| `yes`. |
 | `predictions.rows.costCents` | number | yes |  |
 | `predictions.rows.feesCents` | number | yes |  |
 | `predictions.rows.payoutCents` | number | yes |  |
@@ -206,7 +208,7 @@
     {
       "vaultItemId": "string",
       "title": "string",
-      "kind": "gift_out",
+      "kind": "donate",
       "at": "2024-01-01T00:00:00Z",
       "basisCents": 0,
       "acquiredAt": "2024-01-01T00:00:00Z",
@@ -238,14 +240,14 @@
     "disposals": [
       {
         "symbol": "string",
-        "costCents": 0,
         "position": "short",
+        "costCents": 0,
         "qtyMilli": 0,
         "contractId": "string",
         "proceedsCents": 0,
-        "gainCents": 0,
-        "term": "short",
         "how": "closed",
+        "term": "short",
+        "gainCents": 0,
         "section1256": true,
         "openedAt": "string",
         "closedAt": "string"
@@ -353,6 +355,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -368,6 +372,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -383,6 +389,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -398,6 +406,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -413,6 +423,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -428,6 +440,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/vault-markets/indexes/{slug}/events`** — One index's events, newest first.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Parameters
 
 | Name | In | Type | Required | Description |
@@ -17,7 +19,26 @@
 
 **200** — OK
 
-Fields: as for `200` of `GET /v1/vault-markets/index-events`.
+#### Fields
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `data` | ListVaultMarketIndexEventsItem[] | yes | The rows. |
+| `data.id` | string | yes |  |
+| `data.index` | string | no |  |
+| `data.indexName` | string | no |  |
+| `data.kind` | string | yes |  |
+| `data.announcedAt` | string | yes |  |
+| `data.effectiveAt` | string | yes |  |
+| `data.methodVersion` | string | yes |  |
+| `data.reason` | string | no |  |
+| `pagination` | object | no | Present only when the endpoint pages. Absent — not null — when it returns everything. |
+| `pagination.page` | integer | yes | 1-indexed page number. |
+| `pagination.limit` | integer | yes | Rows per page. |
+| `pagination.total` | integer | no | Total matching rows, when the endpoint counts them. |
+| `pagination.totalPages` | integer | no | Derived from total and limit. |
+| `pagination.pages` | integer | no | Deprecated alias of `totalPages`, sent only by GET /v1/inventory (its original name). Read `totalPages`. |
+| `meta` | object | no | Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty. |
 
 ```json
 {
@@ -53,6 +74,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -68,6 +91,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -83,6 +108,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -98,6 +125,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -113,6 +142,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -128,6 +159,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

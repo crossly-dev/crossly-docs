@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/bigcommerce](https://crossly.net/guides/bigcommerce)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 BigCommerce is a hosted store platform used by growing and larger sellers. Connected to Crossly, your BigCommerce store shares one inventory with every marketplace you list on.
 
 BigCommerce is **live** in Crossly. You can connect with a store-level API token you create in your store, or with one-click **Connect with BigCommerce** when it's offered. Both give Crossly the same permanent access.

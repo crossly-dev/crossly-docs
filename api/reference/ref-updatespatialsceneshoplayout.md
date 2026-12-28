@@ -7,11 +7,25 @@
 
 **`PUT https://crossly.net/api/v1/spatial/scenes/{id}/shop/layout`** — Save your shop room's sections and displays (validated server-side; the response is the stored layout).
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Parameters
 
 | Name | In | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | `id` | path | string | yes |  |
+
+### Request body (`application/json`)
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `layout` |  | yes |  |
+
+```json
+{
+  "layout": {}
+}
+```
 
 ### Responses
 
@@ -24,7 +38,7 @@
 | `data` | object | yes |  |
 | `data.v` | number | yes |  |
 | `data.shell` | object | yes |  |
-| `data.shell.size` | string | yes |  |
+| `data.shell.size` | string | yes | One of: `auto` \| `standard` \| `large` \| `compact` \| `flagship`. |
 | `data.shell.ceiling` | number | yes |  |
 | `data.sections` | UpdateSpatialSceneShopLayoutResponseDataSections[] | yes |  |
 | `data.sections.id` | string | yes | Stable id, `[a-z0-9-]{1,16}`. Pins and signs key on it. |
@@ -34,13 +48,14 @@
 | `data.sections.sign` | string | no | A sign over it, ≤ 40 chars. Absent = the profile's label. |
 | `data.sections.hidden` | boolean | no | Shown to visitors? A hidden section keeps its stock off the floor. |
 | `data.sections.units` | number | no | How many units (cases, bays, pages) it stands with, at least; absent = as many as its stock needs. Set from the showroom organizer so an empty display has slots to fill (shared showroom/). |
+| `data.sections.holder` | string | no | The holder model it stands as (showroom/fixtures.ts FIXTURE_HOLDERS); absent = its type's free holder. |
 
 ```json
 {
   "data": {
     "v": 0,
     "shell": {
-      "size": "standard",
+      "size": "auto",
       "ceiling": 0
     },
     "sections": [
@@ -53,7 +68,8 @@
         "rotationY": 0,
         "sign": "string",
         "hidden": true,
-        "units": 0
+        "units": 0,
+        "holder": "string"
       }
     ]
   }
@@ -69,6 +85,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -84,6 +102,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -99,6 +119,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -114,6 +136,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -129,6 +153,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -144,6 +170,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -156,7 +184,9 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
 
 ```curl
 curl -X PUT "https://crossly.net/api/v1/spatial/scenes/{id}/shop/layout" \
-  -H "Authorization: Bearer $CROSSLY_API_KEY"
+  -H "Authorization: Bearer $CROSSLY_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"layout":{}}'
 ```
 
 **TypeScript**
@@ -166,7 +196,9 @@ const res = await fetch('https://crossly.net/api/v1/spatial/scenes/{id}/shop/lay
   method: 'PUT',
   headers: {
     'Authorization': 'Bearer $CROSSLY_API_KEY',
+    'Content-Type': 'application/json',
   },
+  body: JSON.stringify({"layout":{}}),
 });
 const data = await res.json();
 ```
@@ -181,7 +213,9 @@ res = requests.request(
     "https://crossly.net/api/v1/spatial/scenes/{id}/shop/layout",
     headers={
     "Authorization": "Bearer $CROSSLY_API_KEY",
+    "Content-Type": "application/json",
     },
+    json={"layout": {}},
 )
 data = res.json()
 ```
@@ -195,11 +229,13 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"strings"
 )
 
 func main() {
-	req, _ := http.NewRequest("PUT", "https://crossly.net/api/v1/spatial/scenes/{id}/shop/layout", nil)
+	req, _ := http.NewRequest("PUT", "https://crossly.net/api/v1/spatial/scenes/{id}/shop/layout", strings.NewReader(`{"layout":{}}`))
 	req.Header.Set("Authorization", "Bearer $CROSSLY_API_KEY")
+	req.Header.Set("Content-Type", "application/json")
 	res, _ := http.DefaultClient.Do(req)
 	defer res.Body.Close()
 	body, _ := io.ReadAll(res.Body)
@@ -215,7 +251,8 @@ $ch = curl_init();
 curl_setopt($ch, CURLOPT_URL, 'https://crossly.net/api/v1/spatial/scenes/{id}/shop/layout');
 curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'PUT');
 curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-curl_setopt($ch, CURLOPT_HTTPHEADER, ['Authorization: Bearer $CROSSLY_API_KEY']);
+curl_setopt($ch, CURLOPT_HTTPHEADER, ['Authorization: Bearer $CROSSLY_API_KEY', 'Content-Type: application/json']);
+curl_setopt($ch, CURLOPT_POSTFIELDS, '{"layout":{}}');
 $response = curl_exec($ch);
 curl_close($ch);
 echo $response;
@@ -230,6 +267,8 @@ require 'uri'
 uri = URI('https://crossly.net/api/v1/spatial/scenes/{id}/shop/layout')
 req = Net::HTTP::Put.new(uri)
 req['Authorization'] = 'Bearer $CROSSLY_API_KEY'
+req['Content-Type'] = 'application/json'
+req.body = '{"layout":{}}'
 res = Net::HTTP.start(uri.hostname, uri.port, use_ssl: uri.scheme == 'https') do |http|
   http.request(req)
 end
@@ -247,7 +286,8 @@ HttpClient client = HttpClient.newHttpClient();
 HttpRequest request = HttpRequest.newBuilder()
     .uri(URI.create("https://crossly.net/api/v1/spatial/scenes/{id}/shop/layout"))
     .header("Authorization", "Bearer $CROSSLY_API_KEY")
-    .method("PUT", BodyPublishers.noBody())
+    .header("Content-Type", "application/json")
+    .method("PUT", BodyPublishers.ofString("{\"layout\":{}}"))
     .build();
 HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
 System.out.println(response.body());

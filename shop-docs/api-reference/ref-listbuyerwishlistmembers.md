@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/buyer/wishlists/{id}/members`** — Co-editors of a shared wishlist.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/shop/docs/llms.txt](https://crossly.net/shop/docs/llms.txt).
+
 ### Parameters
 
 | Name | In | Type | Required | Description |
@@ -17,7 +19,21 @@
 
 **200** — OK
 
-Fields: as for `200` of `GET /v1/buyer/conversations/{id}/guests`.
+#### Fields
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `data` | ListBuyerWishlistMembersItem[] | yes | The rows. |
+| `data.userId` | string | yes |  |
+| `data.name` | string | yes |  |
+| `data.joinedAt` | string | yes |  |
+| `pagination` | object | no | Present only when the endpoint pages. Absent — not null — when it returns everything. |
+| `pagination.page` | integer | yes | 1-indexed page number. |
+| `pagination.limit` | integer | yes | Rows per page. |
+| `pagination.total` | integer | no | Total matching rows, when the endpoint counts them. |
+| `pagination.totalPages` | integer | no | Derived from total and limit. |
+| `pagination.pages` | integer | no | Deprecated alias of `totalPages`, sent only by GET /v1/inventory (its original name). Read `totalPages`. |
+| `meta` | object | no | Endpoint-specific extras that are NOT pagination — e.g. `pendingCents`, `basis`. Omitted when empty. |
 
 ```json
 {
@@ -48,6 +64,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -63,6 +81,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -78,6 +98,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -93,6 +115,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -108,6 +132,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -123,6 +149,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

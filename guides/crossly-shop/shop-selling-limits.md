@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/shop-selling-limits](https://crossly.net/guides/shop-selling-limits)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 Crossly Shop has a selling limit. It is a ceiling on how much you can have for sale on Crossly's own marketplace at one time, so a new shop grows alongside the orders it ships. Other marketplaces are unaffected: eBay, Poshmark and the rest keep their own rules.
 
 Your limit covers everything live or scheduled on Crossly Shop across all your stores. Selling frees space right away. It grows as you sell and ship on time.

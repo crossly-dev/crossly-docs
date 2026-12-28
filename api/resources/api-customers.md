@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/docs/api-customers](https://crossly.net/docs/api-customers)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 `/v1/customers` is the aggregated buyer view. Crossly doesn't store buyer accounts as first-class entities — customers are derived on the fly by grouping `orders` rows by `lower(buyer_username)`. Two orders from the same Poshmark handle count as one customer; an order from `denimhead_kc` on Poshmark and `denimhead_kc` on Mercari merge into one customer because the lowercased handle matches.
 
 This means a customer's "identity" is whatever they signed up with on the marketplaces — there's no global Crossly customer ID. The handle itself is the key.

@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/vault-markets/proof-of-reserves/me`** — Your inclusion proofs for a day (latest by default): each of your units' leaf fields, salt, owner commitment, leaf hash and sibling path. Verify with your OWN user id: commitment = SHA-256(JSON["crossly-por-owner-v1", userId, salt]); then the leaf; then climb the path to the published root.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -32,6 +34,14 @@
 | `snapshot.loansOpen` | number | yes |  |
 | `snapshot.totalInsuredCents` | number | yes |  |
 | `snapshot.memo` | string | yes |  |
+| `snapshot.anchor` | object | yes |  |
+| `snapshot.anchor.anchored` | boolean | yes |  |
+| `snapshot.anchor.signature` | string | no |  |
+| `snapshot.anchor.signer` | string | no |  |
+| `snapshot.anchor.cluster` | string | no |  |
+| `snapshot.anchor.at` | string | no |  |
+| `snapshot.anchor.explorerUrl` | string | no |  |
+| `snapshot.anchor.reason` | string | no | One of: `off` \| `pending` \| `retrying`. |
 | `treeIntact` | boolean | no |  |
 | `entries` | GetVaultMarketProofOfReserveMeResponseEntries[] | yes |  |
 | `entries.leafIndex` | number | yes |  |
@@ -67,7 +77,16 @@
     },
     "loansOpen": 0,
     "totalInsuredCents": 0,
-    "memo": "string"
+    "memo": "string",
+    "anchor": {
+      "anchored": true,
+      "signature": "string",
+      "signer": "string",
+      "cluster": "string",
+      "at": "string",
+      "explorerUrl": "string",
+      "reason": "off"
+    }
   },
   "treeIntact": true,
   "entries": [
@@ -102,6 +121,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -117,6 +138,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -132,6 +155,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -147,6 +172,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -162,6 +189,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -177,6 +206,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

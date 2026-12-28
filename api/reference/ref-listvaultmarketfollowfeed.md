@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/vault-markets/follows/feed`** — Public vault activity of the collectors you follow (buys, units sent in, sales, Hall loans), newest first, never a price. Filter with `kinds`; page with `before`.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -17,16 +19,21 @@
 | --- | --- | --- | --- |
 | `data` | ListVaultMarketFollowFeedItem[] | yes | The rows. |
 | `data.id` | string | yes |  |
-| `data.kind` | string | yes |  |
+| `data.kind` | string | yes | One of: `sale` \| `deposit` \| `buy` \| `hall_loan`. |
 | `data.verb` | string | yes |  |
 | `data.at` | string | yes |  |
+| `data.by` | object | yes |  |
+| `data.by.handle` |  | yes |  |
+| `data.by.displayName` | string | yes |  |
+| `data.by.avatarUrl` |  | no |  |
+| `data.by.profileUrl` |  | yes |  |
 | `data.bookKey` | string | yes |  |
 | `data.name` | string | no |  |
 | `data.label` | string | no |  |
 | `data.imageUrl` | string | no |  |
 | `data.mark` | object | yes |  |
 | `data.mark.cents` | number | no |  |
-| `data.mark.quality` | string | yes |  |
+| `data.mark.quality` | string | yes | One of: `none` \| `C` \| `A` \| `B`. |
 | `data.mark.asOf` | string | no |  |
 | `data.exhibition` | object | no |  |
 | `data.exhibition.key` | string | yes |  |
@@ -48,6 +55,12 @@
       "kind": "sale",
       "verb": "string",
       "at": "string",
+      "by": {
+        "handle": {},
+        "displayName": "string",
+        "avatarUrl": {},
+        "profileUrl": {}
+      },
       "bookKey": "string",
       "name": "string",
       "label": "string",
@@ -84,6 +97,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -99,6 +114,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -114,6 +131,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -129,6 +148,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -144,6 +165,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -159,6 +182,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

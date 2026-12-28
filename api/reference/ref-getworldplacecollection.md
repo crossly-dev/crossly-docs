@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/world/places/{slug}/collections/{category}/{brand}/{model}`** — One collection room: every piece of the set, owned or missing. 404 for an unknown room or set.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Parameters
 
 | Name | In | Type | Required | Description |
@@ -41,7 +43,7 @@
 | `data.room.ceiling` | number | yes |  |
 | `data.room.floor` | object | yes |  |
 | `data.shell` | object | yes | Walls and floor, from the room's cosmetics (resolveShell). |
-| `data.shell.theme` | string | yes |  |
+| `data.shell.theme` | string | yes | One of: `studio` \| `noir` \| `daylight` \| `vitrine` \| `street` \| `storybook`. |
 | `data.shell.wall` | object | yes |  |
 | `data.shell.floor` | object | yes |  |
 | `data.shell.cove` | object | yes |  |
@@ -140,6 +142,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -155,6 +159,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -170,6 +176,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -185,6 +193,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -200,6 +210,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -215,6 +227,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

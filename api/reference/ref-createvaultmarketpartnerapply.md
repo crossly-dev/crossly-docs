@@ -7,6 +7,8 @@
 
 **`POST https://crossly.net/api/v1/vault-markets/partners/apply`** — Apply as a Vault Drop-off Partner (a card shop that takes walk-ins for the vault). Needs the one-time ID check; ops approve.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -18,7 +20,7 @@
 | `partner` | object | yes |  |
 | `partner.id` | string | yes |  |
 | `partner.userId` | string | yes |  |
-| `partner.status` | string | yes |  |
+| `partner.status` | string | yes | One of: `approved` \| `rejected` \| `applied` \| `suspended`. |
 | `partner.shopName` | string | yes |  |
 | `partner.address` | object | no |  |
 | `partner.website` | string | no |  |
@@ -29,13 +31,17 @@
 | `partner.appliedAt` | string | yes |  |
 | `partner.decidedAt` | string | no |  |
 | `partner.decisionNote` | string | no |  |
+| `partner.postalCode` | string | no |  |
+| `partner.hours` | object | no |  |
+| `partner.services` | string[] | yes |  |
+| `partner.listed` | boolean | yes |  |
 
 ```json
 {
   "partner": {
     "id": "string",
     "userId": "string",
-    "status": "applied",
+    "status": "approved",
     "shopName": "string",
     "address": {},
     "website": "string",
@@ -45,7 +51,13 @@
     "capCents": 0,
     "appliedAt": "string",
     "decidedAt": "string",
-    "decisionNote": "string"
+    "decisionNote": "string",
+    "postalCode": "string",
+    "hours": {},
+    "services": [
+      "string"
+    ],
+    "listed": true
   }
 }
 ```
@@ -59,6 +71,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -74,6 +88,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -89,6 +105,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -104,6 +122,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -119,6 +139,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -134,6 +156,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

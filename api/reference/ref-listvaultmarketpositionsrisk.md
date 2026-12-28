@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/vault-markets/positions-risk`** — For each live position: its tier, health, margin state, the mark at which it is called and the mark at which it is liquidated, and the distance to it.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -20,15 +22,15 @@
 | `data.provisional` | boolean | yes |  |
 | `data.callCents` | number | no | The mark at which the position is called (below maintenance). |
 | `data.liquidationCents` | number | no | The mark at which it goes straight to a buy-in / sell-off (half the floor, no grace). |
-| `data.direction` | string | yes | A short is liquidated when the mark rises to it; a long when it falls to it. |
+| `data.direction` | string | yes | A short is liquidated when the mark rises to it; a long when it falls to it. One of: `at_or_above` \| `at_or_below`. |
 | `data.positionId` | string | yes |  |
-| `data.kind` | string | yes |  |
+| `data.kind` | string | yes | One of: `short` \| `long`. |
 | `data.status` | string | yes |  |
 | `data.bookKey` | string | yes |  |
-| `data.tier` | string | yes |  |
+| `data.tier` | string | yes | One of: `thin` \| `closed` \| `standard` \| `deep`. |
 | `data.markCents` | number | no |  |
 | `data.healthBps` | number | no |  |
-| `data.marginState` | string | no |  |
+| `data.marginState` | string | no | One of: `healthy` \| `call` \| `buy_in`. |
 | `data.maintenanceBps` | number | yes |  |
 | `pagination` | object | no | Present only when the endpoint pages. Absent — not null — when it returns everything. |
 | `pagination.page` | integer | yes | 1-indexed page number. |
@@ -51,7 +53,7 @@
       "kind": "short",
       "status": "string",
       "bookKey": "string",
-      "tier": "closed",
+      "tier": "thin",
       "markCents": 0,
       "healthBps": 0,
       "marginState": "healthy",
@@ -78,6 +80,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -93,6 +97,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -108,6 +114,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -123,6 +131,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -138,6 +148,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -153,6 +165,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

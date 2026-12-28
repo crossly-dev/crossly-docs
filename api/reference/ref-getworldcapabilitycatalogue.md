@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/world/capabilities/catalogue`** — The capability kinds of spec crossly.nft-capabilities/1: what each does, whether only the creator of the collection may declare it, whether it needs review, and which clients honour it.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -20,9 +22,9 @@
 | `data.kinds` | GetWorldCapabilityCatalogueResponseDataKinds[] | yes |  |
 | `data.kinds.summary` | string | yes | One line, for the collection page and "what does my NFT do". |
 | `data.kinds.creatorOnly` | boolean | yes | Reserved: every kind is open to every declarer (user decision 10-06: creative control everywhere). What a declaration may POINT AT is still checked -- a gate or portal only into a place you own, your own designs and uploads (api services/world-kit/capability-refs.ts). |
-| `data.kinds.review` | string | yes | Needs a person's review before it is live (its asset, clip, quest or design). |
+| `data.kinds.review` | string | yes | Needs a person's review before it is live (its asset, clip, quest or design). One of: `always` \| `never` \| `asset`. |
 | `data.kinds.clients` | GetWorldCapabilityCatalogueResponseDataKindsClientsItem[] | yes | Who honours it. |
-| `data.kinds.kind` | string | yes |  |
+| `data.kinds.kind` | string | yes | One of: `portal` \| `interactive` \| `place` \| `display` \| `badge` \| `perk` \| `wear` \| `emote` \| `room_theme` \| `pet` \| `gate` \| `quest` \| `game_pass`. |
 
 ```json
 {
@@ -34,7 +36,7 @@
         "creatorOnly": true,
         "review": "always",
         "clients": [
-          "api"
+          "app"
         ],
         "kind": "portal"
       }
@@ -52,6 +54,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -67,6 +71,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -82,6 +88,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -97,6 +105,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -112,6 +122,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -127,6 +139,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

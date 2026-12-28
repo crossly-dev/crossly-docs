@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/stories-events-lookbooks](https://crossly.net/guides/stories-events-lookbooks)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 These tools give buyers a reason to come back to your Crossly shop between listings. They all use your live Crossly listings, so a buyer is always one tap from buying.
 
 | Tool | Where | What it's for |
@@ -78,8 +80,8 @@ The listings in a lookbook stay live and priced as they are. Deleting a lookbook
 ### Share it
 
 - **A link.** Every lookbook has a public page.
-- **Email.** **Email customers** (or **Email a lookbook**) sends it from **your own email provider**, which you connect in **Settings → Add-ons**. Only customers who opted in and haven't unsubscribed receive it, and every email has a one-click unsubscribe. Choose who gets it: **Everyone who opted in**, **All customers (opted-in only receive it)**, **Repeat buyers**, **Customers matching my filters**, or customers you selected. **Lookbook emails** lists each send with its delivery, opens and clicks.
-- **Print** (beta). Postcards and booklets mailed through your own print-and-mail provider account, added in **Settings → Add-ons**. Only customers who bought through your own store, or addresses you have permission for, can be mailed. Start with a **test key**: test pieces are free and never mailed. **Make a free test piece (proof)** before a real run. A real run asks you to type the piece count to confirm, because it's billed by your provider.
+- **Email.** **Email customers** (or **Email a lookbook**) sends it from **your own email provider**, which you connect in **Settings → Integrations** with **Connect email sender** (it then shows under **Email senders**). Only customers who opted in and haven't unsubscribed receive it, and every email has a one-click unsubscribe. Choose who gets it: **Everyone who opted in**, **All customers (opted-in only receive it)**, **Repeat buyers**, **Customers matching my filters**, or customers you selected. **Lookbook emails** lists each send with its delivery, opens and clicks.
+- **Print** (beta). Postcards and booklets mailed through your own print-and-mail provider account (Lob or PostGrid), added in **Crossly Hub → Lookbooks → Print & mail** with **Connect print & mail**. Only customers who bought through your own store, or addresses you have permission for, can be mailed. Start with a **test key**: test pieces are free and never mailed. **Make a free test piece (proof)** before a real run. A real run asks you to type the piece count to confirm, because it's billed by your provider.
 
 ### Opt-ins
 

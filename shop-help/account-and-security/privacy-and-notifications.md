@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/shop/help/privacy-and-notifications](https://crossly.net/shop/help/privacy-and-notifications)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/shop/help/llms.txt](https://crossly.net/shop/help/llms.txt).
+
 ## Notifications
 
 Set what Crossly tells you, and how, at **[/shop/settings/notifications](https://crossly.net/shop/settings/notifications)**.

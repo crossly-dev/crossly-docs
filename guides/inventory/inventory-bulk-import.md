@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/inventory-bulk-import](https://crossly.net/guides/inventory-bulk-import)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 The quickest way to start with Crossly is to bring in what you already have. If you have 400 listings live on a marketplace, you don't want to retype them. Crossly gives you two ways in:
 
 - **Import existing listings** pulls what is already live on your connected marketplaces. It creates your inventory and links each item to the listing it came from, so Crossly can spot sales and delist straight away.

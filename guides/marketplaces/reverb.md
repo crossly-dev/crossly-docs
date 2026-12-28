@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/reverb](https://crossly.net/guides/reverb)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 Reverb is the marketplace for musical instruments and audio gear: guitars, pedals, synths, recording equipment, and also vinyl. Buyers are specialists, so a correct Reverb category matters.
 
 Reverb is **live** in Crossly. You connect with a personal access token from your Reverb account settings; if the dialog offers **Connect with Reverb**, you can authorize that way instead.

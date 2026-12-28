@@ -7,6 +7,28 @@
 
 **`POST https://crossly.net/api/v1/vault-markets/valuation-statements`** — Issue an insurance or appraisal statement for a day: frozen with the sha256 of its record, sealed in the Crossly audit chain, with a public verify link. preparedFor and policyRef are printed on it and never shown on verify. Moves no money.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
+### Request body (`application/json`)
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `purpose` | string | yes | One of: `appraisal` \| `insurance`. |
+| `asOf` |  | no |  |
+| `subaccountId` |  | no |  |
+| `preparedFor` |  | no |  |
+| `policyRef` |  | no |  |
+
+```json
+{
+  "purpose": "appraisal",
+  "asOf": {},
+  "subaccountId": {},
+  "preparedFor": {},
+  "policyRef": {}
+}
+```
+
 ### Responses
 
 **200** — OK
@@ -23,13 +45,13 @@
 | `kind` | string | yes |  |
 | `version` | string | yes |  |
 | `id` | string | no |  |
-| `purpose` | string | yes |  |
+| `purpose` | string | yes | One of: `appraisal` \| `insurance`. |
 | `title` | string | yes |  |
 | `asOf` | string | yes |  |
 | `issuedAt` | string | yes |  |
 | `account` | object | yes |  |
 | `account.label` | string | yes |  |
-| `account.kind` | string | yes |  |
+| `account.kind` | string | yes | One of: `individual` \| `subaccount`. |
 | `account.subaccountId` | string | no |  |
 | `preparedFor` | string | no |  |
 | `policyRef` | string | no |  |
@@ -44,7 +66,7 @@
 | `units.grader` | string | no |  |
 | `units.certNo` | string | no |  |
 | `units.markCents` | number | no | The mark for the statement day (or the newest within 90 days before it); null = no mark. |
-| `units.markQuality` | string | yes |  |
+| `units.markQuality` | string | yes | One of: `none` \| `C` \| `A` \| `B`. |
 | `units.markDay` | string | no |  |
 | `units.lastTrade` | object | no | The newest eligible trade in this book key on or before the statement day. |
 | `units.lastTrade.cents` | number | yes |  |
@@ -186,6 +208,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -201,6 +225,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -216,6 +242,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -231,6 +259,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -246,6 +276,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -261,6 +293,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -273,7 +307,9 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
 
 ```curl
 curl -X POST "https://crossly.net/api/v1/vault-markets/valuation-statements" \
-  -H "Authorization: Bearer $CROSSLY_API_KEY"
+  -H "Authorization: Bearer $CROSSLY_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"purpose":"appraisal","asOf":{},"subaccountId":{},"preparedFor":{},"policyRef":{}}'
 ```
 
 **TypeScript**
@@ -283,7 +319,9 @@ const res = await fetch('https://crossly.net/api/v1/vault-markets/valuation-stat
   method: 'POST',
   headers: {
     'Authorization': 'Bearer $CROSSLY_API_KEY',
+    'Content-Type': 'application/json',
   },
+  body: JSON.stringify({"purpose":"appraisal","asOf":{},"subaccountId":{},"preparedFor":{},"policyRef":{}}),
 });
 const data = await res.json();
 ```
@@ -298,7 +336,9 @@ res = requests.request(
     "https://crossly.net/api/v1/vault-markets/valuation-statements",
     headers={
     "Authorization": "Bearer $CROSSLY_API_KEY",
+    "Content-Type": "application/json",
     },
+    json={"purpose": "appraisal", "asOf": {}, "subaccountId": {}, "preparedFor": {}, "policyRef": {}},
 )
 data = res.json()
 ```
@@ -312,11 +352,13 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"strings"
 )
 
 func main() {
-	req, _ := http.NewRequest("POST", "https://crossly.net/api/v1/vault-markets/valuation-statements", nil)
+	req, _ := http.NewRequest("POST", "https://crossly.net/api/v1/vault-markets/valuation-statements", strings.NewReader(`{"purpose":"appraisal","asOf":{},"subaccountId":{},"preparedFor":{},"policyRef":{}}`))
 	req.Header.Set("Authorization", "Bearer $CROSSLY_API_KEY")
+	req.Header.Set("Content-Type", "application/json")
 	res, _ := http.DefaultClient.Do(req)
 	defer res.Body.Close()
 	body, _ := io.ReadAll(res.Body)
@@ -332,7 +374,8 @@ $ch = curl_init();
 curl_setopt($ch, CURLOPT_URL, 'https://crossly.net/api/v1/vault-markets/valuation-statements');
 curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'POST');
 curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-curl_setopt($ch, CURLOPT_HTTPHEADER, ['Authorization: Bearer $CROSSLY_API_KEY']);
+curl_setopt($ch, CURLOPT_HTTPHEADER, ['Authorization: Bearer $CROSSLY_API_KEY', 'Content-Type: application/json']);
+curl_setopt($ch, CURLOPT_POSTFIELDS, '{"purpose":"appraisal","asOf":{},"subaccountId":{},"preparedFor":{},"policyRef":{}}');
 $response = curl_exec($ch);
 curl_close($ch);
 echo $response;
@@ -347,6 +390,8 @@ require 'uri'
 uri = URI('https://crossly.net/api/v1/vault-markets/valuation-statements')
 req = Net::HTTP::Post.new(uri)
 req['Authorization'] = 'Bearer $CROSSLY_API_KEY'
+req['Content-Type'] = 'application/json'
+req.body = '{"purpose":"appraisal","asOf":{},"subaccountId":{},"preparedFor":{},"policyRef":{}}'
 res = Net::HTTP.start(uri.hostname, uri.port, use_ssl: uri.scheme == 'https') do |http|
   http.request(req)
 end
@@ -364,7 +409,8 @@ HttpClient client = HttpClient.newHttpClient();
 HttpRequest request = HttpRequest.newBuilder()
     .uri(URI.create("https://crossly.net/api/v1/vault-markets/valuation-statements"))
     .header("Authorization", "Bearer $CROSSLY_API_KEY")
-    .method("POST", BodyPublishers.noBody())
+    .header("Content-Type", "application/json")
+    .method("POST", BodyPublishers.ofString("{\"purpose\":\"appraisal\",\"asOf\":{},\"subaccountId\":{},\"preparedFor\":{},\"policyRef\":{}}"))
     .build();
 HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
 System.out.println(response.body());

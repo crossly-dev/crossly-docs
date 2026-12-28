@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/buyer/events/{slug}`** — A seller event: schedule, location, host, linked listings, live show, promo code, RSVP counts and your own RSVP.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/shop/docs/llms.txt](https://crossly.net/shop/docs/llms.txt).
+
 ### Parameters
 
 | Name | In | Type | Required | Description |
@@ -30,7 +32,7 @@
 | `data.coverImageUrl` | string | no |  |
 | `data.startsAt` | string | yes |  |
 | `data.endsAt` | string | no |  |
-| `data.phase` | string | yes |  |
+| `data.phase` | string | yes | One of: `live` \| `upcoming` \| `ended`. |
 | `data.status` | string | yes |  |
 | `data.locationType` | string | yes |  |
 | `data.locationText` | string | no |  |
@@ -41,6 +43,16 @@
 | `data.interestedCount` | number | yes |  |
 | `data.spotsLeft` | number | no |  |
 | `data.myRsvp` | string | no |  |
+| `data.nextOccurrenceAt` | string | no |  |
+| `data.occurrences` | GetBuyerEventResponseDataOccurrences[] | yes |  |
+| `data.occurrences.startsAt` | string | yes |  |
+| `data.occurrences.endsAt` | string | yes |  |
+| `data.occurrences.cancelled` | boolean | yes |  |
+| `data.occurrences.ended` | boolean | yes |  |
+| `data.occurrences.goingCount` | number | yes |  |
+| `data.occurrences.interestedCount` | number | yes |  |
+| `data.occurrences.spotsLeft` | number | no | null = no capacity. |
+| `data.occurrences.myRsvp` | string | no | The viewer's own RSVP for this date (buyer views only). |
 | `data.host` | object | no |  |
 | `data.host.username` | string | no |  |
 | `data.host.displayName` | string | yes |  |
@@ -57,7 +69,7 @@
 | `data.liveShow.status` | string | yes |  |
 | `data.liveShow.scheduledAt` | string | yes |  |
 | `data.dropRef` | object | no |  |
-| `data.dropRef.type` | string | yes |  |
+| `data.dropRef.type` | string | yes | One of: `brand` \| `line`. |
 | `data.dropRef.id` | string | yes |  |
 | `data.promo` | object | no |  |
 | `data.promo.code` | string | yes |  |
@@ -85,6 +97,19 @@
     "interestedCount": 0,
     "spotsLeft": 0,
     "myRsvp": "string",
+    "nextOccurrenceAt": "string",
+    "occurrences": [
+      {
+        "startsAt": "string",
+        "endsAt": "string",
+        "cancelled": true,
+        "ended": true,
+        "goingCount": 0,
+        "interestedCount": 0,
+        "spotsLeft": 0,
+        "myRsvp": "string"
+      }
+    ],
     "host": {
       "username": "string",
       "displayName": "string",
@@ -131,6 +156,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -146,6 +173,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -161,6 +190,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -176,6 +207,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -191,6 +224,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -206,6 +241,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

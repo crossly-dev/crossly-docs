@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/vault-markets/tax/loss-suggestions`** — Tax-loss suggestions: the units you hold whose mark is below your cost, each with its lot (acquired when and how, cost in cents), short or long term if sold today and the day a short lot turns long, the estimated loss at the mark before selling fees, mark quality, what stops a sale, and a link to the ordinary sell ticket. With totals by term, the gains realised so far this year, and a not-tax-advice disclosure. Never sells.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -28,11 +30,11 @@
 | `suggestions.lot.how` | string | yes |  |
 | `suggestions.lot.basisCents` | number | yes |  |
 | `suggestions.markCents` | number | yes |  |
-| `suggestions.markQuality` | string | yes |  |
+| `suggestions.markQuality` | string | yes | One of: `none` \| `C` \| `A` \| `B`. |
 | `suggestions.markAsOf` | string | no |  |
 | `suggestions.estLossCents` | number | yes | Mark minus cost: negative. Before selling fees. |
 | `suggestions.lossBps` | number | yes | The loss as a share of the cost, in basis points (negative). |
-| `suggestions.term` | string | no | If it were sold today. Null when the acquisition day is not known. |
+| `suggestions.term` | string | no | If it were sold today. Null when the acquisition day is not known. One of: `short` \| `long`. |
 | `suggestions.longTermOn` | string | no | The first day a short lot counts as long term (YYYY-MM-DD); null when already long or not known. |
 | `suggestions.daysToLongTerm` | number | no |  |
 | `suggestions.blocker` | string | no | What has to happen before it can be sold (plain words); null when it can be sold now. |
@@ -112,6 +114,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -127,6 +131,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -142,6 +148,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -157,6 +165,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -172,6 +182,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -187,6 +199,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

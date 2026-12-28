@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/docs/creator-rewards](https://crossly.net/docs/creator-rewards)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 A fixed share of what Crossly keeps from Crossly Carnival purchases funds a monthly pool for the experiences real players come back to. Every month is published here and reconciled to the cent against the creator ledger.
 
 **In force now:** 5% of Crossly's take, formula v1: plain minutes. Every counted minute weighs the same. Changes are announced at least 90 days ahead.
@@ -32,10 +34,11 @@ Funded so far: **$0.00**. Paid to creators: **$0.00**. Carried to the next month
 
 | Month | Funded | Carried in | Pool | Paid | Carried over | Formula | Check |
 | --- | --- | --- | --- | --- | --- | --- | --- |
+| 2026-10 | $0.00 (5% of $0.00) | $0.00 | $0.00 | $0.00 to 0 experiences | $0.00 | v1: plain minutes | Reconciled |
 | 2026-09 | $0.00 (5% of $0.00) | $0.00 | $0.00 | $0.00 to 0 experiences | $0.00 | v1: plain minutes | Reconciled |
 | 2026-08 | $0.00 (5% of $0.00) | $0.00 | $0.00 | $0.00 to 0 experiences | $0.00 | v1: plain minutes | Reconciled |
 
-Figures as of 2026-11-24, when this page was published.
+Figures as of 2026-12-26, when this page was published.
 
 ## From code
 

@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/international-selling](https://crossly.net/guides/international-selling)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 Crossly's own marketplace takes buyers from almost anywhere, and sellers from a growing list of countries. Whether a particular buyer can check out one of your items comes down to two settings you control: **where you ship**, and any **per-item exclusions**.
 
 This page covers Crossly's own marketplace. Each other marketplace (eBay, Vinted, Depop…) has its own international settings, covered in [Platform overview](https://crossly.net/guides/platform-overview).

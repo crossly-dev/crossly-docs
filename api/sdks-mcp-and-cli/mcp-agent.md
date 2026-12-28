@@ -3,21 +3,116 @@
 
 > Read this page on crossly.net: **[crossly.net/docs/mcp-agent](https://crossly.net/docs/mcp-agent)**, the always-current version.
 
-Crossly ships two Model Context Protocol (MCP) servers. `@crossly/mcp` has 2,346 tools, one for every seller endpoint: inventory, listings, orders, automation, inbox, analytics, the Hub, Crossly World, TCG and wallets. `@crossly/buyer-mcp` has 59 tools over a shopper's own cart, orders, wishlists and offers, and is documented with the [buyer API](https://crossly.net/shop/docs/mcp). Plug either into Claude Desktop, Cursor or any MCP-compatible client; the token's scopes decide what the agent can do.
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
+Crossly ships two Model Context Protocol (MCP) servers. `@crossly/mcp` has 3,356 tools, one for every seller endpoint: inventory, listings, orders, automation, inbox, analytics, the Hub, Crossly World, TCG and wallets. `@crossly/buyer-mcp` has 206 tools over a shopper's own cart, orders, wishlists and offers, and is documented with the [buyer API](https://crossly.net/shop/docs/mcp). Plug either into Claude Desktop, Cursor or any MCP-compatible client; the token's scopes decide what the agent can do.
 
 ## The quick way
 
 ```bash
-crossly mcp install    # detects Claude Desktop, Cursor or Claude Code, mints a scoped token, writes the config
+crossly mcp install    # detects Claude Desktop, Cursor or Claude Code, gets a scoped PAT, writes the config
 ```
 
-It mints a token of its own rather than reusing your session (an MCP client holds its config for weeks), `--client claude|cursor|claude-code` picks the client, `--token` uses one you already have and `--print` shows the config without writing it. See the [CLI](https://crossly.net/docs/api-cli). The rest of this page is the same set-up by hand.
+It gives the server a personal access token of its own rather than your session (an MCP client holds its config for weeks): with `CROSSLY_PAT` set it mints one from that PAT; signed in with `crossly login` it opens the token page with the name and scopes filled in and asks you to paste the token you create there (an app session cannot mint PATs). `--client claude|cursor|claude-code` picks the client, `--token` uses one you already have and `--print` shows the config without writing it. See the [CLI](https://crossly.net/docs/api-cli). Without a terminal, **Settings → API & developers → Build with Crossly** copies the config for Claude Desktop, Cursor, VS Code or Claude Code for the token and store you pick, and **Test connection** shows the scopes the token carries and the store it acts in. The rest of this page is the same set-up by hand.
 
 ## What MCP is
 
 MCP is Anthropic's open spec for letting an LLM call your private tools — read your inventory, post a listing, drop a price — through a structured RPC channel. Crossly implements the server side. You bring any MCP client.
 
-The seller server is published as `@crossly/mcp` on npm (source: [github.com/crossly-dev/crossly-mcp](https://github.com/crossly-dev/crossly-mcp)). It runs locally on your machine (stdio transport) or remotely as an HTTP service. Authentication is by Personal Access Token.
+The seller server is published as `@crossly/mcp` on npm (source: [github.com/crossly-dev/crossly-mcp](https://github.com/crossly-dev/crossly-mcp)). It runs locally on your machine (stdio transport) with a Personal Access Token, or you can skip the install and use the copy Crossly hosts at `https://crossly.net/mcp`, which signs you in with your Crossly account (OAuth).
+
+## The hosted server
+
+Clients that take a URL connect to Crossly's own copy of the seller server, over Streamable HTTP (MCP spec 2025-06-18), and sign you in with your Crossly account. Nothing to install and no token to copy:
+
+```
+https://crossly.net/mcp
+```
+
+The server is listed in the [official MCP Registry](https://registry.modelcontextprotocol.io) as `net.crossly/crossly`, and on Glama as the [Crossly connector](https://glama.ai/mcp/connectors/net.crossly/crossly).
+
+### Sign in with Crossly
+
+Add the URL to your client. On its first call the server answers `401` with `WWW-Authenticate: Bearer resource_metadata="https://crossly.net/.well-known/oauth-protected-resource/mcp"`. The client reads that document, finds Crossly's sign-in (`https://crossly.net/atlas`), registers itself and opens your browser. You sign in and approve the permissions it asks for, and the client keeps a token for `https://crossly.net/mcp` that it refreshes by itself.
+
+By default the client asks for the day-to-day seller permissions: inventory, listings, orders and shipping, buyer messages and offers, sales and analytics (read), connected marketplaces (read) and the catalogue. A server connected this way can never move money (payouts, funding, billing, Vault Markets trading, ad spend) or manage your team, apps or webhooks; use a personal access token for those. A tool that needs a permission you did not approve answers with a permission error. To disconnect, remove the server in your client.
+
+**Cursor:** Settings → MCP → **Add new MCP server**, or `~/.cursor/mcp.json`:
+
+```json
+{
+  "mcpServers": {
+    "crossly": { "url": "https://crossly.net/mcp" }
+  }
+}
+```
+
+Cursor shows **Needs login** next to the server. Click it and sign in.
+
+**Claude Code:**
+
+```bash
+claude mcp add --transport http crossly https://crossly.net/mcp
+```
+
+Then run `/mcp`, pick `crossly` and choose **Authenticate**.
+
+**Claude Desktop and claude.ai:** Settings → Connectors → **Add custom connector**, URL `https://crossly.net/mcp`, then **Connect** and sign in.
+
+**VS Code:** run `MCP: Add Server`, choose HTTP and enter `https://crossly.net/mcp`. VS Code asks you to sign in when the server starts.
+
+### With a token instead
+
+For scripts, CI and clients without OAuth, send a token as a header: `Authorization: Bearer crossly_pat_live_...` (an Atlas access token for the Crossly API works too). Every tool call runs as that token's account, with its scopes, exactly as the local server would.
+
+```bash
+claude mcp add --transport http crossly https://crossly.net/mcp --header "Authorization: Bearer crossly_pat_live_..."
+```
+
+```json
+{
+  "mcpServers": {
+    "crossly": {
+      "url": "https://crossly.net/mcp",
+      "headers": { "Authorization": "Bearer crossly_pat_live_..." }
+    }
+  }
+}
+```
+
+The hosted server keeps no session: each request stands alone, so it never issues an `Mcp-Session-Id`, and `GET` and `DELETE` return `405`.
+
+## Toolsets
+
+The seller server has about 3,200 tools, which is more than most clients handle well: every tool's description and schema is sent to the model on each turn. So you choose which toolsets to load:
+
+- **Hosted:** without `?toolsets=` you get `directory`, about 270 tools for listings and crossposting, inventory, orders, offers, messages, sales and analytics. It leaves out every tool that moves money (refunds, label purchases), generates images, or reads and writes in one tool, and every tool is annotated read-only or destructive so your client can run reads without asking. Power users add `?toolsets=` to the URL for more: `https://crossly.net/mcp?toolsets=core` (the full day-to-day surface), `https://crossly.net/mcp?toolsets=core,storefront`, or `https://crossly.net/mcp?toolsets=all` for every tool.
+- **Local:** set `CROSSLY_TOOLSETS=core,storefront` in the `env` block (or pass `--toolsets=core,storefront`). Without it you get every tool.
+
+| Toolset | What it covers |
+| --- | --- |
+| `directory` | The hosted default: a curated part of `core` (listings, crossposting, inventory, orders, offers, messages, sales, analytics) without money-moving, image-generating or mixed read/write tools |
+| `core` | `listings`, `inventory`, `orders`, `marketplaces`, `messaging` and `analytics` together |
+| `all` | Every tool (the local default; `?toolsets=all` on the hosted server) |
+| `listings` | Listings, bulk edits, templates, variations, presets, Magic List, repricing, imports, scans |
+| `inventory` | Catalog items, holds, channel stock, restock, units, sourcing, grading |
+| `orders` | Orders, sales, fulfillment, returns, offers, detected events, tax, books |
+| `marketplaces` | Connected accounts, marketplace catalogs, categories, integrations, market comps |
+| `messaging` | Inbox, conversations, CRM, customers, reputation |
+| `analytics` | Analytics, the action log, seller ops, work assignment |
+| `automation` | Automation rules, workflows, webhooks, AI helpers |
+| `account` | Account, tokens, team, devices, developer apps, sandbox, embeds |
+| `storefront` | Storefronts, seller profile, branding, feeds, lookbooks, discounts, loyalty, drops, live selling |
+| `ads` | Ads, ad billing, listing ads and sponsored ads |
+| `money` | Payouts, funding, the Crossly wallet |
+| `wholesale` | Wholesale store, quotes, drops, terms |
+| `buyer` | Buying-side tools |
+| `world` | Crossly World, Worlds, spatial rooms, showrooms, creator tools |
+| `tcg` | Crossly TCG |
+| `vault-markets` | Vault Markets |
+| `web3` | Web3, the NFT market, CBX, COSM, DAO |
+
+Names combine with commas. An unknown name is an error rather than a smaller set of tools, so a typo cannot hide tools from you.
 
 ## Setting it up in Claude Desktop
 
@@ -63,7 +158,7 @@ Restart Cursor. The tools appear in the Composer's tool list.
 
 ## Minting a PAT
 
-The MCP server authenticates with a Personal Access Token. From **Settings → API & webhooks → Create token**:
+The MCP server authenticates with a Personal Access Token. From **Settings → API & developers → Create token**:
 
 1. Give it a name (e.g. "Claude Desktop on laptop")
 2. Pick the scopes you want — be deliberate
@@ -72,7 +167,7 @@ The MCP server authenticates with a Personal Access Token. From **Settings → A
 
 For a "run my whole store" agent, the `*` (full-access) scope is fine. For more constrained agents, pick narrow scopes — `inventory:read` + `analytics:read` for a read-only assistant; add `listings:write` + `inbox:write` for one that can actually do things.
 
-Every scope is on [Scopes](https://crossly.net/docs/api-scopes); rotation and storage are in [Personal access tokens](https://crossly.net/guides/personal-access-tokens). A `test` token points the server at the [sandbox](https://crossly.net/docs/api-sandbox).
+Every scope is on [Scopes](https://crossly.net/docs/api-scopes); rotation and storage are in [Personal access tokens](https://crossly.net/guides/personal-access-tokens). A `test` token acts on its [sandbox seller](https://crossly.net/docs/api-app-sandbox) only, on the same base URL.
 
 ## What the agent can do
 
@@ -161,11 +256,11 @@ Every write request through MCP supports an `Idempotency-Key` header. The MCP se
 
 ## Building your own MCP client
 
-The server is a standard MCP server (JSON-RPC 2.0 over stdio or HTTP/SSE). Any client implementing the spec — including Telegram bots, Slackbots, and custom CLI tools — works. The official SDK `@crossly/sdk` ([TypeScript SDK](https://crossly.net/docs/api-sdk)) is a thin wrapper around the REST API with typed methods, if you'd rather skip MCP and call the API directly.
+The server is a standard MCP server (JSON-RPC 2.0 over stdio locally, Streamable HTTP at `https://crossly.net/mcp`). Any client implementing the spec — including Telegram bots, Slackbots, and custom CLI tools — works. The official SDK `@crossly/sdk` ([TypeScript SDK](https://crossly.net/docs/api-sdk)) is a thin wrapper around the REST API with typed methods, if you'd rather skip MCP and call the API directly.
 
 ## What's logged
 
-Every MCP call writes to `pat_audit_log` with the tool name, arguments (with secrets redacted), result status, and timestamp. View it at **Settings → API & webhooks → Activity**. Useful for debugging unexpected agent behavior.
+Every MCP call writes to `pat_audit_log` with the tool name, arguments (with secrets redacted), result status, and timestamp. View it at **Settings → API & developers → Activity**. Useful for debugging unexpected agent behavior.
 
 ## Related docs
 

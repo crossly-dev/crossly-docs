@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/world/controls`** — Your world controls settings (look sensitivity, invert look, stick size, left-handed, camera distance, reduced camera motion, tap-to-walk, haptics) and whether you have seen the controls tutorial.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -19,9 +21,9 @@
 | `data.prefs` | object | yes |  |
 | `data.prefs.lookSensitivity` | number | yes | Multiplies the look rate (drag to look). 0.5 - 2. |
 | `data.prefs.invertLook` | boolean | yes | Drag up looks down (both axes flip, as the orbit camera turns as one). |
-| `data.prefs.stickSize` | string | yes |  |
+| `data.prefs.stickSize` | string | yes | One of: `small` \| `large` \| `medium`. |
 | `data.prefs.leftHanded` | boolean | yes | The stick on the right thumb, look on the left. |
-| `data.prefs.cameraDistance` | string | yes | How far the camera sits behind you by default (walls still pull it in). |
+| `data.prefs.cameraDistance` | string | yes | How far the camera sits behind you by default (walls still pull it in). One of: `close` \| `normal` \| `far`. |
 | `data.prefs.reduceCameraMotion` | boolean | yes | No look inertia, no auto-recentre swing, gentler zoom: for motion sensitivity. |
 | `data.prefs.tapToWalk` | boolean | yes | Tap the floor to walk there. |
 | `data.prefs.haptics` | boolean | yes | Short vibrations on arrival and interactions, where the device has them. |
@@ -54,6 +56,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -69,6 +73,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -84,6 +90,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -99,6 +107,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -114,6 +124,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -129,6 +141,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

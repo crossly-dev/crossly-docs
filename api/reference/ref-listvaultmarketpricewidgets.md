@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/vault-markets/price-widgets`** — Your price widgets, newest first, each with its iframe and script-tag snippets. `meta.codes` lists your affiliate codes a widget can link through; `meta.max` is the cap on live widgets.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -18,12 +20,12 @@
 | `data` | ListVaultMarketPriceWidgetsItem[] | yes | The rows. |
 | `data.id` | string | yes |  |
 | `data.name` | string | yes |  |
-| `data.kind` | string | yes |  |
+| `data.kind` | string | yes | One of: `index` \| `mark`. |
 | `data.bookKey` | string | no |  |
 | `data.indexSlug` | string | no |  |
-| `data.range` | string | yes |  |
-| `data.layout` | string | yes |  |
-| `data.theme` | string | yes |  |
+| `data.range` | string | yes | One of: `1y` \| `1m` \| `3m` \| `6m` \| `5y`. |
+| `data.layout` | string | yes | One of: `chart` \| `compact`. |
+| `data.theme` | string | yes | One of: `auto` \| `light` \| `dark`. |
 | `data.affiliateCode` | object | no | The code on the row, and whether the widget links through it now. |
 | `data.affiliateCode.id` | string | yes |  |
 | `data.affiliateCode.code` | string | no |  |
@@ -103,6 +105,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -118,6 +122,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -133,6 +139,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -148,6 +156,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -163,6 +173,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -178,6 +190,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

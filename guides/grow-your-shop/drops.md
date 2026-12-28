@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/drops](https://crossly.net/guides/drops)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 Crossly has two kinds of drop, for two kinds of seller.
 
 |  | Your drops (line and draw) | Brand drops (partner program) |

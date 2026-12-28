@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/docs/api-channel-listings](https://crossly.net/docs/api-channel-listings)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 Crossly can be a **sales channel** for your tool, the way eBay or Shopify is. A seller connects their Crossly account to your app over OAuth, and your app pushes products, prices and stock. Crossly then crossposts each listing to the marketplaces the seller picks.
 
 This page walks through the listing side: categories, item specifics, condition, brand, per-marketplace overrides, shipping and return policies, and bulk create.

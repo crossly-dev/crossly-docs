@@ -3,9 +3,11 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/multi-quantity-and-channels](https://crossly.net/guides/multi-quantity-and-channels)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 If you have ten of the same shirt, you want all ten for sale everywhere, and you never want to sell an eleventh. Crossly does this with one stock count per inventory item, shared by every marketplace you list on. When a unit sells anywhere, the count drops everywhere. When it reaches zero, every listing comes down.
 
-This guide explains how that works on different kinds of marketplaces, what happens when you change stock or restock, and the per-channel controls in **Settings → Channels**: caps, reserves, sell-out behaviour and category exclusions. It also covers **Channel price rules**, which price each marketplace from your main price, and **Match my own lower prices** for the Crossly marketplace (set per store in **Crossly Hub → Storefront → Checkout**).
+This guide explains how that works on different kinds of marketplaces, what happens when you change stock or restock, and the per-account controls in each account's settings on **Settings → Platforms**: caps, reserves, sell-out behaviour, category exclusions and restock. It also covers **Channel price rules** (Pricing policies in **Settings → Policies → Pricing**), which price each marketplace from your main price, and **Match my own lower prices** for the Crossly marketplace (set per store in **Crossly Hub → Storefront → Checkout**).
 
 A **channel** is one connected marketplace account. If you've connected two eBay accounts, each one is a separate channel with its own settings.
 
@@ -53,17 +55,17 @@ If you choose **Not now — inventory only**, your marketplaces keep showing the
 When an item that sold out is back in stock, Crossly brings its listings back:
 
 - **eBay, Etsy, Shopify and Whatnot** come back automatically, as the same listing with the same link. On eBay, a sold-out listing stays in place and comes back with its watchers and history, without using up another listing from your monthly allowance.
-- **Every other marketplace** needs a brand-new listing. With **Republish automatically** on (Settings → Channels, the default), Crossly relists it there by itself. Turn it off and Crossly asks first: the item's page shows **Back in stock** with **Republish**. Choose the marketplaces, or **Select all**, then click **Republish to N platforms**.
+- **Every other marketplace** needs a brand-new listing. With **Republish automatically when stock returns** on for that account (the default; it's in the account's settings on **Settings → Platforms**), Crossly relists it there by itself. Turn it off and Crossly asks first: **Inventory** shows **Waiting for you (N)** with **Review**, the item's page shows **Back in stock** with **Republish**, and your Activity feed gets an alert. Choose the marketplaces, or **Select all**, then click **Republish to N platforms**.
 
-Crossly only republishes automatically where the listing came down because the item sold out or sold elsewhere. Listings you ended yourself are never relisted without asking; they wait on the item's page.
+Crossly only republishes automatically where the listing came down because the item sold out or sold elsewhere. Listings you ended yourself are never relisted without asking; they wait in **Waiting for you** and on the item's page. eBay, Etsy, Shopify and Whatnot accounts show a note instead of the switch, because they bring the same listing back by themselves.
 
-## Per-channel controls (Settings → Channels)
+## Per-account controls (Settings → Platforms)
 
-Go to **Settings → Channels**. Under **Channel inventory** there's one card for each connected channel. A card may show **Slot 2** (or higher) for a second account, **Disconnected**, or **Default**. If you haven't connected anything yet, connect a marketplace under **Settings → Platforms** first.
+Go to **Settings → Platforms** and click the settings (cog) icon on a connected account. The **Inventory and restock** section holds that account's controls, for the store you're in: each store and each account (a second Poshmark account, say) has its own. A section that shows **Default** has nothing changed yet. If you haven't connected anything yet, connect a marketplace on the same page first.
 
 :::stepper
 ::step{title="Choose whether Crossly manages the count"}
-**Sync quantity to this channel** is on by default. Turn it off and Crossly never changes the count on this channel. Selling out still ends the listing there.
+**Sync quantity to this account** is on by default. Turn it off and Crossly never changes the count on this channel. Selling out still ends the listing there.
 ::
 ::step{title="Set a cap (optional)"}
 **Quantity cap** means "show at most this many". Leave it blank to show your real stock. Use it to make stock look scarcer, or to stop one marketplace selling through everything.
@@ -78,13 +80,16 @@ Under **When it sells out here**, pick one of:
 - **Keep it up at quantity 0**, on eBay and Shopify. The listing stays up as sold out and comes back as the same listing when you restock.
 - **Delete the listing**, on Whatnot.
 
-If a marketplace only supports ending, the card says so.
+If a marketplace only supports ending, the section says so.
 ::
 ::step{title="Exclude categories (optional)"}
-Under **Never sync these categories**, type category names separated by commas, for example "Electronics, Trading Cards". Crossly stops managing the count for listings in those categories on this channel. The card also counts listing and set exclusions you've set elsewhere.
+Under **Never sync these categories**, click **Add category** and pick from Crossly's categories (search, or open a category for its subcategories). Each one shows as a chip; click its **×** to remove it. Crossly stops managing the count for listings in those categories on this account. The section also counts listing and set exclusions you've set in **Listings**.
+::
+::step{title="Choose what happens on restock"}
+**Republish automatically when stock returns** is on by default. Turn it off and restocked items wait for you in **Inventory → Waiting for you**. eBay, Etsy, Shopify and Whatnot accounts show a note instead, since they bring the same listing back themselves.
 ::
 ::step{title="Save"}
-Click **Save**. To undo everything on a card, click the reset icon (**Reset to defaults**).
+Click **Save**. To undo everything for the account, click the reset icon (**Reset to defaults**).
 ::
 :::
 
@@ -107,23 +112,23 @@ Turning off sync, or excluding a category, stops Crossly managing that channel's
 
 ## Channel price rules
 
-Channel price rules price each marketplace from your main listing price, so you can cover a higher fee on one marketplace or round prices automatically. Go to **Settings → Channels**, find **Channel price rules** under the channel cards, and click **Add rule**.
+Channel price rules price each marketplace from your main listing price, so you can cover a higher fee on one marketplace or round prices automatically. They are **Pricing policies** now: go to **Settings → Policies → Pricing** and click **New**.
 
 | Field | What it does |
 | --- | --- |
-| **Marketplace** | The marketplace the rule applies to. |
-| **Account** | **All accounts**, or one account (Account 1–5). |
-| **Category (optional)** | Applies only to listings in this category and below it, for example `Women > Shoes`. |
-| **Markup / markdown %** | For example `10` to add 10%, or `-5` to take off 5%. |
-| **Fixed amount** | Added after the percentage, for example `2.50`. |
-| **Price ending** | **No rounding**, **Up to .99**, **Up to .95** or **Up to a whole number**. |
-| **List in currency** | **The listing's own currency**, or a currency to convert into at the daily exchange rate. |
-| **Exchange-rate buffer %** | Appears when you convert. Adds a margin against exchange-rate swings. |
-| **Minimum price** / **Maximum price** | A floor and a ceiling. |
+| **Adjust by** | A percent: `10` adds 10%, `-5` takes off 5%. |
+| **Then add** | A fixed amount added after the percentage, for example `2.50`. |
+| **Price ending** | **Exact (to the cent)**, **Ends in .99**, **Ends in .95** or **Whole amount**. |
+| **Never below** / **Never above** | A floor and a ceiling. |
+| **List in** | Blank for the listing's own currency, or a 3-letter currency to convert into at the daily exchange rate. |
+| **Buffer on the rate** | Adds a margin against exchange-rate swings when you convert. |
+| **Category overrides** | A different adjustment for a category branch, for example `Women > Shoes`. Blank fields use the main adjustment. |
 
-Crossly applies the steps in this order: convert the currency (with buffer), apply the percentage, add the fixed amount, round up, then apply the maximum and minimum. Amounts are in the marketplace's currency. Click **Save rule**.
+Then, under **Where this applies** on the policy's page, choose **Use this policy** on each marketplace account it should price.
 
-Each saved rule shows a one-line summary, an on/off switch and **Delete rule**. Rules apply whenever Crossly publishes a listing or updates its main price. The listing form shows each marketplace tab's price after the rule.
+Crossly applies the steps in this order: convert the currency (with buffer), apply the percentage, add the fixed amount, round up, then apply the maximum and minimum. Amounts are in the marketplace's currency.
+
+Each pricing policy shows a one-line summary in the list; open it to switch it **On** or off, or to delete it. Pricing policies apply whenever Crossly publishes a listing or updates its main price. The listing form shows each marketplace tab's price after the rule.
 
 :::hint{style="success" kind="tip" title="Your own price wins"}
 A price you type on a listing's marketplace tab always overrides the rule for that listing. Use rules for the general case and type a price for the exceptions. For more pricing options, see [Pricing tools](https://crossly.net/guides/pricing-tools).
@@ -147,7 +152,7 @@ No. Every marketplace shows the same real stock. Stock only drops when something
 :::
 
 :::expandable{title="Can I keep 2 units for my own website and let marketplaces sell the rest?"}
-Yes. Set **Buffer (hold back)** to 2 on each marketplace channel in **Settings → Channels**. Your own store's channel keeps showing the full count.
+Yes. Set **Buffer (hold back)** to 2 in each marketplace account's settings on **Settings → Platforms**. Your own store's channel keeps showing the full count.
 :::
 
 :::expandable{title="Why didn't my eBay listing end when it sold out?"}

@@ -7,11 +7,44 @@
 
 **`POST https://crossly.net/api/v1/vault-markets/entities/{id}/members`** — Admin: invite a Crossly user by email as admin, trader, risk, ops or viewer (a viewer can never place an order), with optional limits and sub-accounts.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Parameters
 
 | Name | In | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | `id` | path | string | yes |  |
+
+### Request body (`application/json`)
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `email` | string | yes |  |
+| `role` | string | yes | One of: `viewer` \| `trader` \| `admin` \| `ops` \| `risk`. |
+| `limits` | object | no |  |
+| `limits.maxOrderNotionalCents` | number | no |  |
+| `limits.maxUnitsPerKey` | number | no |  |
+| `limits.maxGrossCents` | number | no |  |
+| `limits.maxNetCents` | number | no |  |
+| `limits.maxLeverageX100` | number | no |  |
+| `subaccountIds` | string[] | no |  |
+
+```json
+{
+  "email": "string",
+  "role": "viewer",
+  "limits": {
+    "maxOrderNotionalCents": 0,
+    "maxUnitsPerKey": 0,
+    "maxGrossCents": 0,
+    "maxNetCents": 0,
+    "maxLeverageX100": 0
+  },
+  "subaccountIds": [
+    "string"
+  ]
+}
+```
 
 ### Responses
 
@@ -94,6 +127,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -109,6 +144,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -124,6 +161,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -139,6 +178,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -154,6 +195,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -169,6 +212,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -181,7 +226,9 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
 
 ```curl
 curl -X POST "https://crossly.net/api/v1/vault-markets/entities/{id}/members" \
-  -H "Authorization: Bearer $CROSSLY_API_KEY"
+  -H "Authorization: Bearer $CROSSLY_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"email":"string","role":"viewer","limits":{"maxOrderNotionalCents":0,"maxUnitsPerKey":0,"maxGrossCents":0,"maxNetCents":0,"maxLeverageX100":0},"subaccountIds":["string"]}'
 ```
 
 **TypeScript**
@@ -191,7 +238,9 @@ const res = await fetch('https://crossly.net/api/v1/vault-markets/entities/{id}/
   method: 'POST',
   headers: {
     'Authorization': 'Bearer $CROSSLY_API_KEY',
+    'Content-Type': 'application/json',
   },
+  body: JSON.stringify({"email":"string","role":"viewer","limits":{"maxOrderNotionalCents":0,"maxUnitsPerKey":0,"maxGrossCents":0,"maxNetCents":0,"maxLeverageX100":0},"subaccountIds":["string"]}),
 });
 const data = await res.json();
 ```
@@ -206,7 +255,9 @@ res = requests.request(
     "https://crossly.net/api/v1/vault-markets/entities/{id}/members",
     headers={
     "Authorization": "Bearer $CROSSLY_API_KEY",
+    "Content-Type": "application/json",
     },
+    json={"email": "string", "role": "viewer", "limits": {"maxOrderNotionalCents": 0, "maxUnitsPerKey": 0, "maxGrossCents": 0, "maxNetCents": 0, "maxLeverageX100": 0}, "subaccountIds": ["string"]},
 )
 data = res.json()
 ```
@@ -220,11 +271,13 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"strings"
 )
 
 func main() {
-	req, _ := http.NewRequest("POST", "https://crossly.net/api/v1/vault-markets/entities/{id}/members", nil)
+	req, _ := http.NewRequest("POST", "https://crossly.net/api/v1/vault-markets/entities/{id}/members", strings.NewReader(`{"email":"string","role":"viewer","limits":{"maxOrderNotionalCents":0,"maxUnitsPerKey":0,"maxGrossCents":0,"maxNetCents":0,"maxLeverageX100":0},"subaccountIds":["string"]}`))
 	req.Header.Set("Authorization", "Bearer $CROSSLY_API_KEY")
+	req.Header.Set("Content-Type", "application/json")
 	res, _ := http.DefaultClient.Do(req)
 	defer res.Body.Close()
 	body, _ := io.ReadAll(res.Body)
@@ -240,7 +293,8 @@ $ch = curl_init();
 curl_setopt($ch, CURLOPT_URL, 'https://crossly.net/api/v1/vault-markets/entities/{id}/members');
 curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'POST');
 curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-curl_setopt($ch, CURLOPT_HTTPHEADER, ['Authorization: Bearer $CROSSLY_API_KEY']);
+curl_setopt($ch, CURLOPT_HTTPHEADER, ['Authorization: Bearer $CROSSLY_API_KEY', 'Content-Type: application/json']);
+curl_setopt($ch, CURLOPT_POSTFIELDS, '{"email":"string","role":"viewer","limits":{"maxOrderNotionalCents":0,"maxUnitsPerKey":0,"maxGrossCents":0,"maxNetCents":0,"maxLeverageX100":0},"subaccountIds":["string"]}');
 $response = curl_exec($ch);
 curl_close($ch);
 echo $response;
@@ -255,6 +309,8 @@ require 'uri'
 uri = URI('https://crossly.net/api/v1/vault-markets/entities/{id}/members')
 req = Net::HTTP::Post.new(uri)
 req['Authorization'] = 'Bearer $CROSSLY_API_KEY'
+req['Content-Type'] = 'application/json'
+req.body = '{"email":"string","role":"viewer","limits":{"maxOrderNotionalCents":0,"maxUnitsPerKey":0,"maxGrossCents":0,"maxNetCents":0,"maxLeverageX100":0},"subaccountIds":["string"]}'
 res = Net::HTTP.start(uri.hostname, uri.port, use_ssl: uri.scheme == 'https') do |http|
   http.request(req)
 end
@@ -272,7 +328,8 @@ HttpClient client = HttpClient.newHttpClient();
 HttpRequest request = HttpRequest.newBuilder()
     .uri(URI.create("https://crossly.net/api/v1/vault-markets/entities/{id}/members"))
     .header("Authorization", "Bearer $CROSSLY_API_KEY")
-    .method("POST", BodyPublishers.noBody())
+    .header("Content-Type", "application/json")
+    .method("POST", BodyPublishers.ofString("{\"email\":\"string\",\"role\":\"viewer\",\"limits\":{\"maxOrderNotionalCents\":0,\"maxUnitsPerKey\":0,\"maxGrossCents\":0,\"maxNetCents\":0,\"maxLeverageX100\":0},\"subaccountIds\":[\"string\"]}"))
     .build();
 HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
 System.out.println(response.body());

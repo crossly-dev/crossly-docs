@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/cardmarket](https://crossly.net/guides/cardmarket)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 Cardmarket is Europe's biggest marketplace for trading card singles (Magic, Pokémon, Yu-Gi-Oh and more). Stock on Cardmarket attaches to a product in Cardmarket's own catalogue, and everything is priced in **euros**.
 
 Cardmarket is **live** in Crossly. You connect with the four values from a "Dedicated App" you create in your own Cardmarket account; nobody needs to approve Crossly.

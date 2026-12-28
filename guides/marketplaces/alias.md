@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/alias](https://crossly.net/guides/alias)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 Alias is the seller platform behind both **GOAT** and **Stadium Goods**. One Alias account (and one token) sells into both marketplaces; each sale tells you which one it came through. Items are authenticated: you ship to an authentication facility, not to the buyer.
 
 Alias is **live** in Crossly. You connect with a personal access token from Alias's token manager.

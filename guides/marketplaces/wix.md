@@ -3,16 +3,18 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/wix](https://crossly.net/guides/wix)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 Wix Stores is the online store built into Wix websites. Connected to Crossly, your Wix store becomes one more channel sharing your inventory: publish products from Crossly, and sales anywhere update stock everywhere.
 
-Wix is **by request** in Crossly. The integration is built and works through Wix's official API; access is opened account by account, so request it from the Wix Stores card.
+Wix connects through Wix's official API with Crossly's own Wix app: click **Connect** on the Wix Stores card.
 
 ## At a glance
 
 |  | Wix Stores in Crossly |
 | --- | --- |
 | How it connects | Sign in with Wix (official authorization) through Crossly's Wix app |
-| Status | By request |
+| Status | Connect |
 | Listings | Create, edit, end, reactivate |
 | Sale detection | Crossly checks your store for new orders about every 5 minutes |
 | Orders | Add tracking, cancel |
@@ -21,14 +23,7 @@ Wix is **by request** in Crossly. The integration is built and works through Wix
 
 ## Connect Wix
 
-In **Settings → Platforms**, the Wix Stores card shows **Connect** if access is already open for you, or **By request** with a **Request** button.
-
-- **Request**: click **Request**, then **Request access**. The team replies within one business day and opens Wix for your account.
-- **Connect**: once access is open, click **Connect**, sign in to Wix, pick your site and approve Crossly. You're sent back to **Settings → Platforms** with the card showing **Connected**.
-
-:::hint{style="info" title="About \"Use my own app\""}
-The card may also show a **Use my own app** link. For Wix Stores, connecting always runs through Crossly's own Wix app, so saving your own app's ID and secret doesn't open access by itself. Use **Request** instead.
-:::
+In **Settings → Platforms**, click **Connect** on the Wix Stores card, sign in to Wix, pick your site and approve Crossly. You're sent back to **Settings → Platforms** with the account listed on the card. To link a second Wix site, click **Add account**.
 
 After connecting, choose how far back to import (**None** to **All time**).
 

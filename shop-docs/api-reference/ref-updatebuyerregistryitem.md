@@ -7,12 +7,26 @@
 
 **`PUT https://crossly.net/api/v1/buyer/registries/{id}/items/{platformListingId}`** — How many of an item you want (1–50).
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/shop/docs/llms.txt](https://crossly.net/shop/docs/llms.txt).
+
 ### Parameters
 
 | Name | In | Type | Required | Description |
 | --- | --- | --- | --- | --- |
 | `id` | path | string | yes |  |
 | `platformListingId` | path | string | yes |  |
+
+### Request body (`application/json`)
+
+| Field | Type | Required | Description |
+| --- | --- | --- | --- |
+| `desired` | number | yes |  |
+
+```json
+{
+  "desired": 0
+}
+```
 
 ### Responses
 
@@ -44,6 +58,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -59,6 +75,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -74,6 +92,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -89,6 +109,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -104,6 +126,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -119,6 +143,8 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -131,7 +157,9 @@ Fields: as for `400` of `GET /v1/buyer/profile`.
 
 ```curl
 curl -X PUT "https://crossly.net/api/v1/buyer/registries/{id}/items/{platformListingId}" \
-  -H "Authorization: Bearer $CROSSLY_API_KEY"
+  -H "Authorization: Bearer $CROSSLY_API_KEY" \
+  -H "Content-Type: application/json" \
+  -d '{"desired":0}'
 ```
 
 **TypeScript**
@@ -141,7 +169,9 @@ const res = await fetch('https://crossly.net/api/v1/buyer/registries/{id}/items/
   method: 'PUT',
   headers: {
     'Authorization': 'Bearer $CROSSLY_API_KEY',
+    'Content-Type': 'application/json',
   },
+  body: JSON.stringify({"desired":0}),
 });
 const data = await res.json();
 ```
@@ -156,7 +186,9 @@ res = requests.request(
     "https://crossly.net/api/v1/buyer/registries/{id}/items/{platformListingId}",
     headers={
     "Authorization": "Bearer $CROSSLY_API_KEY",
+    "Content-Type": "application/json",
     },
+    json={"desired": 0},
 )
 data = res.json()
 ```
@@ -170,11 +202,13 @@ import (
 	"fmt"
 	"io"
 	"net/http"
+	"strings"
 )
 
 func main() {
-	req, _ := http.NewRequest("PUT", "https://crossly.net/api/v1/buyer/registries/{id}/items/{platformListingId}", nil)
+	req, _ := http.NewRequest("PUT", "https://crossly.net/api/v1/buyer/registries/{id}/items/{platformListingId}", strings.NewReader(`{"desired":0}`))
 	req.Header.Set("Authorization", "Bearer $CROSSLY_API_KEY")
+	req.Header.Set("Content-Type", "application/json")
 	res, _ := http.DefaultClient.Do(req)
 	defer res.Body.Close()
 	body, _ := io.ReadAll(res.Body)
@@ -190,7 +224,8 @@ $ch = curl_init();
 curl_setopt($ch, CURLOPT_URL, 'https://crossly.net/api/v1/buyer/registries/{id}/items/{platformListingId}');
 curl_setopt($ch, CURLOPT_CUSTOMREQUEST, 'PUT');
 curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
-curl_setopt($ch, CURLOPT_HTTPHEADER, ['Authorization: Bearer $CROSSLY_API_KEY']);
+curl_setopt($ch, CURLOPT_HTTPHEADER, ['Authorization: Bearer $CROSSLY_API_KEY', 'Content-Type: application/json']);
+curl_setopt($ch, CURLOPT_POSTFIELDS, '{"desired":0}');
 $response = curl_exec($ch);
 curl_close($ch);
 echo $response;
@@ -205,6 +240,8 @@ require 'uri'
 uri = URI('https://crossly.net/api/v1/buyer/registries/{id}/items/{platformListingId}')
 req = Net::HTTP::Put.new(uri)
 req['Authorization'] = 'Bearer $CROSSLY_API_KEY'
+req['Content-Type'] = 'application/json'
+req.body = '{"desired":0}'
 res = Net::HTTP.start(uri.hostname, uri.port, use_ssl: uri.scheme == 'https') do |http|
   http.request(req)
 end
@@ -222,7 +259,8 @@ HttpClient client = HttpClient.newHttpClient();
 HttpRequest request = HttpRequest.newBuilder()
     .uri(URI.create("https://crossly.net/api/v1/buyer/registries/{id}/items/{platformListingId}"))
     .header("Authorization", "Bearer $CROSSLY_API_KEY")
-    .method("PUT", BodyPublishers.noBody())
+    .header("Content-Type", "application/json")
+    .method("PUT", BodyPublishers.ofString("{\"desired\":0}"))
     .build();
 HttpResponse<String> response = client.send(request, HttpResponse.BodyHandlers.ofString());
 System.out.println(response.body());

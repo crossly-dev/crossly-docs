@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/shop/docs/monitors](https://crossly.net/shop/docs/monitors)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/shop/docs/llms.txt](https://crossly.net/shop/docs/llms.txt).
+
 A monitor is a saved question — "tell me when this happens" — that Crossly answers on its own timer. Instead of asking the catalog every few seconds whether anything new listed, you create a monitor once and Crossly tells you when it matches.
 
 Creating one takes a single request. There is no review step or approval queue; it works immediately.

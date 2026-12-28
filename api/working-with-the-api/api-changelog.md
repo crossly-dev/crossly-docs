@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/docs/api-changelog](https://crossly.net/docs/api-changelog)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 Generated from the OpenAPI specs at every release: what was added, changed, deprecated or removed in the seller and buyer APIs. Product news for sellers is in the [Crossly changelog](https://crossly.net/changelog); this page is the API's own record.
 
 `/v1` is additive-only. A removal or a newly required field is a defect, and anything listed under **Breaking** is reverted or moved to `/v2`. Breaking changes go to `/v2` with at least six months' notice, announced with `Deprecation` and `Sunset` headers on the affected operations.

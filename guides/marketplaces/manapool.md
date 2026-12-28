@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/manapool](https://crossly.net/guides/manapool)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 Mana Pool is a marketplace for Magic: The Gathering singles with low fees. Every listing must resolve to a card in Mana Pool's catalog, so, like TCGplayer, you pick the exact card rather than writing a free-form listing.
 
 Mana Pool is **live** in Crossly. You connect with an access token you create in your own Mana Pool account.

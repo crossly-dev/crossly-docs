@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/docs/api-inventory](https://crossly.net/docs/api-inventory)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 `inventory_items` are the canonical record of _what you own_. They're platform-agnostic: one row per physical SKU, with default title / price / description / images that flow into every platform-specific listing. When you crosspost (see [Listings](https://crossly.net/docs/api-listings)) the listing inherits these defaults and you can override per platform.
 
 Required scope: `inventory:read` for reads, `inventory:write` for mutations.
@@ -16,8 +18,6 @@ A single inventory item has the following fields. Defaults are applied server-si
 | `id` | UUID | Server-assigned. |
 | `userId` | UUID | Always your user — read-only. |
 | `defaultTitle` | string (1–140) | **Required on create.** The headline shown in lists and used as the listing title fallback. |
-| `defaultDescription` | string (≤8000) \| null | Markdown allowed — most platforms strip it; eBay and Etsy preserve it. |
-| `defaultPrice` | decimal string \| null | Sent as a string to avoid float drift (`"84.00"`). |
 | `originalPrice` | decimal string \| null | MSRP / "compare at" — used as a strike-through anchor on platforms that show it. |
 | `brand` | string (≤80) \| null | Free text. Use canonical names where possible — see `GET /v1/brands`. |
 | `size` | string (≤40) \| null | Platform-mappable. `"M"`, `"32x32"`, `"US 9.5"`, etc. |
@@ -68,8 +68,6 @@ Response:
       "id": "3f4a7d9c-2b8e-4a1f-9c6d-1e2f3a4b5c6d",
       "userId": "b2c4e6a8-1d3f-4567-89ab-cdef01234567",
       "defaultTitle": "Vintage Levi's 501 Selvedge — 32x32",
-      "defaultDescription": "1990s Big E redline, hemmed to 32. Honest fades.",
-      "defaultPrice": "84.00",
       "originalPrice": "120.00",
       "brand": "Levi's",
       "size": "32x32",
@@ -175,6 +173,8 @@ Content-Type: application/json
 Idempotency-Key: <uuid>   # recommended
 ```
 
+Price and description are not inventory fields: they are listing facts (one item can sell at different prices on different marketplaces), set in `data` on `POST /v1/listings` and `PATCH /v1/listings/:id`. `defaultPrice` and `defaultDescription` were removed from inventory items and are ignored if sent.
+
 `defaultTitle` is the only strictly required field. Everything else is optional — the server fills sensible defaults (quantity `1`, status `active`, empty arrays for `color` / `tags` / `labels` / `images`).
 
 ```bash
@@ -184,8 +184,6 @@ curl -X POST https://crossly.net/api/v1/inventory \
   -H "Idempotency-Key: 7c2f5a8b-9d1e-4f3a-b6c2-8e9d0f1a2b3c" \
   -d '{
     "defaultTitle": "Acne Studios Wool Crewneck — M",
-    "defaultDescription": "Charcoal merino, slim fit, lightly worn. Two seasons.",
-    "defaultPrice": 168,
     "originalPrice": 380,
     "brand": "Acne Studios",
     "size": "M",
@@ -218,7 +216,7 @@ Partial update — send only the fields you want to change. Empty body returns `
 curl -X PATCH https://crossly.net/api/v1/inventory/3f4a7d9c-2b8e-4a1f-9c6d-1e2f3a4b5c6d \
   -H "Authorization: Bearer $CROSSLY_PAT" \
   -H "Content-Type: application/json" \
-  -d '{ "defaultPrice": 78, "tags": ["denim", "vintage", "made-in-usa", "price-drop"] }'
+  -d '{ "quantity": 2, "tags": ["denim", "vintage", "made-in-usa"] }'
 ```
 
 **Updating the inventory item does not push the change to platform listings.** Use `PATCH /v1/listings/:id` to propagate edits to active listings. See [Listings](https://crossly.net/docs/api-listings).
@@ -296,7 +294,6 @@ const item = await crossly.inventory.get('3f4a7d9c-2b8e-4a1f-9c6d-1e2f3a4b5c6d')
 const created = await crossly.inventory.create(
   {
     defaultTitle: "Acne Studios Wool Crewneck — M",
-    defaultPrice: 168,
     brand: 'Acne Studios',
     condition: 'like_new',
     images: ['https://cdn.crossly.app/u/9c3e/acne-crew-front.jpg'],
@@ -305,7 +302,7 @@ const created = await crossly.inventory.create(
 );
 
 // Update
-await crossly.inventory.update(created.id as string, { defaultPrice: 158 });
+await crossly.inventory.update(created.id as string, { quantity: 2 });
 
 // Activity
 const events = await crossly.inventory.getActivity(created.id as string, { limit: 25 });
@@ -327,7 +324,7 @@ The undo of archiving. Each archived item returns to `active` when it has units 
 
 | Endpoint | What it does |
 | --- | --- |
-| `POST /v1/inventory/bulk-quantity` | Set, add or subtract stock across many items in one write; live listings follow. |
+| `POST /v1/inventory/bulk-quantity` | Set, add or subtract stock across many items in one write, or set a different stock on each (`{"mode":"set","items":[{"id","quantity"}]}`, up to 5,000, each id once); live listings follow. |
 | `POST /v1/inventory/bulk-archive`, `…/bulk-delete` | Archive (soft) or delete many items; delete unlinks their listings. |
 | `POST /v1/inventory/merge` | Merge items that are the same physical item into one (stock is not summed). |
 | `POST /v1/inventory/csv/import`, `…/csv/export` | CSV round trip. Rows whose `sku` matches an existing item update it; `dryRun` previews. |

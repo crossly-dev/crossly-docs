@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/vault-markets/p2p/loans`** — Your P2P loans as borrower and/or lender (`role`), live by default (`status`): what is owed now, daily interest, the refinancing auction when called, and the item mark for information only (it never triggers anything).
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -20,8 +22,8 @@
 | `data.label` | string | no |  |
 | `data.imageUrl` | string | no |  |
 | `data.id` | string | yes |  |
-| `data.role` | string | yes |  |
-| `data.status` | string | yes |  |
+| `data.role` | string | yes | One of: `viewer` \| `borrower` \| `lender`. |
+| `data.status` | string | yes | One of: `active` \| `cancelled` \| `funding` \| `auction` \| `repaid` \| `foreclosed` \| `repaying` \| `refinancing` \| `refi_pending` \| `refinanced`. |
 | `data.closeReason` | string | no |  |
 | `data.bookKey` | string | yes |  |
 | `data.vaultItemId` | string | yes |  |
@@ -41,7 +43,7 @@
 | `data.createdAt` | string | yes |  |
 | `data.auction` | object | no |  |
 | `data.auction.payoffNowCents` | number | no |  |
-| `data.auction.phase` | string | yes |  |
+| `data.auction.phase` | string | yes | One of: `running` \| `none` \| `ended`. |
 | `data.auction.rateBps` | number | no |  |
 | `data.auction.startAprBps` | number | no |  |
 | `data.auction.ceilingBps` | number | yes |  |
@@ -50,7 +52,7 @@
 | `data.auction.msLeft` | number | no |  |
 | `data.refiAuction` | object | no |  |
 | `data.refiAuction.payoffNowCents` | number | no |  |
-| `data.refiAuction.phase` | string | yes |  |
+| `data.refiAuction.phase` | string | yes | One of: `running` \| `none` \| `ended`. |
 | `data.refiAuction.rateBps` | number | no |  |
 | `data.refiAuction.startAprBps` | number | no |  |
 | `data.refiAuction.ceilingBps` | number | yes |  |
@@ -100,7 +102,7 @@
       "createdAt": "string",
       "auction": {
         "payoffNowCents": 0,
-        "phase": "none",
+        "phase": "running",
         "rateBps": 0,
         "startAprBps": 0,
         "ceilingBps": 0,
@@ -110,7 +112,7 @@
       },
       "refiAuction": {
         "payoffNowCents": 0,
-        "phase": "none",
+        "phase": "running",
         "rateBps": 0,
         "startAprBps": 0,
         "ceilingBps": 0,
@@ -145,6 +147,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -160,6 +164,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -175,6 +181,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -190,6 +198,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -205,6 +215,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -220,6 +232,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

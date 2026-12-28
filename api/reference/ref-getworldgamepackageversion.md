@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/world/games/packages/{id}/versions`** — Every version of one of your Classic games: draft, pending, approved, rejected, withdrawn or cancelled, which one is live, its documents and report.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Parameters
 
 | Name | In | Type | Required | Description |
@@ -30,7 +32,7 @@
 | `data.versions` | GetWorldGamePackageVersionResponseDataVersions[] | yes |  |
 | `data.versions.id` | string | yes |  |
 | `data.versions.semver` | string | yes |  |
-| `data.versions.state` | string | yes |  |
+| `data.versions.state` | string | yes | One of: `draft` \| `pending` \| `cancelled` \| `approved` \| `rejected` \| `withdrawn`. |
 | `data.versions.live` | boolean | yes |  |
 | `data.versions.note` | string | no |  |
 | `data.versions.decidedAt` | string | no |  |
@@ -51,7 +53,7 @@
       {
         "id": "string",
         "semver": "string",
-        "state": "pending",
+        "state": "draft",
         "live": true,
         "note": "string",
         "decidedAt": "2024-01-01T00:00:00Z",
@@ -76,6 +78,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -91,6 +95,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -106,6 +112,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -121,6 +129,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -136,6 +146,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -151,6 +163,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

@@ -7,6 +7,8 @@
 
 **`POST https://crossly.net/api/v1/vault-markets/price-widgets`** — Make a price widget for one vault market (`kind` mark + `bookKey`) or one public index (`kind` index + `indexSlug`): range, layout (compact or chart), theme (auto, light, dark), optionally your own affiliate code for the link back and the sites allowed to show it (empty = any). Returns the widget with its snippets.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -17,12 +19,12 @@
 | --- | --- | --- | --- |
 | `id` | string | yes |  |
 | `name` | string | yes |  |
-| `kind` | string | yes |  |
+| `kind` | string | yes | One of: `index` \| `mark`. |
 | `bookKey` | string | no |  |
 | `indexSlug` | string | no |  |
-| `range` | string | yes |  |
-| `layout` | string | yes |  |
-| `theme` | string | yes |  |
+| `range` | string | yes | One of: `1y` \| `1m` \| `3m` \| `6m` \| `5y`. |
+| `layout` | string | yes | One of: `chart` \| `compact`. |
+| `theme` | string | yes | One of: `auto` \| `light` \| `dark`. |
 | `affiliateCode` | object | no | The code on the row, and whether the widget links through it now. |
 | `affiliateCode.id` | string | yes |  |
 | `affiliateCode.code` | string | no |  |
@@ -83,6 +85,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -98,6 +102,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -113,6 +119,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -128,6 +136,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -143,6 +153,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -158,6 +170,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

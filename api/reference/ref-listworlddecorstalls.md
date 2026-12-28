@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/world/decor/stalls`** — Your stall bookings, to dress their booths.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -38,37 +40,40 @@
 | `data.id` | string | yes |  |
 | `data.street` | string | yes |  |
 | `data.spotIndex` | number | yes |  |
-| `data.unit` | string | yes |  |
+| `data.unit` | string | yes | One of: `day` \| `event`. |
 | `data.units` | CreateStallBookResponseBookingUnits[] | yes |  |
 | `data.units.key` | string | yes |  |
 | `data.units.startsAt` | string | yes |  |
 | `data.units.endsAt` | string | yes |  |
 | `data.units.cents` | number | yes |  |
 | `data.units.externalId` | string | no | CBX only: the spend's external id for this unit (one spend per unit). |
+| `data.units.paymentId` | string | no | CBX only, booked since gap 6: this unit's world_payments row (refunds go through refundWorld). |
 | `data.startsAt` | string | yes |  |
 | `data.endsAt` | string | yes |  |
-| `data.status` | string | yes |  |
-| `data.rail` | string | yes |  |
+| `data.status` | string | yes | One of: `cancelled` \| `ended` \| `booked` \| `folded`. |
+| `data.rail` | string | yes | One of: `card` \| `cbx` \| `bucks`. |
 | `data.owner` | object | yes |  |
 | `data.owner.kind` | string | yes |  |
 | `data.owner.isCrossly` | boolean | yes |  |
 | `data.quote` | object | yes |  |
-| `data.quote.rate` | string | yes | 'day' rate or 'night' rate, per unit. |
+| `data.quote.rate` | string | yes | 'day' rate or 'night' rate, per unit. One of: `day` \| `night`. |
 | `data.quote.count` | number | yes |  |
 | `data.quote.unitCents` | number[] | yes | What each unit costs, in order. |
 | `data.quote.lines` | ListStallMineItemQuoteLines[] | yes |  |
 | `data.quote.totalCents` | number | yes |  |
 | `data.quote.premiumMultiplier` | number | yes |  |
 | `data.quote.demandPricing` | boolean | yes |  |
-| `data.quote.mode` | string | yes |  |
+| `data.quote.mode` | string | yes | One of: `both` \| `share` \| `rent`. |
 | `data.quote.shareBps` | number | yes | Owner's share of stall sales, bps; 0 in rent mode. |
 | `data.totalCents` | number | yes |  |
 | `data.refundedCents` | number | yes |  |
 | `data.cancellable` | boolean | yes |  |
 | `data.listingIds` | string[] | yes |  |
+| `data.boothKind` | string | yes | One of: `cart` \| `booth` \| `pavilion`. |
+| `data.capacity` | number | yes |  |
 | `data.awning` | object | no |  |
-| `data.awning.colour` | string | yes |  |
-| `data.awning.pattern` | string | yes |  |
+| `data.awning.colour` | string | yes | One of: `charcoal` \| `red` \| `orange` \| `yellow` \| `green` \| `teal` \| `blue` \| `purple` \| `pink` \| `cream`. |
+| `data.awning.pattern` | string | yes | One of: `check` \| `stripe` \| `solid` \| `scallop`. |
 | `data.booth` | object | no |  |
 | `data.booth.canopy` | string | no |  |
 | `data.booth.pattern` | string | no | A PREMIUM awning pattern; `plain` (free) defers to the booking's awning pattern. |
@@ -127,13 +132,14 @@
           "startsAt": "string",
           "endsAt": "string",
           "cents": 0,
-          "externalId": "string"
+          "externalId": "string",
+          "paymentId": "string"
         }
       ],
       "startsAt": "string",
       "endsAt": "string",
       "status": "cancelled",
-      "rail": "cbx",
+      "rail": "card",
       "owner": {
         "kind": "string",
         "isCrossly": true
@@ -153,7 +159,7 @@
         "totalCents": 0,
         "premiumMultiplier": 0,
         "demandPricing": true,
-        "mode": "share",
+        "mode": "both",
         "shareBps": 0
       },
       "totalCents": 0,
@@ -162,6 +168,8 @@
       "listingIds": [
         "string"
       ],
+      "boothKind": "cart",
+      "capacity": 0,
       "awning": {
         "colour": "charcoal",
         "pattern": "check"
@@ -201,6 +209,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -216,6 +226,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -231,6 +243,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -246,6 +260,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -261,6 +277,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -276,6 +294,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/cbx-whitepaper](https://crossly.net/guides/cbx-whitepaper)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 Most marketplace cashback is a liability the issuer hopes nobody claims. CBX is funded up front instead. This page explains the mechanism, states what that costs, and is explicit about the one constraint no amount of engineering removes.
 
 It is a design document rather than a pitch. The two sections worth your time if you only read two are **What this costs** and **Where this breaks**.

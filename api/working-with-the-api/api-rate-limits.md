@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/docs/api-rate-limits](https://crossly.net/docs/api-rate-limits)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 Every `/api/v1` request is counted against a **per-minute quota** (fixed 60-second windows) for the credential that made it:
 
 | Bucket | Writes / minute (`POST` `PATCH` `PUT` `DELETE`) | Reads / minute (`GET`) |
@@ -91,6 +93,43 @@ A request that keeps failing the same way will not start succeeding by itself. W
 ```
 
 The first pause is 60 seconds and it doubles each time the storm resumes, up to an hour. Any successful request on the route ends it. A `404` counts per URL, so looking up many different missing ids is never a storm. Fix the cause named in the original error (for a `402 plan_limit_reached`, `details.resetsAt` says when the monthly quota resets) instead of retrying.
+
+### Refusals only the seller can clear
+
+Some refusals cannot change until the **seller** does something: `storefront_requirements_missing` (payouts, a ship-from address or a policy not set up), `storefront_required`, `plan_limit_reached`, `outside_app_allowance_scope`, `shop_selling_limit_reached` and `selling_cap_reached`. For these the count is per day, not per ten minutes: more than 3 identical refusals for one seller on one route within 24 hours, however far apart, pause that route for that seller for 15 minutes, doubling each time it resumes, up to 6 hours. The `429` repeats the original refusal and its steps:
+
+```json
+{
+  "error": {
+    "code": "retry_storm",
+    "message": "This request was refused 4 times with storefront_requirements_missing: \"Finish payouts setup so you can receive money. Finish this to publish on Crossly.\". It will keep failing until the seller does this: Finish payouts setup. Stop retrying it; show the seller the step (details.requirements). The pause lifts right away once the seller does it; otherwise try again after 900s.",
+    "retryable": false,
+    "docsUrl": "https://crossly.net/docs/api-errors#retry_storm",
+    "details": {
+      "repeatedCode": "storefront_requirements_missing",
+      "route": "POST /api/v1/storefronts/:id/publish",
+      "retryAfterSeconds": 900,
+      "threshold": 3,
+      "count": 4,
+      "repeatedMessage": "Finish payouts setup so you can receive money. Finish this to publish on Crossly.",
+      "requirements": [{ "id": "payouts", "label": "Finish payouts setup", "url": "https://crossly.net/hub/payouts" }]
+    }
+  }
+}
+```
+
+The pause is per app and per seller: the seller using Crossly themselves, and other sellers using your app, are never affected. Crossly also tells the seller in their notifications that your app is waiting on them (at most once a day per step), so the right move is to show `details.requirements` in your app and wait, not to retry on a timer.
+
+**Fixing the step lifts the pause right away.** You never wait out the rest of a pause after the seller acts. The pause (and its count) ends the moment Crossly sees the fix:
+
+| The seller (or Crossly staff) | Lifts pauses on |
+| --- | --- |
+| Finishes payouts setup, or completes the last missing shop step (ship-from address, shipping or return policy) so a store can publish | `storefront_requirements_missing`, `storefront_required` |
+| Upgrades their plan, or is given one | `plan_limit_reached`, `outside_app_allowance_scope` |
+| Has their Crossly Shop selling limit raised (a request approved, a staff override, or the automatic raise) | `shop_selling_limit_reached`, `selling_cap_reached` |
+| Crossly changes your app's listing allowance (every seller of your app) | `plan_limit_reached`, `outside_app_allowance_scope` |
+
+The next call after the fix goes through to the route as normal. If it is still refused (say payouts are done but a return policy is still missing), the new refusal names what is left, and the pause starts over from 15 minutes. A change Crossly cannot see (a selling cap raised on eBay itself) still waits for the pause to run out.
 
 ## Tips for staying under the cap
 

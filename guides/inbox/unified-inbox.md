@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/unified-inbox](https://crossly.net/guides/unified-inbox)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 Buyers ask questions everywhere: Poshmark offers, Mercari chats, eBay messages, Depop DMs. The **Inbox** brings them into one list, so you can answer everyone from one screen and nobody waits because you forgot to open an app.
 
 Open **Inbox** in the sidebar. Its subtitle says it all: **Buyer messages across every connected marketplace.**
@@ -84,13 +86,13 @@ Cardmarket conversations can also be deleted on Cardmarket itself (**Delete on C
 
 ## AI suggestions and scam checks
 
-With **Inbox triage + suggested replies** turned on in **Settings → AI**, every new buyer message is:
+With **Inbox triage + suggested replies** turned on in **Settings → Integrations → AI routing**, every new buyer message is:
 
 - **classified by intent** (question, offer, shipping question, spam…), shown on the conversation as **AI intent: …**;
 - **scored for scam risk**: off-platform payment requests, shipping to a different address, pressure to hurry. Risky conversations show **⚠ Scam**, and their reply box shows an **AI scam alert.** with no one-click send, so you reply by hand;
 - given a **suggested reply** you can send or edit.
 
-It's on by default and runs automatically on each new message using the AI provider key you add in **Settings → AI**, so the cost is on your own AI account. Without a key nothing is triaged. To stop it, switch **Inbox triage + suggested replies** off in **Settings → AI**. See [Replies, templates and auto-replies](https://crossly.net/guides/auto-reply-and-templates).
+It's on by default and runs automatically on each new message using the AI provider key you add in **Settings → Integrations**, so the cost is on your own AI account. Without a key nothing is triaged. To stop it, switch **Inbox triage + suggested replies** off in **AI routing** (in its **Support** group) on **Settings → Integrations**. See [Replies, templates and auto-replies](https://crossly.net/guides/auto-reply-and-templates).
 
 ## Video requests
 

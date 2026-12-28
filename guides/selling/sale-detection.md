@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/sale-detection](https://crossly.net/guides/sale-detection)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 Sale detection is the part of Crossly you never see working until it matters. When a buyer pays on any marketplace you are connected to, Crossly records the sale, marks your item sold, takes it down everywhere else and puts the order in **Orders** so you can ship it. Everything else in Crossly (auto-delist, your profit numbers, your taxes, your customers list) depends on it.
 
 This guide explains where sales come from, how Crossly decides which of your items sold, and what to do when something looks wrong.
@@ -63,7 +65,7 @@ When you sell one of several, your stock goes down by one and the listing stays 
 
 Sometimes a sale comes in for something you never listed through Crossly, such as an old listing you created directly on Poshmark.
 
-What happens depends on **Settings → Listings & inventory → Import sales from other marketplaces**:
+What happens depends on **Settings → Detected events** (the rule for a sale of an item that isn't in Crossly; the **Sales from other marketplaces** section shows the current choice):
 
 - **On (the default):** Crossly creates the inventory item and the sale anyway, so your profit and tax numbers stay complete. The listing is flagged **Unmatched sale.** with a **Link to listing** button.
 - **Off:** orders for items Crossly doesn't already track are ignored.
@@ -104,7 +106,7 @@ You can connect more than one inbox if your marketplaces send to different addre
 
 ## Importing past sales
 
-**When you connect a marketplace for the first time**, Crossly imports its sold history so your analytics start complete. **Settings → Listings & inventory → Order-history import window** controls how far back that goes: **None**, **30 days**, **90 days**, **1 year** or **All time** (the default). It only affects marketplaces you connect from now on and never removes sales already imported. Some marketplaces don't report a sale date; their orders always import. The same window decides which of a newly connected marketplace's active listings import automatically.
+**When you connect a marketplace account**, Crossly asks how far back to import its sold history so your analytics start complete: **None**, **30 days**, **90 days**, **1 year** or **All time**. The choice is per account. Change it later in **Settings → Platforms**, under the account's settings (the cog) → **Order-history import**. Nothing imports from an account until you choose, and changing the window never removes sales already imported. Some marketplaces don't report a sale date; their orders always import. The same window decides which of the account's active listings import automatically.
 
 **At any time**, go to **Orders**, click **Import**, choose the marketplaces and **How far back** (**30 days**, **90 days**, **1 year** or **All time**). It is safe to run more than once: orders already in Crossly are skipped.
 

@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/world/avatar/basics`** — The free basic wardrobe every account owns: 25 garments (tees, hoodie, overshirt, polo, jacket, vest, jeans, shorts, skirt, sneakers, boots, loafers, caps...) by slot, each with its colourways. Wear one by saving appearance.outfit = { top, outer, bottom, shoes, hat } as "garment:colour" (outer and hat may be "none") with PUT /v1/world/avatar/look.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -24,16 +26,16 @@
 | `data.garments.key` | string | yes |  |
 | `data.garments.label` | string | yes |  |
 | `data.garments.model` | string | yes | The kit mesh it is drawn with -- the same rigged garment a listing of one wears. |
-| `data.garments.slot` | string | yes |  |
+| `data.garments.slot` | string | yes | One of: `top` \| `bottom` \| `shoes` \| `outer` \| `hat`. |
 | `data.garments.colours` | string[] | yes | The colourways it comes in, first is its default. |
 | `data.slots` | string[] | yes |  |
 | `data.optional` | GetWorldAvatarBasicResponseDataOptionalItem[] | yes |  |
 | `data.wornSlot` | object | yes |  |
-| `data.wornSlot.top` | string | yes |  |
-| `data.wornSlot.shoes` | string | yes |  |
-| `data.wornSlot.outer` | string | yes |  |
-| `data.wornSlot.bottom` | string | yes |  |
-| `data.wornSlot.hat` | string | yes |  |
+| `data.wornSlot.top` | string | yes | One of: `avatar_head` \| `avatar_body` \| `avatar_outer` \| `avatar_legs` \| `avatar_feet` \| `avatar_back`. |
+| `data.wornSlot.bottom` | string | yes | One of: `avatar_head` \| `avatar_body` \| `avatar_outer` \| `avatar_legs` \| `avatar_feet` \| `avatar_back`. |
+| `data.wornSlot.shoes` | string | yes | One of: `avatar_head` \| `avatar_body` \| `avatar_outer` \| `avatar_legs` \| `avatar_feet` \| `avatar_back`. |
+| `data.wornSlot.outer` | string | yes | One of: `avatar_head` \| `avatar_body` \| `avatar_outer` \| `avatar_legs` \| `avatar_feet` \| `avatar_back`. |
+| `data.wornSlot.hat` | string | yes | One of: `avatar_head` \| `avatar_body` \| `avatar_outer` \| `avatar_legs` \| `avatar_feet` \| `avatar_back`. |
 | `data.soles` | object | yes |  |
 | `data.noHat` | string | yes |  |
 | `data.default` | object | yes |  |
@@ -72,9 +74,9 @@
     ],
     "wornSlot": {
       "top": "avatar_head",
+      "bottom": "avatar_head",
       "shoes": "avatar_head",
       "outer": "avatar_head",
-      "bottom": "avatar_head",
       "hat": "avatar_head"
     },
     "soles": {},
@@ -99,6 +101,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -114,6 +118,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -129,6 +135,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -144,6 +152,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -159,6 +169,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -174,6 +186,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

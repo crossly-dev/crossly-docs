@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/fixing-failed-listings](https://crossly.net/guides/fixing-failed-listings)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 Sometimes a marketplace says no. Crossly is built to tell you exactly why, in plain words, and to fail one marketplace without holding up the others. This guide covers where failures show up and how to fix the common ones.
 
 ## Where you'll see a failure
@@ -81,7 +83,7 @@ The most important failure to catch is a delist that didn't happen after a sale.
 
 ## Still stuck?
 
-Note the listing, the marketplace and the exact message, and contact support. For browser-connected marketplaces, **Copy diagnostics** in **Settings → Platforms → Extension health** gives support what it needs.
+Note the listing, the marketplace and the exact message, and contact support. For browser-connected marketplaces, **Fix** on the account's status line in **Settings → Platforms**, then **Copy diagnostics**, gives support what it needs.
 
 ## Related guides
 

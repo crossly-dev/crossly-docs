@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/showroom`** — Your store's showroom in Crossly World: the room and its look, fixtures with their slot grids, where every item stands (pinned by a person or placed automatically), sharing settings and the stock that can stand there. The ETag is the version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Parameters
 
 | Name | In | Type | Required | Description |
@@ -24,16 +26,17 @@
 | `data` | object | yes |  |
 | `data.id` | string | yes |  |
 | `data.storefrontId` | string | no |  |
+| `data.position` | number | no | 0 = the store's primary showroom (several per store since WD2). |
 | `data.version` | string | yes | Optimistic-concurrency token: send it back as If-Match (or `expectedVersion`). |
 | `data.publicSlug` | string | no |  |
 | `data.room` | object | yes |  |
 | `data.room.name` | string | yes |  |
-| `data.room.size` | string | yes |  |
+| `data.room.size` | string | yes | One of: `auto` \| `standard` \| `large` \| `compact` \| `flagship`. |
 | `data.room.ceiling` | number | yes |  |
 | `data.room.look` | object | yes |  |
 | `data.room.props` | GetShowroomResponseDataRoomProps[] | yes |  |
 | `data.fixtures` | UpdateShowroom2ResponseDataFixtures[] | yes |  |
-| `data.fixtures.type` | string | yes |  |
+| `data.fixtures.type` | string | yes | One of: `table` \| `bin` \| `case` \| `shelf` \| `wall` \| `rack`. |
 | `data.fixtures.displayLabel` | string | yes |  |
 | `data.fixtures.slotsPerUnit` | number | yes |  |
 | `data.fixtures.unitsInEffect` | number | yes | Units in effect: `units`, else what the automatic layout uses (at least 1). |
@@ -46,6 +49,7 @@
 | `data.fixtures.position` | number[] | no | Where it stands on the floor, metres [x, z] (back wall z = 0). Null = laid out automatically. |
 | `data.fixtures.rotation` | number | no | Yaw in radians. Null = automatic. |
 | `data.fixtures.units` | number | no | How many units (cases, bays, pages) it has. Null = as many as its stock needs. |
+| `data.fixtures.holder` | string | no | The holder it stands as (fixtures.ts FIXTURE_HOLDERS; premium ones bought in the cosmetics market). Null = free. |
 | `data.placements` | UpdateShowroom2ResponseDataPlacements[] | yes |  |
 | `data.placements.pinned` | boolean | yes | False = placed by the automatic layout, not by a person. |
 | `data.placements.listingId` | string | no |  |
@@ -55,11 +59,13 @@
 | `data.placements.itemId` | string | yes |  |
 | `data.placements.unitId` | string | no |  |
 | `data.settings` | object | yes |  |
-| `data.settings.visibility` | string | yes |  |
+| `data.settings.visibility` | string | yes | One of: `unlisted` \| `private` \| `public`. |
 | `data.settings.openToAll` | boolean | yes | False = holders only (an NFT holder gate set on the room). Setting false needs a gate configured first. |
 | `data.settings.groupBy` | UpdateShowroom2ResponseDataSettingsGroupByItem[] | yes |  |
 | `data.settings.sortBy` | UpdateShowroom2ResponseDataSettingsSortByItem[] | yes |  |
-| `data.settings.overlay` | string | yes | The owner's default overlay in the 3D room (aging stock, capital held, listing status). |
+| `data.settings.overlay` | string | yes | The owner's default overlay in the 3D room (aging stock, capital held, listing status). One of: `status` \| `value` \| `none` \| `aging`. |
+| `data.settings.autoIncludeInventory` | boolean | no | Opt-in: stand every live item of the store on its fixtures automatically. Off (the default for a new showroom) = the showroom shows exactly what is pinned. Omitted on a write = unchanged. |
+| `data.settings.hours` | object | no | Omitted on a write = unchanged; null = always open. |
 | `data.items` | UpdateShowroom2ResponseDataItems[] | yes | The store's stock that can stand in the showroom. |
 | `data.items.id` | string | yes |  |
 | `data.items.title` | string | yes |  |
@@ -73,6 +79,7 @@
 | `data.items.ageDays` | number | no |  |
 | `data.items.costCents` | number | no | What it cost (owner and API only). |
 | `data.items.collectionIds` | string[] | yes | The store collections (lookbooks) it is in, for `fill` by collection. |
+| `data.items.badges` | UpdateShowroom2ResponseDataItemsBadgesItem[] | no | Listing / passport / units badges (absent = none). |
 | `data.unplaced` | string[] | yes | Items that did not fit anywhere. |
 | `data.stats` | object | yes |  |
 | `data.stats.itemCount` | number | yes |  |
@@ -84,11 +91,12 @@
   "data": {
     "id": "string",
     "storefrontId": "string",
+    "position": 0,
     "version": "string",
     "publicSlug": "string",
     "room": {
       "name": "string",
-      "size": "standard",
+      "size": "auto",
       "ceiling": 0,
       "look": {
         "theme": "studio",
@@ -131,7 +139,8 @@
           0
         ],
         "rotation": 0,
-        "units": 0
+        "units": 0,
+        "holder": "string"
       }
     ],
     "placements": [
@@ -149,12 +158,19 @@
       "visibility": "unlisted",
       "openToAll": true,
       "groupBy": [
-        "brand"
+        "condition"
       ],
       "sortBy": [
-        "brand"
+        "condition"
       ],
-      "overlay": "status"
+      "overlay": "status",
+      "autoIncludeInventory": true,
+      "hours": {
+        "tz": "string",
+        "windows": [
+          {}
+        ]
+      }
     },
     "items": [
       {
@@ -173,6 +189,9 @@
         "costCents": 0,
         "collectionIds": [
           "string"
+        ],
+        "badges": [
+          "listed"
         ]
       }
     ],
@@ -197,6 +216,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -212,6 +233,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -227,6 +250,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -242,6 +267,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -257,6 +284,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -272,6 +301,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

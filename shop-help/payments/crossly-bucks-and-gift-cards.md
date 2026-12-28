@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/shop/help/crossly-bucks-and-gift-cards](https://crossly.net/shop/help/crossly-bucks-and-gift-cards)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/shop/help/llms.txt](https://crossly.net/shop/help/llms.txt).
+
 ## Crossly Bucks
 
 Crossly Bucks are cash back you spend at checkout. **1 Buck is worth 1¢.** See your balance and history at **[/shop/bucks](https://crossly.net/shop/bucks)**.

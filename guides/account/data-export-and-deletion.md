@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/data-export-and-deletion](https://crossly.net/guides/data-export-and-deletion)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 Both of these live at the bottom of **Settings → Security**, in the **Danger zone**.
 
 ## Download your data

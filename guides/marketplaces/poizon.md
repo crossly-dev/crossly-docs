@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/guides/poizon](https://crossly.net/guides/poizon)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/guides/llms.txt](https://crossly.net/guides/llms.txt).
+
 POIZON (Dewu) is a major sneaker and streetwear marketplace with a huge buyer base in Asia. Items are authenticated before they reach the buyer, and listings attach to POIZON's own catalog by the brand's article number.
 
 POIZON is **live** in Crossly. You connect with an App Key and App Secret from POIZON's Open Platform.

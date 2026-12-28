@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/shop/help/making-offers](https://crossly.net/shop/help/making-offers)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/shop/help/llms.txt](https://crossly.net/shop/help/llms.txt).
+
 Many listings accept offers. If you'd pay less than the asking price, make one: it costs nothing to ask, and nothing is charged until you decide to buy.
 
 ## Send an offer

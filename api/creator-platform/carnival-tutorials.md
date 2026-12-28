@@ -3,6 +3,8 @@
 
 > Read this page on crossly.net: **[crossly.net/docs/carnival-tutorials](https://crossly.net/docs/carnival-tutorials)**, the always-current version.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 One walkthrough per template, from **New game** to a published game. The templates are the ones Carnival Studio's "New game" offers, read from the same registry, so a new template appears here the day it ships.
 
 | Template | What it is |

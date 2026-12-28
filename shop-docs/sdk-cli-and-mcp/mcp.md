@@ -3,11 +3,9 @@
 
 > Read this page on crossly.net: **[crossly.net/shop/docs/mcp](https://crossly.net/shop/docs/mcp)**, the always-current version.
 
-`@crossly/buyer-mcp` is a [Model Context Protocol](https://modelcontextprotocol.io) server for the Buyer API. Add it to Claude Desktop, Cursor, Cline or any MCP host, and an AI agent can help a person with their own shopping: check the cart, price it delivered, keep wishlists, make offers, talk to the Crossly shopping agent and read what their vault is worth. It has 59 tools, and the `crossly-buyer` command line has one command for each.
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/shop/docs/llms.txt](https://crossly.net/shop/docs/llms.txt).
 
-:::hint{style="info" title="Not on npm yet"}
-`@crossly/buyer-mcp` is unreleased. Build it from source in the Crossly monorepo until the first publish.
-:::
+`@crossly/buyer-mcp` is a [Model Context Protocol](https://modelcontextprotocol.io) server for the Buyer API. Add it to Claude Desktop, Cursor, Cline or any MCP host, and an AI agent can help a person with their own shopping: check the cart, price it delivered, keep wishlists, make offers, talk to the Crossly shopping agent and read what their vault is worth. It has 206 tools, and the `crossly-buyer` command line has one command for each.
 
 ## Configure
 
@@ -20,14 +18,14 @@ The same shape works in every MCP host:
       "command": "npx",
       "args": ["-y", "@crossly/buyer-mcp"],
       "env": {
-        "CROSSLY_BUYER_TOKEN": "crossly_oat_..."
+        "CROSSLY_BUYER_TOKEN": "<buyer OAuth access token>"
       }
     }
   }
 }
 ```
 
-`CROSSLY_BUYER_TOKEN` is a buyer OAuth token from the [consent flow](https://crossly.net/shop/docs/authentication). Hand it a seller `crossly_pat_…` and the server refuses at startup with a message naming the token it wanted, rather than failing on the agent's first tool call.
+`CROSSLY_BUYER_TOKEN` is a buyer OAuth access token (a JWT issued by Crossly's authorization server, Atlas) from the [authorization flow](https://crossly.net/shop/docs/authentication). It lives 8 hours; refresh it with your refresh token and restart the server with the new one. Hand it a seller `crossly_pat_…` and the server refuses at startup with a message naming the token it wanted, rather than failing on the agent's first tool call.
 
 This server and the seller server (`@crossly/mcp`) read different environment variables, so you can run both in one host.
 

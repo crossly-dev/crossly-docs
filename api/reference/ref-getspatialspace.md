@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/spatial/spaces`** — The room catalogue: every space profile (what it holds, how it is sorted, its containers) and the warehouse units.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -20,8 +22,8 @@
 | `data.spaces.categorySlug` | string | yes |  |
 | `data.spaces.label` | string | yes |  |
 | `data.spaces.tagline` | string | yes |  |
-| `data.spaces.presentation` | string | yes |  |
-| `data.spaces.itemModel` | string | no |  |
+| `data.spaces.presentation` | string | yes | One of: `flat` \| `slabbed` \| `boxed` \| `cased` \| `spined` \| `hanging` \| `standing`. |
+| `data.spaces.itemModel` | string | no | One of: `item-card` \| `item-card-slab` \| `item-comic` \| `item-comic-slab` \| `item-vinyl` \| `item-vinyl-disc` \| `item-funko-box` \| `item-lego-box` \| `item-minifig` \| `item-game-case` \| `item-book` \| `item-framed-print` \| `item-sneaker` \| `item-sneaker-court` \| `item-sneaker-high` \| `item-sneaker-canvas` \| `item-slide` \| `item-clog` \| `item-boot` \| `item-boot-chelsea` \| `item-boot-cowboy` \| `item-boot-shearling` \| `item-heel` \| `item-loafer` \| `item-oxford` \| `item-flat` \| `item-sandal` \| `item-cleat` \| `item-handbag` \| `item-bag-tote` \| `item-bag-crossbody` \| `item-bag-backpack` \| `item-bag-clutch` \| `item-watch` \| `item-watch-bracelet` \| `item-watch-tank` \| `item-watch-smart` \| `item-phone` \| `item-laptop` \| `item-console` \| `item-controller` \| `item-headphones` \| `item-camera` \| `item-tablet` \| `item-handheld` \| `item-mouse` \| `item-keyboard` \| `item-speaker` \| `item-earbuds` \| `item-tech-box`. |
 | `data.spaces.containers` | object[] | yes |  |
 | `data.spaces.itemSize` | object | yes | Fallback physical size of one item. Used when the catalog does not publish real dimensions for this product. See the module docblock: where the catalog knows, the catalog wins. |
 | `data.spaces.facets` | GetSpatialSpaceResponseDataSpacesFacetsItem[] | yes |  |
@@ -31,7 +33,7 @@
 | `data.warehouseUnits.label` | string | yes |  |
 | `data.warehouseUnits.model` | string | yes |  |
 | `data.warehouseUnits.size` | object | yes | Fallback physical size of one item. Used when the catalog does not publish real dimensions for this product. See the module docblock: where the catalog knows, the catalog wins. |
-| `data.warehouseUnits.segmentKind` | string | no | What this unit contributes to a location code. A rack contributes its number, a shelf its level. A zone contributes a letter. `null` means the unit is scenery and adds nothing — a workbench or a door is part of the room without being part of an address. |
+| `data.warehouseUnits.segmentKind` | string | no | What this unit contributes to a location code. A rack contributes its number, a shelf its level. A zone contributes a letter. `null` means the unit is scenery and adds nothing — a workbench or a door is part of the room without being part of an address. One of: `bin` \| `zone` \| `level` \| `aisle` \| `bay`. |
 | `data.warehouseUnits.capacity` | number | yes | How many children of the next level down it accepts. |
 
 ```json
@@ -53,7 +55,7 @@
           "z": 0
         },
         "facets": [
-          "brand"
+          "condition"
         ],
         "gradedVariant": "string"
       }
@@ -68,7 +70,7 @@
           "y": 0,
           "z": 0
         },
-        "segmentKind": "level",
+        "segmentKind": "bin",
         "capacity": 0
       }
     ]
@@ -85,6 +87,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -100,6 +104,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -115,6 +121,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -130,6 +138,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -145,6 +155,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -160,6 +172,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

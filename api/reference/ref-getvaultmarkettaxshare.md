@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/vault-markets/tax/shares`** — Your Vault Shares tax lots for a calendar year (`year`): disposals (share-book sales, exit payouts) with holding periods, proceeds, cost and gain in cents, the open lots and the totals. The broker-dealer issues the 1099-B; not tax advice.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -26,19 +28,19 @@
 | `sales.disposedAt` | string | yes |  |
 | `sales.seriesId` | string | yes |  |
 | `sales.code` | string | yes |  |
-| `sales.how` | string | yes |  |
+| `sales.how` | string | yes | One of: `buy` \| `sell` \| `gift_in` \| `gift_out` \| `subscribe` \| `retained` \| `tod_in` \| `exit` \| `tod_out`. |
 | `sales.shares` | number | yes |  |
 | `sales.proceedsCents` | number | yes |  |
 | `sales.basisCents` | number | no |  |
 | `sales.gainCents` | number | no |  |
-| `sales.term` | string | no |  |
+| `sales.term` | string | no | One of: `short` \| `long`. |
 | `open` | GetVaultMarketTaxResponseSharesOpen[] | yes |  |
 | `open.acquiredAt` | string | no |  |
 | `open.seriesId` | string | yes |  |
 | `open.code` | string | yes |  |
 | `open.shares` | number | yes |  |
 | `open.basisCents` | number | no |  |
-| `open.how` | string | yes |  |
+| `open.how` | string | yes | One of: `buy` \| `sell` \| `gift_in` \| `gift_out` \| `subscribe` \| `retained` \| `tod_in` \| `exit` \| `tod_out`. |
 | `note` | string | yes |  |
 | `year` | number | yes |  |
 | `product` | string | yes |  |
@@ -91,6 +93,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -106,6 +110,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -121,6 +127,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -136,6 +144,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -151,6 +161,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -166,6 +178,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"

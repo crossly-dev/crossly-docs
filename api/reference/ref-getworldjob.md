@@ -7,6 +7,8 @@
 
 **`GET https://crossly.net/api/v1/world/jobs`** — The jobs board: open staff shifts you could claim, your claimed shifts and open price checks (appraisals), as the world shows them.
 
+> For AI agents: a complete index of these docs, with a Markdown link to every page, is at [https://crossly.net/docs/llms.txt](https://crossly.net/docs/llms.txt).
+
 ### Responses
 
 **200** — OK
@@ -18,14 +20,14 @@
 | `data` | object | yes |  |
 | `data.shifts` | ListJobShiftsItem[] | yes |  |
 | `data.shifts.id` | string | yes |  |
-| `data.shifts.role` | string | yes |  |
+| `data.shifts.role` | string | yes | One of: `shop_staff` \| `hub_helper`. |
 | `data.shifts.title` | string | yes |  |
 | `data.shifts.place` | object | yes |  |
 | `data.shifts.startsAt` | string | yes |  |
 | `data.shifts.endsAt` | string | yes |  |
 | `data.shifts.payCents` | number | yes |  |
-| `data.shifts.rail` | string | yes |  |
-| `data.shifts.status` | string | yes |  |
+| `data.shifts.rail` | string | yes | One of: `cbx` \| `bucks`. |
+| `data.shifts.status` | string | yes | One of: `open` \| `cancelled` \| `paid` \| `claimed` \| `worked` \| `missed`. |
 | `data.shifts.presentSeconds` | number | yes | Seconds the server has seen the worker in the place, and how many count it as worked. |
 | `data.shifts.requiredSeconds` | number | yes |  |
 | `data.shifts.claimedByYou` | boolean | yes |  |
@@ -39,7 +41,7 @@
 | `data.appraisals.skuId` | string | no |  |
 | `data.appraisals.note` | string | no |  |
 | `data.appraisals.bountyCents` | number | yes |  |
-| `data.appraisals.rail` | string | yes |  |
+| `data.appraisals.rail` | string | yes | One of: `cbx` \| `bucks`. |
 | `data.appraisals.status` | string | yes |  |
 | `data.appraisals.closesAt` | string | yes |  |
 | `data.appraisals.createdAt` | string | yes |  |
@@ -151,6 +153,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -166,6 +170,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -181,6 +187,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -196,6 +204,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -211,6 +221,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
@@ -226,6 +238,8 @@ Fields: as for `400` of `GET /v1/public/templates/{token}`.
   "error": {
     "code": "string",
     "message": "string",
+    "retryable": true,
+    "docsUrl": "string",
     "details": {}
   },
   "correlationId": "string"
