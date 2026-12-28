@@ -47,7 +47,8 @@ ROOT = Path(__file__).resolve().parents[2]
 SITE = "https://crossly.net"
 SPACES_MARK = "<!-- crossly:spaces -->"
 # Whether the pages of a long section go into search/search_index.json, the index the browser downloads whole.
-LONG_SECTIONS_IN_BROWSER_SEARCH = True
+# Measured on 2026-12-28 (1,482 pages, 1,273 of them in the two API references): 19.3 MB with them, so they stay out.
+LONG_SECTIONS_IN_BROWSER_SEARCH = False
 
 # Tags that are meant as HTML when they appear in the Markdown.
 HTML_TAGS = frozenset(
