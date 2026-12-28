@@ -83,7 +83,7 @@ jobs:
             echo
             echo '```'
             for dir in guides api shop-docs shop-help; do
-              page=$(find "$out/$dir" -mindepth 3 -name index.html | sort | head -1)
+              page=$(find "$out/$dir" -mindepth 3 -name index.html | LC_ALL=C sort | awk 'NR == 1')
               echo "${page#"$out"/}"
               grep -o '<link rel="canonical"[^>]*>' "$page"
               grep -o '<title>[^<]*</title>' "$page" | cut -c1-160
@@ -91,6 +91,6 @@ jobs:
             done
             echo "index.html"
             grep -o '<link rel="canonical"[^>]*>' "$out/index.html"
-            echo "sitemap.xml: $(grep -c '<loc>' "$out/sitemap.xml") addresses, the first $(grep -o '<loc>[^<]*</loc>' "$out/sitemap.xml" | head -1)"
+            echo "sitemap.xml: $(grep -c '<loc>' "$out/sitemap.xml") addresses, the first $(grep -o '<loc>[^<]*</loc>' "$out/sitemap.xml" | awk 'NR == 1')"
             echo '```'
           } | tee -a "$GITHUB_STEP_SUMMARY"
