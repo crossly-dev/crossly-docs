@@ -11,7 +11,14 @@ on:
   workflow_run:
     workflows: [sync]
     types: [completed]
+  # By hand, with `fresh`: sync from crossly.net into the workspace first (committing nothing) and build that, to
+  # see whether what the site serves right now would build before a sync brings it in.
   workflow_dispatch:
+    inputs:
+      fresh:
+        description: Sync from crossly.net into the workspace first (nothing is committed) and build that
+        type: boolean
+        default: false
 
 permissions:
   contents: read
@@ -27,6 +34,13 @@ jobs:
     timeout-minutes: 20
     steps:
       - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        if: inputs.fresh
+        with:
+          node-version: '22'
+      - name: sync from crossly.net into the workspace (nothing is committed)
+        if: inputs.fresh
+        run: node scripts/sync.mjs
       - uses: actions/setup-python@v7
         with:
           python-version: '3.12'

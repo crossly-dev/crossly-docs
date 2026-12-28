@@ -8,6 +8,9 @@
 # When a sync commits something, the last step asks Read the Docs to rebuild the mirror at
 # https://crossly-docs.readthedocs.io/ (RTD_TOKEN repository secret; without it the step warns and does nothing).
 # It is done here because a push made with GITHUB_TOKEN does not start docs-publish.yml.
+#
+# Only a run on main commits. A run dispatched on any other branch is a dry run: it syncs, reports what would
+# change, uploads the synced folders as an artifact, and pushes nothing anywhere.
 name: sync
 
 on:
@@ -35,9 +38,41 @@ jobs:
       - uses: actions/setup-node@v7
         with:
           node-version: '22'
-      - run: node scripts/sync.mjs
+      - name: sync
+        shell: bash
+        run: |
+          node scripts/sync.mjs | tee "$RUNNER_TEMP/sync.log"
+          {
+            echo "### Pages on crossly.net"
+            echo
+            sed 's/^/    /' "$RUNNER_TEMP/sync.log"
+            echo
+          } >> "$GITHUB_STEP_SUMMARY"
+      - name: dry run (not main), nothing is committed
+        if: github.ref != 'refs/heads/main'
+        run: |
+          git add -A guides api shop-docs shop-help README.md
+          count() { git diff --cached --diff-filter="$1" --name-only -- '*.md' | grep -vc 'README\.md$' || true; }
+          {
+            echo "### Dry run on $GITHUB_REF_NAME: $(count A) added, $(count M) changed, $(count D) removed"
+            echo
+            echo "Nothing was committed or pushed. The synced folders are in the synced-docs artifact."
+            echo
+            for dir in guides api shop-docs shop-help; do
+              echo "    $dir: $(find "$dir" -name '*.md' ! -name README.md | wc -l) pages, $(du -sh "$dir" | cut -f1)"
+            done
+          } | tee -a "$GITHUB_STEP_SUMMARY"
+          tar -czf "$RUNNER_TEMP/synced-docs.tar.gz" guides api shop-docs shop-help README.md
+          ls -l "$RUNNER_TEMP/synced-docs.tar.gz"
+      - uses: actions/upload-artifact@v7
+        if: github.ref != 'refs/heads/main'
+        with:
+          name: synced-docs
+          path: ${{ runner.temp }}/synced-docs.tar.gz
+          retention-days: 7
       - name: commit
         id: commit
+        if: github.ref == 'refs/heads/main'
         run: |
           git add -A guides api shop-docs shop-help README.md
           if git diff --cached --quiet; then

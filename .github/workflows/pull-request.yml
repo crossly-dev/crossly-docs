@@ -1,10 +1,15 @@
 # The docs folders are rewritten by every sync, so a pull request that edits them can't be merged as is: thank the
-# author and explain where the fix goes. pull_request_target only so it may comment on pull requests from forks;
-# nothing from the pull request is checked out or run.
+# author and explain where the fix goes.
+#
+# This runs on `pull_request`, not `pull_request_target`: GitHub does not start `pull_request_target` workflows on
+# public repositories unless an Actions policy allows it, and with that trigger every run here ended in
+# "startup failure". The cost is that a pull request from a fork gets a read-only token, so it cannot be commented
+# on from here: the explanation is then left as a warning and in the run summary. Nothing from the pull request is
+# checked out or run.
 name: pull-request
 
 on:
-  pull_request_target:
+  pull_request:
     types: [opened]
 
 permissions:
@@ -23,4 +28,8 @@ jobs:
         run: |
           files=$(gh pr view "$PR" --repo "$GITHUB_REPOSITORY" --json files --jq '.files[].path')
           if ! echo "$files" | grep -qE '^(guides|api|shop-docs|shop-help)/|^README\.md$'; then exit 0; fi
-          gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body "Thanks for this! These files are synced from crossly.net every six hours, so an edit here would be overwritten by the next sync. We'll apply your fix at the source, and it will show up on crossly.net and here on its own; this pull request stays open until then. A report rather than a fix works just as well as an [issue](https://github.com/$GITHUB_REPOSITORY/issues/new/choose)."
+          body="Thanks for this! These files are synced from crossly.net every six hours, so an edit here would be overwritten by the next sync. We'll apply your fix at the source, and it will show up on crossly.net and here on its own; this pull request stays open until then. A report rather than a fix works just as well as an [issue](https://github.com/$GITHUB_REPOSITORY/issues/new/choose)."
+          if gh pr comment "$PR" --repo "$GITHUB_REPOSITORY" --body "$body"; then exit 0; fi
+          # A fork's token cannot comment: say it where the author will still find it.
+          echo "::warning title=These files are synced from crossly.net::An edit to guides/, api/, shop-docs/, shop-help/ or README.md is overwritten by the next sync. The fix is applied at the source and comes back here on its own."
+          echo "$body" >> "$GITHUB_STEP_SUMMARY"
