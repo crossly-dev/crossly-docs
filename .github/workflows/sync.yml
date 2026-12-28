@@ -2,8 +2,12 @@
 #
 # Every six hours, on dispatch, and on a `crossly-docs-updated` repository_dispatch (sent after a docs publish):
 # scripts/sync.mjs reads each space's llms.txt and llms-full.txt from crossly.net, rewrites the space folders and the
-# READMEs, and this job commits whatever changed with the repository's own GITHUB_TOKEN. No secrets are involved:
-# the source is exactly what any visitor can read.
+# READMEs, and this job commits whatever changed with the repository's own GITHUB_TOKEN. The sync itself uses no
+# secret: the source is exactly what any visitor can read.
+#
+# When a sync commits something, the last step asks Read the Docs to rebuild the mirror at
+# https://crossly-docs.readthedocs.io/ (RTD_TOKEN repository secret; without it the step warns and does nothing).
+# It is done here because a push made with GITHUB_TOKEN does not start docs-publish.yml.
 name: sync
 
 on:
@@ -33,6 +37,7 @@ jobs:
           node-version: '22'
       - run: node scripts/sync.mjs
       - name: commit
+        id: commit
         run: |
           git add -A guides api shop-docs shop-help README.md
           if git diff --cached --quiet; then
@@ -52,3 +57,18 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           git commit -q -m "$title" -m "$(head -c 6000 files.txt)"
           git push origin HEAD:main
+          echo "committed=true" >> "$GITHUB_OUTPUT"
+      - name: ask Read the Docs for a build
+        if: steps.commit.outputs.committed == 'true'
+        env:
+          RTD_TOKEN: ${{ secrets.RTD_TOKEN }}
+        run: |
+          [ -n "$RTD_TOKEN" ] || { echo "::warning::RTD_TOKEN is not set: the documentation site was not rebuilt"; exit 0; }
+          code=$(curl -sS -o "$RUNNER_TEMP/rtd.json" -w '%{http_code}' -X POST -H "Authorization: Token $RTD_TOKEN" \
+            "https://readthedocs.org/api/v3/projects/crossly-docs/versions/latest/builds/")
+          if [ "$code" = 202 ] || [ "$code" = 200 ] || [ "$code" = 201 ]; then
+            echo "Read the Docs: build started for latest"
+          else
+            echo "::error::Read the Docs answered $code"
+            exit 1
+          fi
